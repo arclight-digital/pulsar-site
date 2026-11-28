@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import arcDsd from './integrations/arc-dsd.mjs';
 import noNotes from './integrations/no-notes.mjs';
+import designRules from './integrations/design-rules.mjs';
 import securityHeaders from './integrations/security-headers.mjs';
 import { SITE } from './src/data/site.ts';
 import changelog from './src/data/changelog.json' with { type: 'json' };
@@ -54,6 +55,8 @@ export default defineConfig({
     '/blog/gnome-51': '/blog/upgrade-to-fedora-45',
   },
   integrations: [
+    // first: the source breaks no design rule a machine can check (DESIGN.md)
+    designRules(),
     arcDsd(),
     // after arc-dsd: it hashes the inline scripts in the HTML arc-dsd wrote
     securityHeaders(),

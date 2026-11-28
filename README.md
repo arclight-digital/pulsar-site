@@ -95,6 +95,11 @@ people have shared to the old address 404.
 
 - `integrations/security-headers.mjs` writes `dist/_headers`, with a
   Content-Security-Policy that lists the hash of every inline script.
+- `integrations/design-rules.mjs` fails the build if the source breaks a
+  design rule a machine can check: a bar on an edge marking a state, a
+  typeface named outside `styles/tokens.css`, a `--shadow-*` drop shadow, or
+  an `arc-terminal` or `arc-code-block` without `theme-fixed-dark`. The
+  rules are DESIGN.md's, in the OS repo.
 - `integrations/no-notes.mjs` fails the build if an HTML comment longer than
   a few words would reach visitors. Put notes in `{/* */}` or `//` comments,
   which Astro drops.
