@@ -1,6 +1,5 @@
 // Fails the build when the source breaks a design rule a machine can check.
-// The rules are DESIGN.md's "Do's and Don'ts" (it sits in the OS repo,
-// arclight-digital/pulsar):
+// The rules are DESIGN.md's "Do's and Don'ts":
 //
 // - No bar on an edge marks a state: no side border or inset side shadow 2px
 //   or wider, and no ::before/::after bar (2-8px wide, a side's full height).

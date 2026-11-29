@@ -120,7 +120,7 @@ const JSONLD = [
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
-    font-weight: 700;
+    font-weight: var(--font-label-weight);
     color: var(--text-primary);
     text-decoration: none;
   }
@@ -143,7 +143,7 @@ const JSONLD = [
 
   /* ---- the post ---------------------------------------------------------- */
   .prose {
-    font-size: 1.0625rem;
+    font-size: var(--text-md);
     line-height: 1.75;
   }
   .prose :global(h2) {
@@ -270,7 +270,7 @@ const JSONLD = [
   }
   .step-t {
     color: var(--text-primary);
-    font-weight: 700;
+    font-weight: var(--font-display-weight);
   }
   .all {
     grid-column: 1 / -1;

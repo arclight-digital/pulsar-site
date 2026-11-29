@@ -502,7 +502,7 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
     text-overflow: ellipsis;
   }
   .th[aria-checked='true'] .th-name {
-    font-weight: 700;
+    font-weight: var(--font-label-weight);
   }
 
   .th:focus-visible,
@@ -576,7 +576,7 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
     text-overflow: ellipsis;
   }
   .lk[aria-pressed='true'] .lk-name {
-    font-weight: 700;
+    font-weight: var(--font-label-weight);
   }
   .foot {
     display: flex;
