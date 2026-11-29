@@ -1,17 +1,17 @@
 {
-  "generated": "2026-11-28T03:23:09Z",
+  "generated": "2026-11-29T03:21:55Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:45fcf5b6d7dbdcda27827168e822a32fd34a901bdfafeb783bad3582f6af7302",
-    "digest": "sha256:45fcf5b6d7dbdcda27827168e822a32fd34a901bdfafeb783bad3582f6af7302"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:a9c9186d32da0a50700fada80686648a3a5f01e83327532d104ec7f7566c236b",
     "digest": "sha256:a9c9186d32da0a50700fada80686648a3a5f01e83327532d104ec7f7566c236b"
+  },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:6e162df396e8443daca1f51a220bbdce08253bd31d315e460871026a09967de7",
+    "digest": "sha256:6e162df396e8443daca1f51a220bbdce08253bd31d315e460871026a09967de7"
   },
   "summary": {
     "added": 0,
     "removed": 0,
-    "upgraded": 36,
+    "upgraded": 48,
     "downgraded": 0,
     "changed": 0
   },
@@ -19,219 +19,291 @@
   "removed": [],
   "changed": [
     {
-      "name": "PackageKit-glib",
-      "from": "1.4.0-3.fc45",
-      "to": "1.4.1-2.fc45",
+      "name": "amd-gpu-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "greenboot",
-      "from": "0.16.4-0.fc45",
-      "to": "0.16.6-0.fc45",
+      "name": "amd-ucode-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "greenboot-default-health-checks",
-      "from": "0.16.4-0.fc45",
-      "to": "0.16.6-0.fc45",
+      "name": "atheros-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "brcmfmac-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-core",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "cirrus-audio-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-devel",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "edk2-ovmf",
+      "from": "20260812-12.fc45",
+      "to": "20261117-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-modules",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "edk2-shell-x64",
+      "from": "20260812-12.fc45",
+      "to": "20261117-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-modules-core",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "ghostscript",
+      "from": "10.07.1-3.fc45",
+      "to": "10.07.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-modules-extra",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "ghostscript-tools-fontutils",
+      "from": "10.07.1-3.fc45",
+      "to": "10.07.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-tools",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "ghostscript-tools-printing",
+      "from": "10.07.1-3.fc45",
+      "to": "10.07.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-tools-libs",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "gnome-control-center",
+      "from": "51.1-1.fc45",
+      "to": "51.2.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libjxl",
-      "from": "1:0.11.2-2.fc45",
-      "to": "1:0.11.2-3.fc45",
+      "name": "gnome-control-center-filesystem",
+      "from": "51.1-1.fc45",
+      "to": "51.2.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "librepo",
-      "from": "1.22.0-1.fc45",
-      "to": "1.22.1-1.fc45",
+      "name": "ima-evm-utils-libs",
+      "from": "1.6.2-12.fc45",
+      "to": "1.7-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libzstd",
-      "from": "1.5.7-6.fc45",
-      "to": "1.6.0-1.fc45",
+      "name": "intel-audio-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libzstd-devel",
-      "from": "1.5.7-6.fc45",
-      "to": "1.6.0-1.fc45",
+      "name": "intel-gpu-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "llvm-filesystem",
-      "from": "23.1.5-2.fc45",
-      "to": "23.1.6-1.fc45",
+      "name": "intel-npu-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "llvm-libs",
-      "from": "23.1.5-2.fc45",
-      "to": "23.1.6-1.fc45",
+      "name": "intel-vsc-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nspr",
-      "from": "4.39.0-10.fc45",
-      "to": "4.41.0-1.fc45",
+      "name": "iwlbluetooth-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nss",
-      "from": "3.133.0-1.fc45",
-      "to": "3.134.0-1.fc45",
+      "name": "iwlegacy-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nss-softokn",
-      "from": "3.133.0-1.fc45",
-      "to": "3.134.0-1.fc45",
+      "name": "iwlwifi-dvm-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nss-softokn-freebl",
-      "from": "3.133.0-1.fc45",
-      "to": "3.134.0-1.fc45",
+      "name": "iwlwifi-mld-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nss-sysinit",
-      "from": "3.133.0-1.fc45",
-      "to": "3.134.0-1.fc45",
+      "name": "iwlwifi-mvm-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nss-util",
-      "from": "3.133.0-1.fc45",
-      "to": "3.134.0-1.fc45",
+      "name": "kmscon",
+      "from": "10.1.1-3.fc45",
+      "to": "10.1.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "perf",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "kmscon-freetype",
+      "from": "10.1.1-3.fc45",
+      "to": "10.1.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "krb5-libs",
+      "from": "1.22.2-11.fc45",
+      "to": "1.22.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-alsa",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "libcupsfilters",
+      "from": "1:2.2.1^20261118.3bf1892-1.fc45",
+      "to": "1:2.2.1^20261125.c13d9e8-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-config-raop",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "libertas-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-gstreamer",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "libgs",
+      "from": "10.07.1-3.fc45",
+      "to": "10.07.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-jack-audio-connection-kit",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "librsvg2",
+      "from": "2.63.2-2.fc45",
+      "to": "2.63.4-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-jack-audio-connection-kit-libs",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "linux-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-libs",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "linux-firmware-whence",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-plugin-libcamera",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "mdadm",
+      "from": "4.6-2.fc45",
+      "to": "4.6-3.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-pulseaudio",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "mt7xxx-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pipewire-utils",
-      "from": "1.6.11-1.fc45",
-      "to": "1.6.12-1.fc45",
+      "name": "nvidia-gpu-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "python3-perf",
-      "from": "7.3.4-300.fc45",
-      "to": "7.3.6-300.fc45",
+      "name": "nxpwireless-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "zstd",
-      "from": "1.5.7-6.fc45",
-      "to": "1.6.0-1.fc45",
+      "name": "oo7-daemon",
+      "from": "0.7.3-2.fc45",
+      "to": "0.7.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "oo7-portal",
+      "from": "0.7.3-2.fc45",
+      "to": "0.7.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "pam_oo7",
+      "from": "0.7.3-2.fc45",
+      "to": "0.7.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "podman",
+      "from": "5:6.2.0-1.fc45",
+      "to": "5:6.2.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qcom-wwan-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "realtek-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "selinux-policy",
+      "from": "45.25-1.fc45",
+      "to": "45.26-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "selinux-policy-targeted",
+      "from": "45.25-1.fc45",
+      "to": "45.26-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sso-mib-libs",
+      "from": "0.9.0-4.fc45",
+      "to": "0.11.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tiwilink-firmware",
+      "from": "20261019-1.fc45",
+      "to": "20261124-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "vim-data",
+      "from": "2:9.2.1302-2.fc45",
+      "to": "2:9.2.1302-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "vim-minimal",
+      "from": "2:9.2.1302-2.fc45",
+      "to": "2:9.2.1302-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "xxd",
+      "from": "2:9.2.1302-2.fc45",
+      "to": "2:9.2.1302-3.fc45",
       "direction": "upgraded"
     }
   ]
