@@ -1,27 +1,188 @@
 {
-  "generated": "2026-11-30T04:10:21Z",
+  "generated": "2026-12-01T18:38:34Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:6e162df396e8443daca1f51a220bbdce08253bd31d315e460871026a09967de7",
-    "digest": "sha256:6e162df396e8443daca1f51a220bbdce08253bd31d315e460871026a09967de7"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:31a0be54de5d12af579c4fa1964de0e154ff1acdfc34b153df4d9f9d558f68dd",
     "digest": "sha256:31a0be54de5d12af579c4fa1964de0e154ff1acdfc34b153df4d9f9d558f68dd"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:1e1a294acec39eac8690278c92de37ed4058ed8d6aeb8ce0e23630b468842830",
+    "digest": "sha256:1e1a294acec39eac8690278c92de37ed4058ed8d6aeb8ce0e23630b468842830"
+  },
   "summary": {
     "added": 0,
-    "removed": 0,
-    "upgraded": 1,
+    "removed": 1,
+    "upgraded": 27,
     "downgraded": 0,
     "changed": 0
   },
   "added": [],
-  "removed": [],
+  "removed": [
+    {
+      "name": "mesa-va-drivers-freeworld",
+      "version": "26.2.7-1.fc45"
+    }
+  ],
   "changed": [
     {
+      "name": "flatpak",
+      "from": "1.19.0^really1.18.4-1.fc45",
+      "to": "1.19.0^really1.18.6-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "flatpak-libs",
+      "from": "1.19.0^really1.18.4-1.fc45",
+      "to": "1.19.0^really1.18.6-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "flatpak-selinux",
+      "from": "1.19.0^really1.18.4-1.fc45",
+      "to": "1.19.0^really1.18.6-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "flatpak-session-helper",
+      "from": "1.19.0^really1.18.4-1.fc45",
+      "to": "1.19.0^really1.18.6-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "gjs",
+      "from": "1.90.1-2.fc45",
+      "to": "1.90.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "ipxe-roms-qemu",
+      "from": "1:2.0.0^20260614git13a83f4-4.fc45",
+      "to": "1:2.0.0^20260614git13a83f4-6.fc45",
+      "direction": "upgraded"
+    },
+    {
       "name": "mise",
-      "from": "2026.11.14-1",
-      "to": "2026.11.15-1",
+      "from": "2026.11.15-1",
+      "to": "2026.12.0-1",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-container",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-import-keys",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-libs",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-networkd",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-oomd-defaults",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-pam",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-resolved",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-shared",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-sysusers",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "systemd-udev",
+      "from": "262.1-1.fc45",
+      "to": "262.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tesseract",
+      "from": "5.5.4-1.fc45",
+      "to": "5.5.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tesseract-common",
+      "from": "5.5.4-1.fc45",
+      "to": "5.5.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tesseract-libs",
+      "from": "5.5.4-1.fc45",
+      "to": "5.5.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tpm2-tss",
+      "from": "4.2.2-1.fc45",
+      "to": "4.2.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tpm2-tss-fapi",
+      "from": "4.2.2-1.fc45",
+      "to": "4.2.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "virtiofsd",
+      "from": "1.14.0-2.fc45",
+      "to": "1.15.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "wpa_supplicant",
+      "from": "1:2.11-13.fc45",
+      "to": "1:2.12-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "xen-libs",
+      "from": "4.21.2-7.fc45",
+      "to": "4.21.3-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "xen-licenses",
+      "from": "4.21.2-7.fc45",
+      "to": "4.21.3-2.fc45",
       "direction": "upgraded"
     }
   ]

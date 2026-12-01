@@ -116,15 +116,24 @@ What it sees:
   case is what git runs things from: `.git/config`, `.git/hooks`, each submodule's
   config and hooks under `.git/modules`, and any in-project hooks path or
   included config (`core.hooksPath` such as husky's `.husky/_`,
-  `include.path`). The agent can commit but can't plant a hook or
-  `core.fsmonitor` that would run when *you* next run git. `.git` and each
-  submodule's git directory are pinned in place and can't be swapped.
-- **Checked at session end**, before Pulsar runs git itself: a new
-  `.git/commondir`, or a new or changed `.git` file or folder anywhere in the
-  tree, is renamed to `<name>.from-sandbox` with a note. Until then an editor
-  running git in the background could follow one: close the editor on the
-  project while an untrusted agent works. Linked worktrees and submodule
-  checkouts (git directory outside the project) are refused.
+  `include.path`), and `.git/config.worktree`. The agent can commit but
+  can't plant a hook or `core.fsmonitor` that would run when *you* next run
+  git. `.git`, each submodule's git directory and every folder above a
+  read-only path are pinned in place and can't be renamed or swapped.
+  `.git/refs/pulsar` (the snapshots `agent undo` and `diff` use) is
+  read-only too; a `git gc` inside can still pack those refs into
+  `.git/packed-refs`, which isn't.
+- **Checked at session end**: a new `.git/commondir`, or a new or changed
+  `.git` file or folder anywhere in the tree, is renamed to
+  `<name>.from-sandbox` with a note. Until then an editor running git in
+  the background could follow one: close the editor on the project while an
+  untrusted agent works. Linked worktrees and submodule checkouts (git
+  directory outside the project) are refused.
+- **Pulsar's own git while the session runs** (a snapshot at each turn's
+  end, `agent diff` for the Changes view) reads the repository it found at
+  the session's start, not one the agent made since, and follows no
+  `.git/commondir`. It runs no fsmonitor, hooks, external diff or textconv,
+  and doesn't look inside repositories within the project.
 - **Its own home**, one per agent (`~/.local/share/pulsar/sandbox/<agent>`),
   for history and caches:
   - small files it also writes (settings, state file, `CLAUDE.md`, the login)
@@ -155,11 +164,15 @@ projects, the session bus, `flatpak-spawn`. It refuses to start from `$HOME`
 itself.
 
 **Project agent config** (`.claude/`, `.mcp.json`, `.codex/`, `.gemini/`,
-`.agents/`, `.opencode/`, `opencode.json`) is read-only inside if it exists.
-`.agents/` is where agy reads a project's hooks and MCP servers, and where
-Codex, opencode and agy read its skills. One the
-sandbox *creates* is renamed to `<name>.from-sandbox` at session end, so no
-agent loads it until you've read it.
+`.agents/`, `.opencode/`, `opencode.json`, `.aider.conf.yml`), in any folder
+of the project, is read-only inside if it exists. `.agents/` is where agy
+reads a project's hooks and MCP servers, and where Codex, opencode and agy
+read its skills. One the sandbox *creates* is renamed to
+`<name>.from-sandbox` at session end, so no agent loads it until you've
+read it; nothing is deleted (an older `.from-sandbox` is kept as
+`.from-sandbox.~1~`). A project whose agent config is a symbolic link
+doesn't start sandboxed: a mount would show the agent what the link points
+at.
 
 Pushes go through a gate. Inside, the project's remotes point at
 `pulsar-agent-gate`, running on the host for the session. A push lands in a
@@ -288,27 +301,32 @@ agent's prompt, never wakes an idle agent with it, and never hands it over
 from a hook. Claude Code's hooks from Pulsar (Stop, Notification,
 UserPromptSubmit, PostToolUse) and Antigravity CLI's Stop and PreInvocation
 hooks only record what happened and ring the bell; they print nothing and
-exit 0, so they never tell the agent to keep going. Claude Code's own
-messages between sessions, which start a turn in an idle session, are
-held too: Pulsar starts every Claude session with `crossSessionInbound`
-set to `hold`, so Claude Code asks you about each one before delivering
-it. (Start a session with your own `--settings` and Pulsar's aren't
-passed; set it there to keep the hold.) No agent's turn starts without
-you.
+exit 0, so they never tell the agent to keep going. No agent's turn
+starts from Pulsar without you. Claude Code's own messages between Claude
+sessions are Claude Code's feature and follow your Claude settings
+(`crossSessionInbound`); Pulsar doesn't change them.
 
 A staged message reaches the agent in one of two ways, both yours:
 
-- In the Agents app's Messages tab, each waiting message comes ticked.
-  **Paste into Prompt** puts the ticked ones, each labelled with its
-  sender, in the agent's prompt; pressing Enter there sends them. **Copy**
-  puts them on the clipboard instead.
+- In the Agents app's Inbox (Ctrl+Shift+I), waiting messages are grouped
+  by the session each is for. **Paste into Agent Prompt** puts them, each
+  labelled with its sender, in that session's prompt; pressing Enter
+  there sends them. **Copy** puts them on the clipboard instead, and
+  **Forward…** pastes one into another session's prompt. A paste goes
+  only into a program that asked for bracketed paste, as agents' prompts
+  do; anywhere else a terminal sends each line end as Enter, so a shell
+  or a program left in the pane gets nothing, and the app says to use
+  Copy. A message's carriage returns become line ends and its other
+  control characters are dropped, so its text can't pass a line off as a
+  sender's label.
 - You tell the agent to read its inbox (`inbox` in `pulsar mcp`, or
   `pulsar agent inbox`).
 
-Either one marks them read. The Messages tab shows each message to the
-session as waiting (staged, not yet given to the agent) or read, and
-**Mark All Read** (`pulsar agent inbox <session> --mark-read`) marks the
-rest read without giving the agent any.
+Either one marks them read. The Inbox shows every message as waiting
+(staged, not yet given to the agent) or read; Mark Read and Mark Unread
+change that by hand. A deleted message goes to Trash, reaches no agent,
+and is removed for good after 30 days or on Empty Trash
+(`pulsar agent inbox --delete|--restore <id>`, `--empty-trash`).
 
 The same holds for what Pulsar itself sends: a job's "it has ended" notice
 (`job_start` or `pulsar job run --notify`) is staged, and so is the first
