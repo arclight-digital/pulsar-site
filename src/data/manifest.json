@@ -2,9 +2,9 @@
   "image": "pulsar-nvidia",
   "variant": "nvidia-open",
   "release": "26.11.2",
-  "version": "45.20261202.0",
+  "version": "45.20261203.1",
   "base": "fedora-silverblue:45",
-  "built": "2026-12-02T03:01:46Z",
+  "built": "2026-12-03T03:38:41Z",
   "kernel": "7.3.6-300.fc45.x86_64",
   "components": {
     "scheduler": "eevdf",
@@ -12,9 +12,9 @@
     "gamescope": "3.16.31-1.fc45",
     "gamemode": "1.8.2-5.fc45",
     "mangohud": "0.8.3~rc1-4.fc45",
-    "mesa": "26.2.7-1.fc45",
-    "mesa_va": "fedora",
-    "gamescale": "v2.1.0"
+    "mesa": "26.2.8-1.fc45",
+    "mesa_va": "freeworld",
+    "gamescale": "v3.0.0"
   },
   "changelog_url": "https://getpulsar.dev/changelog.json",
   "nvidia_driver": "620.73.04"
