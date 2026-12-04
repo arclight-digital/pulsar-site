@@ -1,6 +1,6 @@
 {
-  "image": "pulsar-nvidia",
-  "variant": "nvidia-open",
+  "image": "pulsar",
+  "variant": "vanilla",
   "release": "26.11.2",
   "version": "45.20261203.1",
   "base": "fedora-silverblue:45",
@@ -16,6 +16,5 @@
     "mesa_va": "freeworld",
     "gamescale": "v3.0.0"
   },
-  "changelog_url": "https://getpulsar.dev/changelog.json",
-  "nvidia_driver": "620.73.04"
+  "changelog_url": "https://getpulsar.dev/changelog.json"
 }
