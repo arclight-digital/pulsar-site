@@ -1,144 +1,147 @@
 {
-  "generated": "2026-12-03T03:57:24Z",
+  "generated": "2026-12-05T03:29:39Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:7d717e8b5ff4b8301dc7b7ca275815cda39e7dabe6f6c799e04d2c15133f0d6b",
-    "digest": "sha256:7d717e8b5ff4b8301dc7b7ca275815cda39e7dabe6f6c799e04d2c15133f0d6b"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:9ed79edf9664c81ffb9b76b553739d9304d3d5712cc7238562fd6bc7937c5532",
     "digest": "sha256:9ed79edf9664c81ffb9b76b553739d9304d3d5712cc7238562fd6bc7937c5532"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:5793f09ecec257b1c05602cbea75f8a2ab1c92561f4874456994d84a533c8828",
+    "digest": "sha256:5793f09ecec257b1c05602cbea75f8a2ab1c92561f4874456994d84a533c8828"
+  },
   "summary": {
-    "added": 2,
+    "added": 0,
     "removed": 0,
-    "upgraded": 19,
+    "upgraded": 21,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [
-    {
-      "name": "git-lfs",
-      "version": "3.7.1-6.fc45"
-    },
-    {
-      "name": "mesa-va-drivers-freeworld",
-      "version": "26.2.8-1.fc45"
-    }
-  ],
+  "added": [],
   "removed": [],
   "changed": [
     {
-      "name": "bind-libs",
-      "from": "32:9.18.51^git20261102.973d8646-1.fc45",
-      "to": "32:9.18.51^git20261102.973d8646-43.fc45",
+      "name": "SDL3",
+      "from": "3.4.20-1.fc45",
+      "to": "3.4.22-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "bind-utils",
-      "from": "32:9.18.51^git20261102.973d8646-1.fc45",
-      "to": "32:9.18.51^git20261102.973d8646-43.fc45",
+      "name": "fontconfig",
+      "from": "2.18.3-2.fc45",
+      "to": "2.18.4-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "distrobox",
-      "from": "1.8.2.5-2.fc45",
-      "to": "1.8.2.6-1.fc45",
+      "name": "freerdp-libs",
+      "from": "2:3.33.1-1.fc45",
+      "to": "2:3.34.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "edk2-ovmf",
-      "from": "20261117-1.fc45",
-      "to": "20261117-3.fc45",
+      "name": "gpgme",
+      "from": "2.0.1-6.fc45",
+      "to": "2.3.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "edk2-shell-x64",
-      "from": "20261117-1.fc45",
-      "to": "20261117-3.fc45",
+      "name": "ibus-typing-booster",
+      "from": "2.31.3-1.fc45",
+      "to": "2.31.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "flatpak",
-      "from": "1.19.0^really1.18.6-1.fc45",
-      "to": "1.19.0^really1.18.6-1.fc45.pulsar1",
+      "name": "libstemmer",
+      "from": "3.1.1-2.fc45",
+      "to": "3.2.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "flatpak-libs",
-      "from": "1.19.0^really1.18.6-1.fc45",
-      "to": "1.19.0^really1.18.6-1.fc45.pulsar1",
+      "name": "libwacom",
+      "from": "2.19.0-2.fc45",
+      "to": "2.20.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "flatpak-selinux",
-      "from": "1.19.0^really1.18.6-1.fc45",
-      "to": "1.19.0^really1.18.6-1.fc45.pulsar1",
+      "name": "libwacom-data",
+      "from": "2.19.0-2.fc45",
+      "to": "2.20.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "flatpak-session-helper",
-      "from": "1.19.0^really1.18.6-1.fc45",
-      "to": "1.19.0^really1.18.6-1.fc45.pulsar1",
+      "name": "libwinpr",
+      "from": "2:3.33.1-1.fc45",
+      "to": "2:3.34.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libgsf",
-      "from": "1.14.60-1.fc45",
-      "to": "1.14.61-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-dri-drivers",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-filesystem",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libEGL",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libGL",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libgbm",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-vulkan-drivers",
-      "from": "26.2.7-1.fc45",
-      "to": "26.2.8-1.fc45",
+      "name": "m17n-db",
+      "from": "1.8.19-1.fc45",
+      "to": "1.8.20-1.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.0-1",
-      "to": "2026.12.1-1",
+      "from": "2026.12.1-1",
+      "to": "2026.12.3-1",
       "direction": "upgraded"
     },
     {
-      "name": "toolbox",
-      "from": "0.3-7.fc45",
-      "to": "0.4-1.fc45",
+      "name": "oo7-daemon",
+      "from": "0.7.3-3.fc45",
+      "to": "0.7.3-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "uresourced",
-      "from": "0.5.4-6.fc45",
-      "to": "0.5.6-1.fc45",
+      "name": "oo7-portal",
+      "from": "0.7.3-3.fc45",
+      "to": "0.7.3-4.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "open-vm-tools",
+      "from": "13.1.0-9.fc45",
+      "to": "13.1.10-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "open-vm-tools-desktop",
+      "from": "13.1.0-9.fc45",
+      "to": "13.1.10-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "openvpn",
+      "from": "2.7.9-1.fc45",
+      "to": "2.7.10-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "pam_oo7",
+      "from": "0.7.3-3.fc45",
+      "to": "0.7.3-4.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "rpm-sequoia",
+      "from": "1.10.3-1.fc45",
+      "to": "1.10.3-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "scx-scheds",
+      "from": "1.1.4-1.fc45",
+      "to": "1.1.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "selinux-policy",
+      "from": "45.26-1.fc45",
+      "to": "45.27-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "selinux-policy-targeted",
+      "from": "45.26-1.fc45",
+      "to": "45.27-1.fc45",
       "direction": "upgraded"
     }
   ]
