@@ -1,10 +1,10 @@
 {
   "image": "pulsar-nvidia",
   "variant": "nvidia-open",
-  "release": "26.11.2",
-  "version": "45.20261203.1",
+  "release": "26.12.1",
+  "version": "45.20261205.0",
   "base": "fedora-silverblue:45",
-  "built": "2026-12-03T03:38:41Z",
+  "built": "2026-12-05T03:10:17Z",
   "kernel": "7.3.6-300.fc45.x86_64",
   "components": {
     "scheduler": "eevdf",
