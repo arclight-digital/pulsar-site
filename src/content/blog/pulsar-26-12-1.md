@@ -73,6 +73,7 @@ A few other changes in the app:
 
 ## Also
 
+* `pulsar open settings` opens Pulsar Settings from a terminal, and `pulsar open settings updates` goes straight to a page. The same works for `agents`, `themes`, `commands`, `welcome` and `whats-new`.
 * Pulsar Commands now hands sums to Qalculate, so it takes anything `qalc` does: `3 mi + 188 yd in km`, `72 fahrenheit in celsius`, `sqrt(2)`, `today + 90 days`. Unfortunately, dates are written `qalc`'s way now, so the `in 90 days` and `days until dec 25` from the 26.11.1 post no longer answer.
 * Git LFS is in the image, so a clone of a repository that keeps models, datasets or game assets in LFS gets the files and not pointer files.
 * After waking from sleep, Flatpak's background refresh no longer asks for your password.
