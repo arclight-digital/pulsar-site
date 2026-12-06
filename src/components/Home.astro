@@ -20,14 +20,14 @@ const DESCRIPTION = `${SUBLINE} Fedora Silverblue with 24 desktop themes, and St
 // shows it on a Pulsar machine. Each is checked against the OS repo: agent
 // list and theme list are cli/pulsar's, Steam, Heroic and Bottles are
 // Flatpaks (flatpaks.list), flathub is a doctor check, verify checks the
-// image's signature. Pulsar Settings is an app with no command, so it has none.
+// image's signature, open settings is the CLI's `pulsar open` (26.12.1).
 const READY: [string, string | null][] = [
   ['A coding agent, set up at first login', 'pulsar agent list'],
   ['Glass menus and windows, with 24 themes', 'pulsar theme list'],
   ['Steam, Heroic and Bottles, plus gamescope and MangoHud', 'flatpak list --app'],
   ['Unfiltered Flathub in GNOME Software', 'pulsar doctor flathub'],
   ['Signed builds with Secure Boot on, plus an NVIDIA variant', 'pulsar verify'],
-  ['Pulsar Settings: one place for appearance and updates', null],
+  ['Pulsar Settings: one place for appearance and updates', 'pulsar open settings'],
 ];
 
 // The nightly loop, left to right. The last station is the safety net.

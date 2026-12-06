@@ -31,6 +31,17 @@ const SETUP = [
   'pulsar setup gamescale --platform <name>  # gg and gamescale for a Flatpak launcher other than Steam or Faugus',
 ].join('\n');
 
+const OPEN = [
+  'pulsar open settings           # Pulsar Settings',
+  'pulsar open settings updates   # on a page: appearance, updates or agents',
+  'pulsar open agents             # the Agents app',
+  'pulsar open agents work        # on the session named work',
+  'pulsar open themes             # Themes',
+  'pulsar open commands           # Pulsar Commands',
+  'pulsar open welcome            # Welcome to Pulsar',
+  'pulsar open whats-new          # What’s New',
+].join('\n');
+
 const JSON_EXAMPLES = [
   "pulsar doctor --json | jq -r '.checks[] | select(.status != \"ok\") | .summary'",
   "pulsar update --check --json    # {status, booted, latest, image, staged}",
@@ -52,6 +63,7 @@ const TOC = [
   { id: 'usage', label: 'Usage', level: 2 },
   { id: 'json', label: 'For scripts', level: 2 },
   { id: 'setup', label: 'setup recipes', level: 2 },
+  { id: 'open', label: 'open: Pulsar’s apps', level: 2 },
   { id: 'doctor', label: 'How doctor checks', level: 2 },
   { id: 'update', label: 'update and layered packages', level: 2 },
   { id: 'name', label: 'If a different pulsar runs', level: 2 },
@@ -67,7 +79,7 @@ const TOC = [
   jsonLd={JSONLD}
 >
   <h1>The pulsar command</h1>
-  <p class="intro"><code>pulsar</code> manages a Pulsar system. It’s a shell script that hands <code>theme</code> and <code>mcp</code> to two Python tools in the image.</p>
+  <p class="intro"><code>pulsar</code> manages a Pulsar system. It’s one Rust program, <code>/usr/bin/pulsar</code>.</p>
 
   <h2 id="usage">Usage</h2>
   <arc-code-block class="theme-fixed-dark" filename="pulsar --help" code={usage}></arc-code-block>
@@ -102,6 +114,14 @@ const TOC = [
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="setup" code={SETUP}></arc-code-block>
   <p class="hint">The gamescale recipe is explained in <a href="/docs/gamescale#flatpak">gamescale</a>.</p>
+
+  <h2 id="open">open: Pulsar’s apps</h2>
+  <p>
+    <code>pulsar open</code> starts one of Pulsar’s apps from a terminal. The terminal gets its
+    prompt back, and closing it leaves the app open. It needs a desktop session, so it does
+    nothing over SSH. It arrives with 26.12.1.
+  </p>
+  <arc-code-block class="theme-fixed-dark" language="bash" filename="open" code={OPEN}></arc-code-block>
 
   <h2 id="doctor">How doctor checks</h2>
   <p>
