@@ -10,8 +10,6 @@ author: nick
 
 Pulsar 26.12.1 is here, and the biggest change in it is one you hopefully won't notice: all of Pulsar's own programs are now written in Rust, and they work the same way they did before. On top of that, the Agents app has a new Inbox for the messages your agent sessions send each other, Steam and Faugus lose a Flatpak permission that let them run any command on your system, and the installer gets a few fixes.
 
-TODO(copy): 26.12.1 first went out on December 3 and was pulled the same night. Do you want a sentence about that here, like the "couldn't make it in time" paragraph in the 26.11.1 post?
-
 ## Rewritten in Rust
 
 Until this release, Pulsar was mostly bash and Python. `pulsar` itself was a bash script, and the apps were Python. As of 26.12.1, all of these are Rust programs:
@@ -22,7 +20,7 @@ Until this release, Pulsar was mostly bash and Python. `pulsar` itself was a bas
 * The helpers behind Pulsar's services, like the Steam and document portal watchers, Discord presence, and the screen text and QR reader
 * The tools that build, check and publish every nightly build and the ISO
 
-TODO(copy): why Rust? One or two sentences in your own words.
+Why Rust? Pulsar was bash in some places, Python in others, and a little of everything in the build. Now it's one language with one set of tests, and every nightly runs all of them before it publishes.
 
 Commands, flags, windows, shortcuts, settings and files are all as they were. Each program was run side by side with the one it replaced, on the old version's tests and on recorded cases, and had to give the same output and run the same commands. The apps were also compared widget by widget and screenshot by screenshot.
 
