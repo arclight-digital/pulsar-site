@@ -4,7 +4,7 @@ description: Pulsar 26.12.1 moves Pulsar's own programs from bash and Python to 
 date: 2026-12-06
 release: 26.12.1
 banner: Pulsar 26.12.1 is out, rewritten in Rust and with an Inbox in the Agents app.
-card: pulsar agent inbox
+card: pulsar agent inbox work
 author: nick
 ---
 
@@ -32,7 +32,7 @@ There are a few things you can see, though:
 * An error from `pulsar` now starts with `pulsar:`. It used to start with a bash script's name and a line number.
 * Where an app printed a whole Python traceback, it now prints the traceback's last line.
 
-Where a library or a tool already does a job, the new programs use it. That means crates that Fedora packages (the image builds with no network access), and the tools already in the image, like `git`, `tmux` and `podman`. A shell still runs in a few places where a shell is the thing to run, such as the line that starts an agent inside its tmux pane.
+Where a library or a tool already does a job, the new programs use it. That means crates that Fedora packages, which cargo compiles offline, and the tools already in the image, like `git`, `tmux` and `podman`. A shell still runs in a few places where a shell is the thing to run, such as the line that starts an agent inside its tmux pane.
 
 ## An Inbox in the Agents app
 
@@ -44,10 +44,10 @@ Sessions can send each other messages with `pulsar agent send`, on this machine 
 pulsar agent messages delivery automatic
 ```
 
-A sandboxed session's messages always wait for you, whichever one you pick. From a terminal, this lists the messages to and from a session:
+A sandboxed session's messages always wait for you, whichever one you pick. From a terminal, this lists the messages to and from the session named `work`:
 
 ```bash
-pulsar agent inbox
+pulsar agent inbox work
 ```
 
 A few other changes in the app:
