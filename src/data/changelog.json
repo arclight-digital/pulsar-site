@@ -1,147 +1,263 @@
 {
-  "generated": "2026-12-05T03:29:39Z",
+  "generated": "2026-12-06T05:16:51Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:9ed79edf9664c81ffb9b76b553739d9304d3d5712cc7238562fd6bc7937c5532",
-    "digest": "sha256:9ed79edf9664c81ffb9b76b553739d9304d3d5712cc7238562fd6bc7937c5532"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:5793f09ecec257b1c05602cbea75f8a2ab1c92561f4874456994d84a533c8828",
     "digest": "sha256:5793f09ecec257b1c05602cbea75f8a2ab1c92561f4874456994d84a533c8828"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:7ee2ad358e13795c4e1c54e2ea9e26f01e72ecbf0bedffa1f1c9ac9cfe6bcd93",
+    "digest": "sha256:7ee2ad358e13795c4e1c54e2ea9e26f01e72ecbf0bedffa1f1c9ac9cfe6bcd93"
+  },
   "summary": {
-    "added": 0,
-    "removed": 0,
-    "upgraded": 21,
+    "added": 3,
+    "removed": 15,
+    "upgraded": 28,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [],
-  "removed": [],
+  "added": [
+    {
+      "name": "libqalculate",
+      "version": "5.11.0-3.fc45"
+    },
+    {
+      "name": "qalculate",
+      "version": "5.11.0-3.fc45"
+    },
+    {
+      "name": "scx-tools",
+      "version": "1.2.0-2.fc45"
+    }
+  ],
+  "removed": [
+    {
+      "name": "binutils",
+      "version": "2.47-1.fc45"
+    },
+    {
+      "name": "bison",
+      "version": "3.8.2-16.fc45"
+    },
+    {
+      "name": "elfutils-libelf-devel",
+      "version": "0.197-1.fc45"
+    },
+    {
+      "name": "flex",
+      "version": "2.6.4-25.fc45"
+    },
+    {
+      "name": "gcc",
+      "version": "16.2.1-3.fc45"
+    },
+    {
+      "name": "glibc-devel",
+      "version": "2.44-2.fc45"
+    },
+    {
+      "name": "kernel-devel",
+      "version": "7.3.6-300.fc45"
+    },
+    {
+      "name": "kernel-headers",
+      "version": "7.3.3-300.fc45"
+    },
+    {
+      "name": "libxcrypt-devel",
+      "version": "4.5.2-4.fc45"
+    },
+    {
+      "name": "libzstd-devel",
+      "version": "1.6.0-1.fc45"
+    },
+    {
+      "name": "m4",
+      "version": "1.4.21-3.fc45"
+    },
+    {
+      "name": "make",
+      "version": "1:4.4.1-13.fc45"
+    },
+    {
+      "name": "openssl-devel",
+      "version": "1:4.0.3-1.fc45"
+    },
+    {
+      "name": "scx-tools-git",
+      "version": "1.1.3.20261019.1.git.2c9c3ee-1.fc45"
+    },
+    {
+      "name": "zlib-ng-compat-devel",
+      "version": "2.3.3-6.fc45"
+    }
+  ],
   "changed": [
     {
-      "name": "SDL3",
-      "from": "3.4.20-1.fc45",
-      "to": "3.4.22-1.fc45",
+      "name": "audit",
+      "from": "4.2.1-2.fc45",
+      "to": "4.2.2-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "fontconfig",
-      "from": "2.18.3-2.fc45",
-      "to": "2.18.4-1.fc45",
+      "name": "audit-libs",
+      "from": "4.2.1-2.fc45",
+      "to": "4.2.2-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "freerdp-libs",
-      "from": "2:3.33.1-1.fc45",
-      "to": "2:3.34.1-1.fc45",
+      "name": "audit-rules",
+      "from": "4.2.1-2.fc45",
+      "to": "4.2.2-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gpgme",
-      "from": "2.0.1-6.fc45",
-      "to": "2.3.1-1.fc45",
+      "name": "curl",
+      "from": "8.21.0-9.fc45",
+      "to": "8.21.0-10.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "ibus-typing-booster",
-      "from": "2.31.3-1.fc45",
-      "to": "2.31.6-1.fc45",
+      "name": "dnf5",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libstemmer",
-      "from": "3.1.1-2.fc45",
-      "to": "3.2.1-1.fc45",
+      "name": "dnf5-plugins",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libwacom",
-      "from": "2.19.0-2.fc45",
-      "to": "2.20.1-1.fc45",
+      "name": "dnf5daemon-server",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libwacom-data",
-      "from": "2.19.0-2.fc45",
-      "to": "2.20.1-1.fc45",
+      "name": "dnf5daemon-server-polkit",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libwinpr",
-      "from": "2:3.33.1-1.fc45",
-      "to": "2:3.34.1-1.fc45",
+      "name": "dnsmasq",
+      "from": "2.93-2.fc45",
+      "to": "2.93-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "m17n-db",
-      "from": "1.8.19-1.fc45",
-      "to": "1.8.20-1.fc45",
+      "name": "gnutls",
+      "from": "3.8.13-3.fc45",
+      "to": "3.8.14-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "mise",
-      "from": "2026.12.1-1",
-      "to": "2026.12.3-1",
+      "name": "gnutls-dane",
+      "from": "3.8.13-3.fc45",
+      "to": "3.8.14-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "oo7-daemon",
-      "from": "0.7.3-3.fc45",
-      "to": "0.7.3-4.fc45",
+      "name": "gnutls-utils",
+      "from": "3.8.13-3.fc45",
+      "to": "3.8.14-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "oo7-portal",
-      "from": "0.7.3-3.fc45",
-      "to": "0.7.3-4.fc45",
+      "name": "libcap-ng",
+      "from": "0.9.6-1.fc45",
+      "to": "1.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "open-vm-tools",
-      "from": "13.1.0-9.fc45",
-      "to": "13.1.10-2.fc45",
+      "name": "libcap-ng-python3",
+      "from": "0.9.6-1.fc45",
+      "to": "1.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "open-vm-tools-desktop",
-      "from": "13.1.0-9.fc45",
-      "to": "13.1.10-2.fc45",
+      "name": "libcurl",
+      "from": "8.21.0-9.fc45",
+      "to": "8.21.0-10.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "openvpn",
-      "from": "2.7.9-1.fc45",
-      "to": "2.7.10-1.fc45",
+      "name": "libdnf5",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "pam_oo7",
-      "from": "0.7.3-3.fc45",
-      "to": "0.7.3-4.fc45",
+      "name": "libdnf5-cli",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "rpm-sequoia",
-      "from": "1.10.3-1.fc45",
-      "to": "1.10.3-2.fc45",
+      "name": "libdnf5-plugin-appstream",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "scx-scheds",
-      "from": "1.1.4-1.fc45",
-      "to": "1.1.5-1.fc45",
+      "name": "libdnf5-plugin-expired-pgp-keys",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "selinux-policy",
-      "from": "45.26-1.fc45",
-      "to": "45.27-1.fc45",
+      "name": "libdnf5-plugin-systemd-inhibit",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "selinux-policy-targeted",
-      "from": "45.26-1.fc45",
-      "to": "45.27-1.fc45",
+      "name": "libpcap",
+      "from": "14:1.10.7-1.fc45",
+      "to": "14:1.11.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libshaderc",
+      "from": "2026.2-3.fc45",
+      "to": "2026.4-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "perf",
+      "from": "7.3.6-300.fc45",
+      "to": "7.3.7-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-audit",
+      "from": "4.2.1-2.fc45",
+      "to": "4.2.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-libdnf5",
+      "from": "5.4.8.0-2.fc45",
+      "to": "5.4.9.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "spirv-tools-libs",
+      "from": "2026.2-3.fc45",
+      "to": "2026.4-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "vulkan-loader",
+      "from": "1.4.350.0-2.fc45",
+      "to": "1.4.363.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "wpa_supplicant",
+      "from": "1:2.12-1.fc45",
+      "to": "1:2.12.1-1.fc45",
       "direction": "upgraded"
     }
   ]
