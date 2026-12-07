@@ -30,6 +30,16 @@ There are a few things you can see, though:
 * An error from `pulsar` now starts with `pulsar:`. It used to start with a bash script's name and a line number.
 * Where an app printed a whole Python traceback, it now prints the traceback's last line.
 
+Speed wasn't the goal, but some fell out of it. The bash `pulsar` started a separate program (`jq`, `grep`, `awk`, `stat`) for most small steps, and the Rust one does those steps itself. These are medians on a Legion Pro 7 (Core Ultra 9 275HX), with the last bash and Python versions run beside 26.12.1:
+
+* `pulsar --help`: 19 ms before, 1 ms now.
+* `pulsar manifest --json`: 44 ms before, 15 ms now.
+* `pulsar doctor --json`: 321 ms and 147 programs started before, 177 ms and 26 now.
+* `pulsar agent sessions --json`, with 13 sessions: 447 ms and 239 programs started before, 45 ms and 34 now.
+* The theme engine listing the themes: 70 ms before, 7 ms now.
+
+The apps changed less, because most of what an app uses is GTK. Pulsar Settings takes about 82 MB of memory where it took 103 MB, and Themes and Pulsar Commands dropped by about the same 20 MB. A command that spends its time waiting on something else, like `pulsar update --check`, takes as long as it did.
+
 Where a library or a tool already does a job, the new programs use it. That means crates that Fedora packages, which cargo compiles offline, and the tools already in the image, like `git`, `tmux` and `podman`. A shell still runs in a few places where a shell is the thing to run, such as the line that starts an agent inside its tmux pane.
 
 ## An Inbox in the Agents app
