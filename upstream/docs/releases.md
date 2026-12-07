@@ -40,10 +40,12 @@ them run any command on the host.
   an app printed a whole Python traceback, it prints the traceback's last
   line. An error that the old `pulsar` printed with a bash script's name
   and line number now starts with `pulsar:`.
-- Starting or attaching to an agent session in tmux, and the two
-  watchers behind crash and GPU-fault notifications, still run the bash
-  code behind the Rust `pulsar`. `agent undo` and agent notifications
-  still use a Python helper to read files an agent can write.
+- Where a library or a tool already does a job, the programs use it:
+  crates Fedora packages (cargo compiles them offline), and the tools the
+  image ships, such as `git`, `tmux` and `podman`.
+- Short shell lines remain where a shell is what runs them: the line a
+  tmux pane starts an agent or a job with, and a command sent to another
+  machine, a toolbox or a terminal window.
 
 ### The Agents app
 
@@ -126,6 +128,11 @@ them run any command on the host.
   default branch through when that branch wasn't known at setup.
 - `pulsar machine` works with another machine whose login shell is fish
   or dash.
+- Starting a sandboxed session no longer needs `python3` on the host.
+- Without `git`, `pulsar agent sessions --json` still lists every session,
+  with no snapshots, and says once that git can't be run. It listed none.
+- `pulsar agent undo <session> --file` on a path that goes through a
+  symbolic link says so in one line. Before, git's own error came first.
 
 ### Gaming
 
@@ -167,6 +174,11 @@ them run any command on the host.
 
 ### Also
 
+- `pulsar open <app>` opens one of Pulsar's apps from a terminal:
+  `settings` (or `settings updates`, `settings appearance`,
+  `settings agents` for a page), `agents` (or `agents <session>`), `themes`,
+  `commands`, `welcome` and `whats-new`. The terminal gets its prompt
+  back, and closing it leaves the app open.
 - Pulsar Commands hands sums to `qalc` (Qalculate), which the image now
   includes, so it takes anything `qalc` does: `3 mi + 188 yd in km`,
   `72 fahrenheit in celsius`, `sqrt(2)`, `today + 90 days`. "in" works as
@@ -190,6 +202,8 @@ them run any command on the host.
 - Welcome to Pulsar no longer keeps a CPU core at 100% while it is open.
 - In Pulsar Settings, Roll Back… appears once there is an image to go back
   to. A click before that failed.
+- `pulsar theme import base16` reads a base16 scheme as YAML proper: quoted keys
+  and a `#` inside a name work, and a file indented with tabs is refused.
 - `pulsar theme revert` no longer stops part way when the theme's
   extension is the only one on. A shared theme whose slug isn't letters,
   digits, `-` and `_` is refused; one could write and delete files outside
@@ -202,6 +216,11 @@ them run any command on the host.
   `GITHUB_TOKEN=`, and a password in a URL. `pulsar doctor` and `report`
   no longer fail on a crash in a program whose path has a quote in it
   (Baldur's Gate 3).
+- `sudo pulsar checkpoint diff` and `restore` stop, with nothing changed,
+  when a checkpoint's saved list of files is empty or can't be read.
+  Before, every file read as removed, and restore acted on that.
+- `pulsar job log` keeps the text after a line-clearing control sequence.
+  "Done." could show as "ne.".
 - `sudo pulsar checkpoint` sees and restores edits to `/etc` files with a
   backslash in their name, such as the units
   `systemctl edit 'var-mnt\x2ddata.mount'` makes.
