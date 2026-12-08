@@ -2,10 +2,10 @@
   "image": "pulsar-nvidia",
   "variant": "nvidia-open",
   "release": "26.12.1",
-  "version": "45.20261207.0",
+  "version": "45.20261208.0",
   "base": "fedora-silverblue:45",
-  "built": "2026-12-07T05:42:37Z",
-  "kernel": "7.3.7-300.fc45.x86_64",
+  "built": "2026-12-08T03:17:14Z",
+  "kernel": "7.3.8-300.fc45.x86_64",
   "components": {
     "scheduler": "eevdf",
     "sched_ext": "opt-in (scx.service)",
