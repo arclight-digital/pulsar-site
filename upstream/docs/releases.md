@@ -81,6 +81,13 @@ them run any command on the host.
   row, and a gray dot marks a change you haven't seen. Nothing pulses any
   more: the pulse redrew the window on every frame of the display, and
   the app's memory grew until it froze (4.3 GB after three days).
+- A window that stops responding for 30 seconds restarts itself. Your
+  sessions keep running and are there when it comes back; a command
+  running in a shell tab ends. Seen once on the NVIDIA image: after the
+  laptop woke from sleep, the app waited inside the graphics driver for a
+  frame that never finished. The app also writes what each of its threads
+  was doing to `~/.local/state/pulsar/agents-freeze.log` after 15 seconds,
+  and won't restart twice within 10 minutes.
 - A stopped session's page says when it stopped, what Continue picks up
   and what is waiting there, with Continue and Archive.
 - Changes has "The agent's last turn": what the agent changed in the turn
@@ -174,6 +181,9 @@ them run any command on the host.
 
 ### Also
 
+- Discord no longer says you're playing a game while Steam runs that
+  game's install script after an update (about 30 seconds of "Playing The
+  Witcher 3" with the game closed).
 - `pulsar open <app>` opens one of Pulsar's apps from a terminal:
   `settings` (or `settings updates`, `settings appearance`,
   `settings agents` for a page), `agents` (or `agents <session>`), `themes`,
