@@ -28,44 +28,46 @@ const shown = [
 
 <div class="iso">
   <p class="lede">
-    The standard image (Intel or AMD graphics) and the NVIDIA image each get a new installer ISO
-    every week, built from the published image. It boots into Pulsar's own installer, where you
-    pick a disk and set a passphrase, and the next thing you see is Pulsar's first boot. The
+    The vanilla image (Intel or AMD graphics) and the NVIDIA image each get a weekly installer ISO
+    built from the published image. Each ISO boots straight into Pulsar's installer, and its
     checksums are signed with Pulsar's release&nbsp;key.
   </p>
 
   <div class="grid">
     <div>
       <ul class="isos">
-        <DownloadRow which="standard" file={ISOS.vanilla} sums={SUMS} />
+        <DownloadRow which="vanilla" file={ISOS.vanilla} sums={SUMS} />
         <DownloadRow which="nvidia" file={ISOS.nvidia} sums={SUMS} />
       </ul>
       <p class="hint">
         Write it to a USB&nbsp;stick with GNOME&nbsp;Disks or <code>dd</code> and boot from&nbsp;it.
-        The <code>.json</code> file next to each ISO has the digest of the image it installs.
+        The <code>.json</code> file next to each ISO holds the digest of the image it installs.
       </p>
     </div>
 
     <div>
       <p class="cap">
-        <span>The private half of the release key never leaves the signing&nbsp;host.</span>
+        <span>Verify the checksum manifest and ISO (substitute <code>{ISOS.nvidia}</code> for NVIDIA):</span>
       </p>
       <arc-code-block
         class="theme-fixed-dark"
-       
         language="bash"
         filename="verify"
         code={shown}
         data-copy={VERIFY}
       ></arc-code-block>
       <p class="hint">
-        The public half is published next to the ISOs and committed to the repo as{' '}
-        <code>keys/cosign.pub</code>. Every signature is checked against the committed copy before
-        anything is published. ISOs published before November 9, 2026 were signed with an earlier
-        key, kept as{' '}
+        The private half of the release key never leaves the signing host. The public half is
+        published next to the ISOs and committed to the repo as <code>keys/cosign.pub</code>. Every
+        signature is checked against the committed copy before anything is published. ISOs published
+        before November 9, 2026 were signed with an earlier key, kept as{' '}
         <a href={`${REPO}/blob/main/keys/cosign-before-2026-11-09.pub`}><code>keys/cosign-before-2026-11-09.pub</code></a>.
       </p>
-      <p class="hint">Each signature is also logged in Rekor, Sigstore’s public transparency log. The <code>.sigstore.json</code> file holds the log entry, and cosign checks it along with the&nbsp;key.</p>
+      <p class="hint">
+        Each signature is logged in Rekor, Sigstore's public transparency log. The{' '}
+        <code>.sha256.sigstore.json</code> bundle holds the signature and log entry for{' '}
+        <code>cosign --bundle</code>, and <code>.sha256.sig</code> is the detached signature alone.
+      </p>
     </div>
   </div>
 </div>

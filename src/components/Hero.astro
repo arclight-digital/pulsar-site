@@ -135,7 +135,7 @@ const news = await bannerPost();
       src={SHOT}
       srcset={SHOT && shotSrcset(SHOT)}
       sizes="(max-width: 76rem) 100vw, 72rem"
-      alt={`The Pulsar desktop in the ${label(FIRST)} theme`}
+      alt={FIRST.slug === 'pulsar' ? 'The Pulsar desktop in its default dark theme, showing GNOME Shell, a terminal, and themed windows' : `The Pulsar desktop in the ${label(FIRST)} theme`}
       width="1600"
       height="1000"
       decoding="async"

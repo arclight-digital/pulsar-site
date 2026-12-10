@@ -14,7 +14,7 @@ import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID } from '../../data/site';
 
 const DESCRIPTION =
-  'For people moving from Windows or macOS: which computers can run Pulsar, how to make the USB stick and keep Windows, and where your apps and shortcuts went.';
+  'For people moving from Windows or macOS: hardware support, making a USB stick, keeping Windows alongside Pulsar, and where your apps and shortcuts are.';
 
 const BITLOCKER = [
   'manage-bde -status C:          # is BitLocker on?',
@@ -30,47 +30,50 @@ const APPS = [
 
 const UPDATES = [
   '$ pulsar update --check',
-  'up to date: 45.20261109.0 (ghcr.io/arclight-digital/pulsar-nvidia:latest)',
+  'up to date: 45.20261209.0 (ghcr.io/arclight-digital/pulsar-nvidia:latest)',
   '',
   '$ pulsar status',
   'STATE    VERSION       IMAGE                                         PINNED',
-  'booted   45.20261109.0 ghcr.io/arclight-digital/pulsar-nvidia:latest no',
-  '-        45.20261108.0 ghcr.io/arclight-digital/pulsar-nvidia:latest no',
+  'booted   45.20261209.0 ghcr.io/arclight-digital/pulsar-nvidia:latest no',
+  '-        45.20261208.0 ghcr.io/arclight-digital/pulsar-nvidia:latest no',
 ].join('\n');
 
 const UPDATE_CMDS = [
   'sudo pulsar update   # the system, from your next restart',
-  'flatpak update       # your apps, or use Software',
+  'flatpak update       # your apps, or use GNOME Software',
 ].join('\n');
 
-const CLOCK = 'timedatectl set-local-rtc 1 --adjust-system-clock';
+const CLOCK = 'sudo timedatectl set-local-rtc 1';
 
 // what you did before, and what it is here
 const HABITS: [string, string, string][] = [
-  ['Start menu', 'Spotlight, Launchpad', 'Press Super and type. Super+A shows every app.'],
+  ['Start menu', 'Spotlight, Launchpad', 'Press Super+Space for Pulsar Commands (apps, files, calculations, and Pulsar actions), or press Super and type. Super+A shows every app.'],
   ['Taskbar', 'Dock', 'The dash, in the overview. Right-click an app there to pin it.'],
-  ['Settings, Control Panel', 'System Settings', 'Settings, in the app grid, or Super and type what you want.'],
+  ['Settings, Control Panel', 'System Settings', 'GNOME Settings for system hardware and accounts, and Pulsar Settings for themes, updates, and coding agents.'],
   ['Microsoft Store, a .exe', 'App Store, a .dmg', 'GNOME Software, or flatpak install. Both install Flatpaks.'],
   ['Windows Update', 'Software Update', 'Downloads in the background and offers a restart in a notification. Updates never restart the computer.'],
   ['File Explorer', 'Finder', 'Files. Your folders are under /home/you, called ~ for short.'],
   ['Task Manager', 'Activity Monitor', 'System Monitor, in the app grid.'],
-  ['Terminal, PowerShell', 'Terminal', 'Ptyxis, which Pulsar’s themes recolor along with the desktop.'],
+  ['Terminal, PowerShell', 'Terminal', "Ptyxis, which Pulsar's themes recolor along with the desktop."],
   ['System Restore', 'Time Machine (the system half)', 'Pick the previous build in the boot menu. That restores the system, not your files.'],
 ];
 
 const KEYS: [string, string, string, string][] = [
-  ['Super', 'The overview: windows, workspaces and search', 'Win', 'Cmd+Space'],
+  ['Super+Space', 'Pulsar Commands: launch apps, find files, run calculations, and open Pulsar actions (moves to Super+/ if you use multiple keyboard layouts)', 'PowerToys Run', 'Cmd+Space'],
+  ['Super', 'The overview: windows, workspaces, and search', 'Win', 'Mission Control'],
   ['Super+A', 'Every app', 'Win, then All apps', 'Launchpad'],
   ['Alt+Tab', 'Switch apps. Alt+` switches windows of one app', 'Alt+Tab', 'Cmd+Tab'],
   ['Super+←/→', 'Snap a window to half the screen', 'Win+←/→', 'drag it to the edge'],
   ['Super+↑/↓', 'Maximize, and back', 'Win+↑/↓', 'the green button'],
+  ['Super+F', 'Toggle fullscreen on any window (helpful for borderless games under the top bar)', '', 'Ctrl+Cmd+F'],
   ['Super+H', 'Minimize', 'Win+↓', 'Cmd+M'],
   ['Super+PgUp/PgDn', 'Switch workspace', 'Win+Ctrl+←/→', 'Ctrl+←/→'],
   ['Super+V', 'Notifications and the calendar', 'Win+N', 'click the clock'],
   ['Print', 'Screenshot or screen recording', 'Win+Shift+S', 'Cmd+Shift+5'],
+  ['Super+Print', 'Copy text from an area of the screen to the clipboard, if that shortcut was free', '', ''],
   ['Super+L', 'Lock the screen', 'Win+L', 'Ctrl+Cmd+Q'],
   ['Ctrl+Q', 'Quit an app. Alt+F4 closes a window here too', 'Alt+F4', 'Cmd+Q'],
-  ['Super+T', 'Pulsar’s theme picker, if that shortcut was free', '', ''],
+  ['Super+T', 'Themes, if that shortcut was free', '', ''],
 ];
 
 // Flathub IDs, each checked with `flatpak remote-info flathub <id>`
@@ -109,8 +112,8 @@ const TOC = [
   { id: 'updates', label: 'Updates', level: 2 },
   { id: 'keys', label: 'Keyboard shortcuts', level: 2 },
   { id: 'games', label: 'Games', level: 2 },
-  { id: 'limits', label: 'What won’t work here', level: 2 },
-  { id: 'stuck', label: 'When you’re stuck', level: 2 },
+  { id: 'limits', label: "What won't work here", level: 2 },
+  { id: 'stuck', label: "When you're stuck", level: 2 },
 ];
 ---
 
@@ -124,25 +127,26 @@ const TOC = [
 >
   <h1>From Windows or macOS</h1>
   <p class="intro">
-    You can make the Pulsar USB stick from Windows or macOS and keep Windows on the same disk. Check
-    your computer against the table below first. Apple silicon Macs and Intel Macs from 2018 to 2020
-    can’t run Pulsar.
+    You can make the Pulsar USB stick from Windows or macOS and keep Windows on the same disk.
+    Check hardware support first: Apple silicon Macs and T2 Intel Macs (most 2018 to 2020 models)
+    can't run Pulsar.
   </p>
 
   <h2 id="can-it">Which computers can run it</h2>
   <table>
-    <thead><tr><th>You have</th><th>Pulsar?</th></tr></thead>
+    <thead><tr><th>You have</th><th>Supported?</th></tr></thead>
     <tbody>
       <tr>
         <td>A Windows PC with Intel or AMD graphics</td>
-        <td>Yes, with the standard download.</td>
+        <td>Yes, with the vanilla download.</td>
       </tr>
       <tr>
         <td>A Windows PC with an NVIDIA GeForce card</td>
         <td>
           Yes for GTX 16 and RTX 20 series cards and newer, with the NVIDIA download. It ships only
-          NVIDIA’s open driver (<code>nvidia-open</code>), which doesn’t support GTX 10 series and
-          older cards, so use the standard download for those.
+          NVIDIA's open driver (<code>nvidia-open</code>), which doesn't support GTX 10 series and
+          older cards. Use the vanilla download for those (which uses nouveau, with limited 3D
+          performance).
         </td>
       </tr>
       <tr>
@@ -152,15 +156,15 @@ const TOC = [
         </td>
       </tr>
       <tr>
-        <td>An Intel Mac, 2018 to 2020</td>
+        <td>An Intel Mac with a T2 chip (most 2018 to 2020 models)</td>
         <td>
-          No. The T2 chip’s keyboard, trackpad and audio need drivers Fedora’s kernel lacks.
+          No. The T2 chip's keyboard, trackpad, and audio need drivers Fedora's kernel lacks.
         </td>
       </tr>
       <tr>
         <td>An older Intel Mac</td>
         <td>
-          Maybe, but it’s untested. Broadcom Wi-Fi needs a driver the image lacks, so keep a wired
+          Maybe, but it's untested. Broadcom Wi-Fi needs a driver the image lacks, so keep a wired
           connection handy.
         </td>
       </tr>
@@ -170,7 +174,7 @@ const TOC = [
 
   <h2 id="backup">Before you start</h2>
   <p>
-    <strong>Back up everything you want to keep</strong> to an external drive or a cloud.
+    <strong>Back up everything you want to keep</strong> to an external drive or cloud storage.
   </p>
   <ul>
     <li>
@@ -184,7 +188,7 @@ const TOC = [
     </li>
     <li>
       Deactivate anything that counts devices (Adobe, Office, some games), and export or sync your
-      browser’s passwords.
+      browser's passwords.
     </li>
   </ul>
   <arc-code-block class="theme-fixed-dark" filename="PowerShell (admin)" code={BITLOCKER}></arc-code-block>
@@ -192,17 +196,18 @@ const TOC = [
   <h2 id="stick">Make the USB stick</h2>
   <p>
     You need a USB stick of 8&nbsp;GB or more, which will be erased, and the ISO from{' '}
-    <a href="/#install">Get Pulsar</a>.
+    <a href="/#install">Download Pulsar</a>.
   </p>
   <h3>From Windows or macOS: Fedora Media Writer</h3>
   <p>
-    Install Fedora Media Writer from fedoraproject.org, choose <strong>Select .iso file</strong>,
-    pick the Pulsar ISO and the stick, and write.
+    Install Fedora Media Writer from{' '}
+    <a href="https://fedoraproject.org/workstation/download">fedoraproject.org</a>, choose{' '}
+    <strong>Select .iso file</strong>, pick the Pulsar ISO and the stick, and write.
   </p>
-  <h3>Rufus, balenaEtcher or Ventoy</h3>
+  <h3>Rufus, balenaEtcher, or Ventoy</h3>
   <p>
-    These work too. In Rufus, pick <strong>DD</strong> mode. Ventoy works with the current ISO; read the{' '}
-    <a href="/docs/install#iso">warning about old downloads</a> first.
+    These work too. In Rufus, pick <strong>DD</strong> mode. Ventoy works with the current ISO. Read
+    the <a href="/docs/install#iso">warning about old downloads</a> first.
   </p>
   <p class="hint">
     To verify the download, see <a href="/docs/install#iso">Install</a>.
@@ -212,7 +217,7 @@ const TOC = [
   <ul>
     <li>
       On a PC, restart with the stick in and tap the boot menu key (usually{' '}
-      <arc-kbd>F12</arc-kbd>, <arc-kbd>F11</arc-kbd>, <arc-kbd>F8</arc-kbd> or <arc-kbd>Esc</arc-kbd>).
+      <arc-kbd>F12</arc-kbd>, <arc-kbd>F11</arc-kbd>, <arc-kbd>F8</arc-kbd>, or <arc-kbd>Esc</arc-kbd>).
       Pick the USB entry.
     </li>
     <li>
@@ -225,34 +230,34 @@ const TOC = [
   </p>
 
   <h2 id="dual-boot">Keeping Windows</h2>
-  <p>To keep Windows on the same disk and pick one at power-on, do these in order.</p>
+  <p>To keep Windows on the same disk and choose between them at startup, follow these steps in order.</p>
   <ol>
     <li>
-      In Disk Management, right-click C: and choose <strong>Shrink Volume</strong>. Pulsar needs
-      36&nbsp;GB (the installer counts that as 39&nbsp;GB), and 100&nbsp;GB or more if you play
-      games. Leave the space unallocated.
+      In Disk Management, right-click C: and choose <strong>Shrink Volume</strong>. Pulsar needs at
+      least 36&nbsp;GiB (enter at least 37000&nbsp;MB in Shrink Volume; the installer displays this
+      as 39&nbsp;GB), and 100&nbsp;GB or more if you play games. Leave the space unallocated.
     </li>
     <li>
       Turn off Fast Startup (Control Panel → Power Options → Choose what the power buttons do), or
       the Windows drive stays locked.
     </li>
     <li>
-      Turn off BitLocker and let it finish decrypting. The installer won’t install beside a drive
+      Turn off BitLocker and let it finish decrypting. The installer won't install beside a drive
       that has it on.
     </li>
     <li>
-      In the installer, pick the disk, then <strong>Install alongside Windows</strong>. Windows’
-      partitions and boot files stay as they are, and Windows goes in the startup menu.
+      In the installer, pick the disk, then <strong>Install alongside Windows</strong>. Windows'
+      partitions and boot files stay untouched, and Windows goes in the startup menu.
     </li>
   </ol>
   <p>
-    If Windows isn’t in Pulsar’s boot menu, the PC’s boot menu lists{' '}
-    <strong>Windows Boot Manager</strong>. Files can open the Windows drive if Windows was shut
-    down fully.
+    If Windows isn't in Pulsar's boot menu, the PC's boot menu lists{' '}
+    <strong>Windows Boot Manager</strong>. The <strong>Files</strong> app can open the Windows
+    drive if Windows was shut down fully.
   </p>
   <p>
-    Windows keeps the hardware clock in local time and Pulsar keeps it in UTC, so after you’ve been
-    in Windows the clock can be off by your time zone. This makes Pulsar use local time too.
+    Windows keeps the hardware clock in local time and Pulsar keeps it in UTC, so after you've been
+    in Windows the clock can be off by your time zone. This command sets Pulsar to local time too:
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="clock" code={CLOCK}></arc-code-block>
 
@@ -266,28 +271,30 @@ const TOC = [
     </tbody>
   </table>
   <p>
-    Window buttons are at the top right. To move them left: GNOME Tweaks →{' '}
+    Window buttons are at the top right. To move them left, open GNOME Tweaks →{' '}
     <strong>Windows → Titlebar Buttons → Placement</strong>. Tap-to-click and two-finger scrolling
     are on.
   </p>
   <p>
     There is no <code>C:\</code>. Your files are in your home folder, <code>/home/you</code>, and the
     system is a separate read-only image. An update replaces the image and leaves your home folder
-    alone. <a href="/docs/where-things-go">Where things go</a> has a table of the other folders.
+    alone. <a href="/docs/where-things-go">Where things go</a> lists the other folders.
   </p>
 
   <h2 id="apps">Installing apps</h2>
   <p>
-    Apps are Flatpaks from Flathub. Install them in GNOME Software, or in the terminal.
+    Apps are Flatpaks from Flathub and Fedora. Install them in GNOME Software (listed as{' '}
+    <strong>Software</strong> in the app grid), or in the terminal.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="flatpak" code={APPS}></arc-code-block>
   <p>
     Firefox is built in. The first boot with a network installs a starting set (text editor,
-    calculator, image, PDF, video and music viewers, Steam, Heroic, Discord, OBS Studio and more),
-    and Pulsar doesn’t put back any you remove.
+    calculator, image and PDF viewers, video and music players, Steam, Faugus, Heroic, Bottles,
+    Discord, and OBS Studio; full list in <a href="/docs/where-things-go#apps">Where things go</a>),
+    and Pulsar doesn't reinstall any you remove.
   </p>
   <h3>Replacements for common apps</h3>
-  <p>These are all on Flathub. Search for the name in Software.</p>
+  <p>These are all on Flathub. Search for the name in GNOME Software.</p>
   <table>
     <thead><tr><th>You used</th><th>Here</th></tr></thead>
     <tbody>
@@ -298,28 +305,31 @@ const TOC = [
   </table>
   <h3>Windows programs</h3>
   <p>
-    Bottles (installed) runs many Windows programs through Wine. Mac-only apps have no equivalent.
-    Utilities and older software often work in Bottles. Suites with activation, such as Microsoft
-    Office and Adobe Creative Cloud, mostly don’t, and their web versions work in the browser instead.
+    Bottles (installed) runs many Windows programs through Wine. There is no equivalent
+    compatibility layer for macOS apps. Utilities and older Windows software often work in Bottles.
+    Suites with online activation or DRM, such as Microsoft Office and Adobe Creative Cloud,
+    generally don't, so use their web versions in the browser.
   </p>
 
   <h2 id="updates">Updates</h2>
   <p>
-    The system updates as one image. It downloads in the background, and when it’s ready a
-    notification says <strong>Pulsar 45.x is ready</strong> and offers a Restart button. The new build
+    The system updates as one image. It downloads in the background, and when it's ready a
+    notification titled <strong>Pulsar update ready</strong> offers a Restart button. The new build
     starts at your next restart.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="update" code={UPDATE_CMDS}></arc-code-block>
   <arc-code-block class="theme-fixed-dark" filename="pulsar status" code={UPDATES}></arc-code-block>
   <p>
     In <code>pulsar status</code>, the row right after <code>booted</code> is the previous build. If
-    an update misbehaves, pick that build in the boot menu. <a href="/docs/updates">Updates and rollback</a> covers the rest.
+    an update misbehaves, pick that build in the boot menu. See{' '}
+    <a href="/docs/updates">Updates and rollback</a> for pinning, checkpoints, and
+    background-download settings.
   </p>
 
   <h2 id="keys">Keyboard shortcuts</h2>
   <p>
     <arc-kbd>Super</arc-kbd> is the Windows key (<arc-kbd>Cmd</arc-kbd> on a Mac keyboard). Tap it
-    and type an app’s name to open it.
+    and type an app's name to open it, or press <arc-kbd>Super+Space</arc-kbd> for Pulsar Commands.
   </p>
   <table>
     <thead><tr><th>Keys</th><th>Does</th></tr></thead>
@@ -336,37 +346,40 @@ const TOC = [
     </tbody>
   </table>
   <p>
-    Coming from a Mac, copy and paste are <arc-kbd>Ctrl+C</arc-kbd> and{' '}
-    <arc-kbd>Ctrl+V</arc-kbd>. In the terminal, <arc-kbd>Ctrl+Shift+C</arc-kbd> and{' '}
+    If you're coming from a Mac, copy and paste use <arc-kbd>Ctrl+C</arc-kbd> and{' '}
+    <arc-kbd>Ctrl+V</arc-kbd>. In the terminal, use <arc-kbd>Ctrl+Shift+C</arc-kbd> and{' '}
     <arc-kbd>Ctrl+Shift+V</arc-kbd> (<arc-kbd>Ctrl+C</arc-kbd> stops the running command).
   </p>
 
   <h2 id="games">Games</h2>
   <p>
-    Steam is installed, and most Windows games run through Proton. Heroic covers Epic, GOG and
-    Amazon. <a href="/docs/gaming">Gaming</a> has more.
+    Steam, Faugus, Heroic, and Bottles install on the first boot with a network. Most Windows games
+    run through Proton, and Heroic covers Epic, GOG, and Amazon. See{' '}
+    <a href="/docs/gaming">Gaming</a> for launch options, GameMode, and kernel settings.
   </p>
   <p>
-    Games whose anti-cheat blocks Linux won’t run (currently Valorant,
-    League of Legends, Fortnite, recent Call of Duty). Easy Anti-Cheat and BattlEye games work only
-    if the developer enabled Proton support. Check ProtonDB before wiping anything, or keep Windows.
+    Games whose anti-cheat blocks Linux won't run (as of late 2026, that includes Valorant, League
+    of Legends, Fortnite, and recent Call of Duty titles). Easy Anti-Cheat and BattlEye games work
+    only if the developer enabled Proton support. Check ProtonDB before wiping anything, or keep
+    Windows.
   </p>
 
-  <h2 id="limits">What won’t work here</h2>
+  <h2 id="limits">What won't work here</h2>
   <p>
-    Apple has no Linux clients for iCloud Drive, iMessage or AirDrop (iCloud’s website works).
-    Windows-only apps for RGB lighting, fans and peripherals don’t run.
+    Apple has no Linux clients for iCloud Drive, iMessage, or AirDrop (iCloud's website works).
+    Windows-only apps for RGB lighting, fans, and peripherals don't run.
   </p>
 
-  <h2 id="stuck">When you’re stuck</h2>
+  <h2 id="stuck">When you're stuck</h2>
   <p>Open the terminal (Super, type <em>terminal</em>) and run:</p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="health" code="pulsar doctor"></arc-code-block>
   <p>
-    Each check prints <code>ok</code>, <code>warn</code> or <code>FAIL</code>, and a warning or
+    Each check prints <code>ok</code>, <code>warn</code>, or <code>FAIL</code>, and a warning or
     failure can add a line saying what to do. To ask for help, share the output of{' '}
     <code>pulsar report --text</code>, and read it before you post it. It removes your hostname,
-    username, MAC, IPv4 and email addresses and the tokens it recognizes, but it copies log messages
-    as written. <a href="/docs/troubleshooting">Troubleshooting</a> has more.
+    username, MAC, IPv4, and email addresses plus passwords and tokens it recognizes, but it copies
+    log messages as written. See <a href="/docs/troubleshooting">Troubleshooting</a> for all doctor
+    checks, crash reports, and log commands.
   </p>
 </Docs>
 

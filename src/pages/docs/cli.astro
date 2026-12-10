@@ -3,11 +3,9 @@ import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID, REPO } from '../../data/site';
 
 const DESCRIPTION =
-  'The pulsar command’s usage text, with the page that explains each subcommand, plus the --json output and exit codes a script can rely on.';
+  "The pulsar command's usage text, with the page that explains each subcommand, plus the --json output and exit codes a script can rely on.";
 
-// The CLI's own usage text, verbatim from cli/pulsar. A transcript, not a
-// retyping: if the help changes, this is the place that has to change with it.
-
+// The CLI's own usage text, verbatim from rust/pulsar-cli.
 
 import { USAGE } from '../../data/cli';
 const usage = USAGE.join('\n');
@@ -33,13 +31,13 @@ const SETUP = [
 
 const OPEN = [
   'pulsar open settings           # Pulsar Settings',
-  'pulsar open settings updates   # on a page: appearance, updates or agents',
+  'pulsar open settings updates   # on a page: appearance, updates, or agents',
   'pulsar open agents             # the Agents app',
   'pulsar open agents work        # on the session named work',
   'pulsar open themes             # Themes',
   'pulsar open commands           # Pulsar Commands',
   'pulsar open welcome            # Welcome to Pulsar',
-  'pulsar open whats-new          # What’s New',
+  "pulsar open whats-new          # What's New",
 ].join('\n');
 
 const JSON_EXAMPLES = [
@@ -50,10 +48,11 @@ const JSON_EXAMPLES = [
 
 // where each command is explained properly
 const WHERE: [string, string, string][] = [
-  ['doctor, report', 'Troubleshooting', '/docs/troubleshooting'],
+  ['doctor, report, crashes', 'Troubleshooting', '/docs/troubleshooting'],
   ['status, update, rollback, pin, checkpoint', 'Updates and rollback', '/docs/updates'],
   ['theme', 'Themes', '/docs/themes'],
-  ['agent, mcp', 'Coding agents', '/docs/agents'],
+  ['open', "Opening Pulsar's apps", '#open'],
+  ['agent, mcp, job', 'Coding agents', '/docs/agents'],
   ['machine', 'Your other machines', '/docs/agents#machines'],
   ['setup', 'Where things go', '/docs/where-things-go'],
   ['manifest, changelog, sbom, verify', 'Provenance', '/docs/provenance'],
@@ -63,7 +62,7 @@ const TOC = [
   { id: 'usage', label: 'Usage', level: 2 },
   { id: 'json', label: 'For scripts', level: 2 },
   { id: 'setup', label: 'setup recipes', level: 2 },
-  { id: 'open', label: 'open: Pulsar’s apps', level: 2 },
+  { id: 'open', label: "Opening Pulsar's apps", level: 2 },
   { id: 'doctor', label: 'How doctor checks', level: 2 },
   { id: 'update', label: 'update and layered packages', level: 2 },
   { id: 'name', label: 'If a different pulsar runs', level: 2 },
@@ -79,15 +78,15 @@ const TOC = [
   jsonLd={JSONLD}
 >
   <h1>The pulsar command</h1>
-  <p class="intro"><code>pulsar</code> manages a Pulsar system. It’s one Rust program, <code>/usr/bin/pulsar</code>.</p>
+  <p class="intro"><code>pulsar</code> manages a Pulsar system. It's a Rust binary at <code>/usr/bin/pulsar</code>.</p>
 
   <h2 id="usage">Usage</h2>
   <arc-code-block class="theme-fixed-dark" filename="pulsar --help" code={usage}></arc-code-block>
   <p>
     Plain <code>pulsar</code> runs <code>doctor</code>. <code>pulsar help &lt;command&gt;</code> or{' '}
-    <code>--help</code> shows a command’s usage. Commands marked <code>(root)</code> need{' '}
-    <code>sudo</code>, and so do <code>setup apps</code>, <code>setup gamemode</code> and{' '}
-    <code>agent guard on|off</code>.
+    <code>--help</code> shows a command's usage. Commands marked <code>(root)</code> need{' '}
+    <code>sudo</code>, and so do <code>pin on|off</code>, <code>setup apps</code>,{' '}
+    <code>setup gamemode</code>, and <code>agent guard on|off</code>.
   </p>
   <table>
     <thead><tr><th>Commands</th><th>Explained in</th></tr></thead>
@@ -109,17 +108,17 @@ const TOC = [
   <h2 id="setup">setup recipes</h2>
   <p>
     <code>apps</code> and <code>gamemode</code> need <code>sudo</code>. <code>devbox</code>,{' '}
-    <code>quadlet</code> and <code>gamescale</code> set up your own account and refuse to run
-    under it.
+    <code>quadlet</code>, and <code>gamescale</code> set up your own account and refuse to run
+    under <code>sudo</code>.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="setup" code={SETUP}></arc-code-block>
   <p class="hint">The gamescale recipe is explained in <a href="/docs/gamescale#flatpak">gamescale</a>.</p>
 
-  <h2 id="open">open: Pulsar’s apps</h2>
+  <h2 id="open">Opening Pulsar's apps</h2>
   <p>
-    <code>pulsar open</code> starts one of Pulsar’s apps from a terminal. The terminal gets its
-    prompt back, and closing it leaves the app open. It needs a desktop session, so it does
-    nothing over SSH. It arrives with 26.12.1.
+    <code>pulsar open</code> starts one of Pulsar's apps from a terminal. The terminal gets its
+    prompt back, and closing the terminal leaves the app open. It needs a desktop session, so it
+    does nothing over SSH.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="open" code={OPEN}></arc-code-block>
 
@@ -128,16 +127,18 @@ const TOC = [
     The scheduler check reads <code>/sys/kernel/sched_ext/state</code>, which shows whether a
     sched_ext scheduler is attached even when <code>scx.service</code> reports active.{' '}
     <code>doctor</code> reads deployments through <code>rpm-ostree</code>, which works without
-    root. <code>bootc status</code> needs root. <code>pulsar sbom</code> builds its list from the
-    live rpm database, with the script that writes the published images’ SBOMs.
+    root (<code>bootc status</code> needs root). <code>pulsar sbom</code> builds its package list
+    from the live rpm database using the same Rust <code>rpm-sbom</code> tool that writes each
+    published image's SBOM.
   </p>
 
   <h2 id="update">update and layered packages</h2>
   <p>
     <code>bootc upgrade</code> drops packages layered with <code>rpm-ostree install</code>.{' '}
-    <code>pulsar update</code> uses <code>rpm-ostree upgrade</code> when you have layers (see
-    doctor’s <code>updates</code> line). <code>pulsar update --check</code> needs no root. More in{' '}
-    <a href="/docs/updates">Updates</a>.
+    <code>pulsar update</code> uses <code>rpm-ostree upgrade</code> when you have layers (see{' '}
+    <code>doctor</code>'s <code>updates</code> line). <code>pulsar update --check</code> needs no
+    root. See <a href="/docs/updates">Updates and rollback</a> for pinning, checkpoints, and
+    rollback commands.
   </p>
 
   <h2 id="name">If a different pulsar runs</h2>
@@ -145,8 +146,8 @@ const TOC = [
     The Pulsar code editor has a <code>pulsar</code> command too. If its AppImage is linked into{' '}
     <code>~/.local/bin</code>, that copy comes first on <code>PATH</code> and you need to type{' '}
     <code>/usr/bin/pulsar</code>. A layered RPM of the editor overwrites{' '}
-    <code>/usr/bin/pulsar</code>, and the fix is removing the package. The editor’s Flatpak doesn’t
-    collide. doctor’s <code>cli</code> check reports both cases.
+    <code>/usr/bin/pulsar</code>, and the fix is removing the package. The editor's Flatpak doesn't
+    collide. <code>doctor</code>'s <code>cli</code> check reports both cases.
   </p>
-  <p class="hint">The source is <a href={`${REPO}/blob/main/cli/pulsar`}>cli/pulsar</a>.</p>
+  <p class="hint">The source is <a href={`${REPO}/tree/main/rust/pulsar-cli`}>rust/pulsar-cli</a>.</p>
 </Docs>

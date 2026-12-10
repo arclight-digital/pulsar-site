@@ -18,7 +18,7 @@ export const BANNER_DAYS = 30;
 /** The blog in one line: the index's lede and meta description and the RSS
     channel read this; the share card says the first half of it. */
 export const BLOG_DESCRIPTION =
-  'Posts by Nick Duncan about Pulsar releases and about moving Pulsar to new Fedora and GNOME versions, such as Fedora 45 with GNOME 51.';
+  'Release notes, feature walkthroughs, and Fedora and GNOME upgrade posts for Pulsar, written by Nick Duncan at Arclight.';
 
 // "fedora-silverblue:45" -> 45. NaN when the manifest says nothing usable,
 // which holds every gated post back rather than guessing.

@@ -13,29 +13,27 @@ import DiffRow from './DiffRow.astro';
 import { changelog, manifest, release, version } from '../data/build';
 import { arithmetic, digest } from '../data/digest';
 import { BUILD_STATUS, SUBLINE, TAGLINE } from '../data/site';
+import { THEMES } from '../data/themes';
 
-const DESCRIPTION = `${SUBLINE} Fedora Silverblue with 24 desktop themes, and Steam installed on first boot.`;
+const DESCRIPTION = `${SUBLINE} ${THEMES.length} desktop themes, coding agents, gaming tools, and nightly builds.`;
 
 // What a fresh install already has, one line each, with the command that
-// shows it on a Pulsar machine. Each is checked against the OS repo: agent
-// list and theme list are cli/pulsar's, Steam, Heroic and Bottles are
-// Flatpaks (flatpaks.list), flathub is a doctor check, verify checks the
-// image's signature, open settings is the CLI's `pulsar open` (26.12.1).
+// shows it on a Pulsar machine. Each is checked against the OS repo.
 const READY: [string, string | null][] = [
-  ['A coding agent, set up at first login', 'pulsar agent list'],
-  ['Glass menus and windows, with 24 themes', 'pulsar theme list'],
-  ['Steam, Heroic and Bottles, plus gamescope and MangoHud', 'flatpak list --app'],
+  ['Optional coding agent setup at first login', 'pulsar agent list'],
+  [`Glass menus and windows, with ${THEMES.length} themes`, 'pulsar theme list'],
+  ['Steam, Faugus, Heroic, and Bottles on first online boot', 'flatpak list --app'],
   ['Unfiltered Flathub in GNOME Software', 'pulsar doctor flathub'],
-  ['Signed builds with Secure Boot on, plus an NVIDIA variant', 'pulsar verify'],
-  ['Pulsar Settings: one place for appearance and updates', 'pulsar open settings'],
+  ['Signed images logged in Rekor', 'pulsar verify'],
+  ['Pulsar Settings for appearance, updates, and agents', 'pulsar open settings'],
 ];
 
 // The nightly loop, left to right. The last station is the safety net.
 const LOOP = [
-  { i: 'moon', t: 'Built when something changed', d: 'Only on nights when Fedora Silverblue’s packages, Pulsar’s repo or the extra packages Pulsar installs have changed.' },
+  { i: 'moon', t: 'Built when something changed', d: "Only on nights when Fedora Silverblue's base image, the Pulsar repo, or Pulsar's added packages have changed." },
   { i: 'download-simple', t: 'Downloaded on AC power', d: 'In the background, on an unmetered connection, 20 minutes after boot and about every 12 hours after that.' },
   { i: 'arrow-clockwise', t: 'Applied at your next restart', d: 'The notification has a Restart button. Updates never restart the computer themselves.' },
-  { i: 'shield-check', t: 'Rolled back after three failed boots', d: 'greenboot checks each boot for a working desktop. After the third failure it restarts into the previous build.' },
+  { i: 'shield-check', t: 'Rolled back after three failed boots', d: 'greenboot checks each boot for a working desktop. After the third failure in a row, it restarts into the previous build.' },
 ];
 
 // Last night's build, as the nightly published it: when it was built, and the
@@ -60,7 +58,7 @@ const short = (d: string) => `${d.replace(/^sha256:/, 'sha256:').slice(0, 19)}�
 const SCREEN = 2560;
 const MODES = [
   { key: 'small', what: 'XWayland at 1×', res: [1920, 1200], you: 'Stretched to fit, blurry' },
-  { key: 'big', what: 'GNOME’s default', res: [3840, 2400], you: 'Shrunk to fit, ', cost: 2.25 },
+  { key: 'big', what: "GNOME's default", res: [3840, 2400], you: 'Shrunk to fit, ', cost: 2.25 },
   { key: 'native', what: 'With gamescale', res: [2560, 1600], you: 'Native, pixel for pixel', native: true },
 ];
 ---
@@ -80,11 +78,12 @@ const MODES = [
       <section class="chapter intro" id="about" aria-labelledby="about-h">
         <div class="intro-copy">
           <h2 id="about-h" class="statement">
-            The setup <span class="lift">is already done.</span>
+            What comes <span class="lift">set up</span>
           </h2>
           <p class="big">
-            Pulsar is Fedora Silverblue, and more. Updates download in the background and take over
-            when you restart, and you can roll back easily with <code>sudo pulsar rollback</code>.
+            Pulsar ships as a single signed OS image built on Fedora Silverblue. Updates download
+            in the background and apply when you restart, and <code>sudo pulsar rollback</code>
+            returns to the previous build.
           </p>
         </div>
         <ul class="ready">
@@ -105,9 +104,9 @@ const MODES = [
         <div>
           <h2 id="games-h">Gaming</h2>
           <p class="lede">
-            Steam, Faugus, Heroic and Bottles install on first boot, and GameMode, MangoHud and
-            gamescope are in the image. NVIDIA cards get their
-            own image with the driver built in.
+            GameMode, MangoHud, gamescope, and controller rules ship in the image, and Steam,
+            Faugus, Heroic, and Bottles install on the first boot with a network. GeForce GTX 16
+            and RTX 20+ cards get an NVIDIA image with the driver built in.
           </p>
           <h3 class="gs-h">
             <img src="/assets/gamescale.svg" alt="" width="32" height="32" loading="lazy" decoding="async" />
@@ -116,18 +115,18 @@ const MODES = [
           <p class="gs-p">
             <span data-gs="open">Take a screen with</span> <span data-gs="panel">2560×1600</span> pixels<span data-gs="join">. At</span>
             <span data-gs="pct">133%</span> scaling, GNOME treats it as <span data-gs="logical">1920×1200</span>.
-            Games render at <span data-gs="times">twice</span> that, <span data-gs="xw">3840×2400</span>, and get
+            X11 games render at <span data-gs="times">twice</span> that, <span data-gs="xw">3840×2400</span>, and get
             shrunk to fit. gamescale sets scaling to 100% while a game runs, so it renders at the real
             <span data-gs="panel">2560×1600</span>, and puts it back when the game quits.
           </p>
           <arc-code-block class="theme-fixed-dark" language="bash" filename="Steam launch options" code="gamescale %command%"></arc-code-block>
-          <p class="more"><a href="/docs/gamescale">How gamescale works →</a></p>
+          <p class="more"><a href="/docs/gamescale">How gamescale works <span aria-hidden="true">→</span></a></p>
         </div>
         <figure class="modes">
           <figcaption>
-            <span class="m-cap"><span data-gs="a">A</span> <span data-gs="panel">2560×1600</span> display at <span data-gs="pct">133%</span> scaling</span>
+            <span class="m-cap"><span data-gs="a">A</span> <span data-gs="panel">2560×1600</span> screen at <span data-gs="pct">133%</span> scaling</span>
             <span class="legend">
-              <span><i class="key key-screen" aria-hidden="true"></i>Your screen</span>
+              <span><i class="key key-screen" aria-hidden="true"></i><span data-gs="legend">The screen</span></span>
               <span><i class="key key-render" aria-hidden="true"></i>What the game renders</span>
             </span>
           </figcaption>
@@ -191,11 +190,12 @@ const MODES = [
               open: 'Your screen has',
               join: ', but at',
               a: 'Your',
+              legend: 'Your screen',
               panel: x(pw, ph),
               pct: `${Math.round(s * 100)}%`,
               logical: x(lw, lh),
               xw: x(lw * n, lh * n),
-              times: n === 2 ? 'twice' : 'three times',
+              times: n === 2 ? 'twice' : n === 3 ? 'three times' : `${n} times`,
               cost: String(cost),
             };
             for (const el of document.querySelectorAll('#games [data-gs]')) el.textContent = text[el.dataset.gs];
@@ -220,11 +220,11 @@ const MODES = [
         <div class="n-copy">
           <h2 id="rot-h">Nightly builds</h2>
           <p class="lede">
-            Each update is a whole new build of Pulsar, made overnight on top of Fedora Silverblue’s
-            latest image. Your previous build is kept until the next update, and you can start it from
-            the boot menu if the new one gives you trouble.
+            Each update is a complete new image built overnight from Fedora Silverblue's latest
+            packages. Your previous build stays on disk until the next update, and you can pick it
+            from the boot menu if a new build causes trouble.
           </p>
-          <ol class="loop" aria-label="What happens between one build and the next">
+          <ol class="loop" aria-label="How nightly updates work">
             {
               LOOP.map((s) => (
                 <li>
@@ -266,7 +266,7 @@ const MODES = [
                 Diffed against <span class="mono">{short(changelog.from.digest)}</span>
               </span>
             )}
-            <a class="go" href="/docs/changelog">Every package <span aria-hidden="true">→</span></a>
+            <a class="go" href="/docs/changelog">Full build diff <span aria-hidden="true">→</span></a>
           </p>
         </div>
 
@@ -276,7 +276,6 @@ const MODES = [
             <a class="go" href={BUILD_STATUS}>Build status <span aria-hidden="true">→</span></a>
           </p>
           <p class="hint build-note" id="build-note" hidden></p>
-          <p class="hint skip-note" data-skip-note hidden></p>
         </div>
       </section>
 

@@ -2,42 +2,31 @@
 // The headline feature. The argument is arithmetic, so the numbers carry it: a
 // real table, tabular figures, and the one row that is the panel's actual mode
 // marked as the answer rather than described as one.
-interface Props {
-  /** the home page links out; /docs/gamescale is the destination */
-  compact?: boolean;
-}
-
-const { compact = false } = Astro.props;
-
 const LAUNCH_OPTION = 'gamescale %command%';
 
 const MODES = [
-  { what: 'The screen itself', res: '2560×1600', cost: 'the size to aim for' },
+  { what: 'The screen itself', res: '2560×1600', cost: 'native panel size' },
   { what: 'Scaled, XWayland at 1×', res: '1920×1200', cost: 'stretched to fit, and soft' },
-  { what: 'Scaled, XWayland at 2× (GNOME’s default)', res: '3840×2400', cost: '2.25× the pixels, then shrunk' },
+  { what: "Scaled, XWayland at 2× (GNOME's default)", res: '3840×2400', cost: '2.25× the pixels, then shrunk' },
 ];
 ---
 
 <div class="gs">
   <div class="gs-copy">
-    <p class="gs-deck">
-      A game runs at the screen&rsquo;s real resolution, and your scaling comes back when
-      it&nbsp;quits.
-    </p>
     <p class="lede">
-      With GNOME&rsquo;s fractional scaling on, an X11 game is handed a whole-number multiple of
-      your <em>scaled</em> resolution. At 133% on a 2560&times;1600 laptop no multiple comes out
-      at 2560&times;1600, so a borderless game renders too small and gets stretched, or too big
-      and gets&nbsp;shrunk.
+      With GNOME's fractional scaling on, an X11 game is handed a whole-number multiple of your
+      <em>scaled</em> resolution. At 133% on a 2560&times;1600 laptop, no multiple comes out at
+      2560&times;1600, so a borderless game renders too small and gets stretched, or too big and
+      gets&nbsp;shrunk.
     </p>
 
     <table class="modes">
       <caption class="sr-only">Resolution reported to an XWayland game at each scale factor</caption>
       <thead>
         <tr>
-          <th scope="col">What the game is given</th>
+          <th scope="col">Mode</th>
           <th scope="col">Resolution</th>
-          <th scope="col">What you see</th>
+          <th scope="col">Result</th>
         </tr>
       </thead>
       <tbody>
@@ -53,7 +42,7 @@ const MODES = [
         <tr class="is-native">
           <th scope="row">With <strong>gamescale</strong></th>
           <td class="res">2560&times;1600</td>
-          <td class="verdict">the screen&rsquo;s own pixels, one to one</td>
+          <td class="verdict">the screen's own pixels, one to one</td>
         </tr>
       </tbody>
     </table>
@@ -62,31 +51,18 @@ const MODES = [
   <div class="gs-side">
     <arc-code-block
       class="theme-fixed-dark"
-     
       language="bash"
       filename="Steam launch options"
       code={LAUNCH_OPTION}
     ></arc-code-block>
     <p>
-      Scaling drops to 100% while that game runs. Text and cursor sizes go up to make up for it, and
-      all of it is put back when the game&nbsp;exits.
+      Scaling drops to 100% while that game runs. Text and cursor sizes scale up to compensate, and
+      everything is restored when the game&nbsp;exits.
     </p>
     <p>
       That holds after a crash or a <code>SIGKILL</code> too. gamescale keeps a watchdog, a state
-      file on disk and a check at login for that&nbsp;case.
+      file on disk, and a reconcile check at login for that&nbsp;case.
     </p>
-    {
-      compact ? (
-        <arc-button href="/docs/gamescale" variant="secondary">How gamescale works</arc-button>
-      ) : (
-        <p class="hint">
-          The script, its top-bar indicator, and the reconcile unit ship in the image at a
-          pinned&nbsp;tag. Flatpak Steam and Faugus run the image&rsquo;s copy with no setup. Other
-          Flatpak launchers need a copy of their own, which{' '}
-          <a href="#flatpak"><code>pulsar setup gamescale</code></a> installs from the image.
-        </p>
-      )
-    }
   </div>
 </div>
 

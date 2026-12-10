@@ -8,7 +8,7 @@ import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID } from '../../data/site';
 
 const DESCRIPTION =
-  'On Pulsar, apps are Flatpaks, dev tools go in a toolbox, services run as quadlets, and layering a host package is the last resort, with the commands for each.';
+  'On Pulsar, desktop apps install as Flatpaks, dev tools go in a toolbox, services run as quadlets, and layering a host package is the last resort.';
 
 const FLATPAK = [
   'flatpak install --user flathub org.gimp.GIMP   # yours, no password',
@@ -49,14 +49,14 @@ const PATHS: [string, string][] = [
   ['/usr', 'The OS image. Read-only, even for root. Every update replaces it whole.'],
   ['/etc', 'Writable and local to this machine. Each deployment keeps its own copy. Updates merge your edits forward.'],
   ['/var', 'Writable, persistent, shared by every deployment. /home is /var/home.'],
-  ['/usr/local, /opt', 'Links into /var, outside the image. Updates and rollbacks leave them as they are.'],
-  ['$HOME', 'Your files and settings. A rollback doesn’t restore them.'],
+  ['/usr/local, /opt', "Links into /var, outside the image. Updates and rollbacks don't touch them."],
+  ['$HOME', "Your files and settings. A rollback doesn't restore them."],
 ];
 
 const WHERE: [string, string, string][] = [
   ['An app with a window', 'Flatpak', 'GNOME Software, or flatpak install --user'],
   ['A compiler, SDK, language runtime', 'A toolbox', 'toolbox create, then dnf inside it'],
-  ['A per-project toolchain', 'mise and direnv', 'on the host already, installing into $HOME'],
+  ['A per-project toolchain', 'mise and direnv', 'both on the host (mise installs into $HOME)'],
   ['A server or background service', 'A quadlet', 'pulsar setup quadlet'],
   ['A local model, anything CUDA', 'A GPU container', 'podman run --device nvidia.com/gpu=all'],
   ['A kernel module, udev rule, host daemon', 'Layered on the host', 'sudo rpm-ostree install, as a last resort'],
@@ -78,7 +78,7 @@ const TOC = [
   { id: 'apps', label: 'Apps: Flatpak', level: 2 },
   { id: 'dev', label: 'Dev tools: a toolbox', level: 2 },
   { id: 'services', label: 'Services: quadlets', level: 2 },
-  { id: 'layering', label: 'Layering, the last resort', level: 2 },
+  { id: 'layering', label: 'Host packages: layering', level: 2 },
   { id: 'dont', label: 'What not to do', level: 2 },
   { id: 'filesystem', label: 'The filesystem', level: 2 },
 ];
@@ -95,7 +95,7 @@ const TOC = [
   <h1>Where things go</h1>
   <p class="intro">
     Every update replaces <code>/usr</code>, the read-only system image, as a whole. Software you add
-    goes outside it, in a place that depends on what kind of software it is.
+    goes outside it, depending on what kind of software it is.
   </p>
 
   <h2 id="choose">Where each kind goes</h2>
@@ -111,75 +111,79 @@ const TOC = [
   <h2 id="apps">Apps: Flatpak</h2>
   <p>
     Desktop apps come as Flatpaks. GNOME Software can reach all of Flathub, unfiltered, plus
-    Fedora’s own collection. First boot installs Steam, Heroic, Faugus, Bottles, ProtonPlus,
-    protontricks, OBS Studio, Discord, EasyEffects, virt-manager, Flatseal, the Showtime video
-    player, the Decibels music player and the GNOME set, and doesn’t put back any you remove.
+    Fedora's own collection. The first boot with a network installs Steam, Heroic, Faugus, Bottles,
+    ProtonPlus, protontricks, OBS Studio, Discord, EasyEffects, virt-manager, Flatseal, the Showtime
+    video player, the Decibels music player, and the GNOME set, and doesn't reinstall any you remove.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="flatpak" code={FLATPAK}></arc-code-block>
   <p>
     <code>--user</code> installs for your account only and needs no password. A system install
-    (GNOME Software’s default) is shared by all accounts.
+    (GNOME Software's default) is shared by all accounts.
   </p>
 
   <h2 id="dev">Dev tools: a toolbox</h2>
   <p>
-    Compilers, SDKs and runtimes go in a toolbox, a Fedora container that shares your home folder.
+    Compilers, SDKs, and runtimes go in a toolbox, a Fedora container that shares your home folder.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="toolbox" code={TOOLBOX}></arc-code-block>
-  <p>For a ready-made box with git, gcc, cmake, gdb, make, ripgrep, jq and Python headers, run this.</p>
+  <p>
+    <code>pulsar setup devbox</code> creates a ready-made distrobox with git, git-lfs, gcc, cmake,
+    gdb, make, ripgrep, fd-find, jq, and Python headers:
+  </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="devbox" code={DEVBOX}></arc-code-block>
   <p>
-    It is a distrobox, so <code>toolbox list</code> doesn’t show it. The recipe is{' '}
+    It is a distrobox, so <code>toolbox list</code> doesn't show it. The recipe is{' '}
     <code>/usr/share/pulsar/distrobox.ini</code>.
   </p>
   <p>
-    For per-project toolchains, <code>mise</code> and <code>direnv</code> are on the host and install
-    into <code>$HOME</code>.
+    For per-project toolchains, <code>mise</code> (which installs into <code>$HOME</code>) and{' '}
+    <code>direnv</code> are built into the host.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="mise" code={MISE}></arc-code-block>
   <p>
-    <code>bpftrace</code>, <code>bcc-tools</code>, <code>perf</code> and <code>sysstat</code> are on
-    the host because they probe its kernel.
+    <code>bpftrace</code>, <code>bcc-tools</code>, <code>perf</code>, and <code>sysstat</code> are
+    on the host because they probe its kernel.
   </p>
 
   <h2 id="services">Services: quadlets</h2>
   <p>
-    A long-running container is a quadlet, a unit file systemd runs as a rootless service.{' '}
-    <code>pulsar setup quadlet</code> copies a template to start from.
+    Run a long-running container with a quadlet, a <code>.container</code> file that systemd manages
+    as a rootless service. <code>pulsar setup quadlet</code> copies a template to start from.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="quadlet" code={QUADLET}></arc-code-block>
   <ul>
     <li><code>myapp.container</code> becomes <code>myapp.service</code>.</li>
-    <li><code>podman-auto-update.timer</code> updates containers labeled <code>AutoUpdate=</code>. The template is labeled.</li>
+    <li><code>podman-auto-update.timer</code> updates containers with <code>AutoUpdate=registry</code> in their <code>.container</code> file (already set in the template).</li>
     <li>Mount host paths with <code>:Z</code>. Without it, SELinux denies them.</li>
   </ul>
   <p class="hint">Containers that need the GPU: <a href="/docs/gpu-containers">GPU containers</a>.</p>
 
-  <h2 id="layering">Layering, the last resort</h2>
-  <p>Layer a package onto the host only when it can’t run in a container, such as a kernel module, udev rule or host daemon.</p>
+  <h2 id="layering">Host packages: layering</h2>
+  <p>Layer a package onto the host only when it can't run in a container, such as a kernel module, udev rule, or host daemon.</p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="layer" code={LAYER}></arc-code-block>
   <p>
     A layered package applies at the next boot. <code>pulsar update</code> keeps it through updates
-    by running <code>rpm-ostree upgrade</code>, which is slower than the plain image update.{' '}
-    <code>pulsar doctor</code> reports how many packages you’ve layered.
+    by running <code>rpm-ostree upgrade</code>, which is slower than a regular <code>bootc</code>{' '}
+    image update. <code>pulsar doctor</code> reports how many packages you've layered.
   </p>
 
   <h2 id="dont">What not to do</h2>
   <ul>
     <li>
-      Don’t install anything into <code>/usr/local</code> or <code>/opt</code> (<code>sudo make
-      install</code>, a vendor’s <code>install.sh</code>). Anything there comes before the image on{' '}
-      <code>PATH</code>. Updates and rollbacks never remove it, and <code>rpm-ostree status</code>{' '}
-      doesn’t list it. Use a toolbox, <code>mise</code> or <code>~/.local/bin</code>.
+      Don't install anything into <code>/usr/local</code> or <code>/opt</code> (<code>sudo make
+      install</code>, a vendor's <code>install.sh</code>). Anything in <code>/usr/local/bin</code>{' '}
+      shadows the image on <code>PATH</code>, updates and rollbacks never remove files from{' '}
+      <code>/usr/local</code> or <code>/opt</code>, and <code>rpm-ostree status</code> doesn't list
+      them. Use a toolbox, <code>mise</code>, or <code>~/.local/bin</code>.
     </li>
     <li>
-      Don’t run <code>sudo pip install</code> or <code>sudo npm install -g</code> on the host. It
-      either fails, because <code>/usr</code> is read-only, or lands in <code>/usr/local</code>. Use a
-      venv or a toolbox.
+      Don't run <code>sudo pip install</code> or <code>sudo npm install -g</code> on the host. It
+      either fails because <code>/usr</code> is read-only, or installs into <code>/usr/local</code>.
+      Use a venv or a toolbox.
     </li>
     <li>
-      Don’t edit <code>/etc</code> to fix something the image ships. Updates keep your edited copy,
-      and it goes on overriding the image’s version after a real fix ships. If you must, take a{' '}
+      Don't edit <code>/etc</code> to fix something the image ships. Updates keep your edited copy,
+      and it goes on overriding the image's version after a real fix ships. If you must, take a{' '}
       <a href="/docs/updates#checkpoint">checkpoint</a> first.
     </li>
   </ul>

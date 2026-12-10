@@ -35,13 +35,13 @@ const rail = Astro.slots.has('rail');
         <div class="body">
           <slot />
           <p class="provenance">
-            Written by a human, edited by AI.
-            Spotted a mistake? <a href={`${REPO}/issues`}>Let us know.</a>
+            Written by a person, edited with AI.
+            If you find a mistake, <a href={`${REPO}/issues`}>open an issue on GitHub</a>.
           </p>
         </div>
         {
           rail && (
-            <aside class="rail">
+            <aside class="rail" aria-label="On this page">
               <slot name="rail" />
             </aside>
           )

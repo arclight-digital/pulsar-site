@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "seo": "node scripts/seo-check.mjs",
-    "build:checked": "npm run build && npm run seo"
+    "prose": "node scripts/prose-lint.mjs",
+    "build:checked": "npm run build && npm run seo && npm run prose"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

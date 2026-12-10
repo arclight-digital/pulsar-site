@@ -32,7 +32,7 @@ const px = { lg: 240, md: 64, sm: 40 }[size];
     src={size === 'lg' ? a.photo.large : a.photo.small}
     width={px}
     height={px}
-    alt={size === 'lg' ? `${a.name}, smiling, in glasses and a dark jacket` : ''}
+    alt={size === 'lg' ? a.photo.alt : ''}
     loading={size === 'lg' ? 'eager' : 'lazy'}
     decoding="async"
   />

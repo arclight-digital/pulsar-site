@@ -51,11 +51,29 @@ export async function searchIndex(): Promise<SearchGroup[]> {
     icon: 'palette',
   }));
 
-  // "  pulsar doctor [check]    health checks; ..." -> the command and its gloss
+  // "  pulsar doctor [check]    health checks; ..." -> join wrapped continuation
+  // lines so the search palette shows complete descriptions instead of fragments.
   const commands: SearchItem[] = [];
+  let current: SearchItem | null = null;
   for (const line of USAGE) {
-    const m = line.match(/^ {2}(pulsar [^ ].*?)\s{2,}(.+)$/);
-    if (m) commands.push({ label: m[1], href: '/docs/cli', description: m[2], keywords: 'command cli terminal', icon: 'terminal-window' });
+    const start = line.match(/^ {2}(pulsar [^ ].*?)\s{2,}(.+)$/);
+    if (start) {
+      current = {
+        label: start[1],
+        href: '/docs/cli',
+        description: start[2].replace(/\s+/g, ' ').trim(),
+        keywords: 'command cli terminal',
+        icon: 'terminal-window',
+      };
+      commands.push(current);
+      continue;
+    }
+    const cont = current && line.match(/^ {20,}(.+)$/);
+    if (cont && current) {
+      current.description = `${current.description} ${cont[1].replace(/\s+/g, ' ').trim()}`;
+    } else if (!line.trim() || !line.startsWith(' ')) {
+      current = null;
+    }
   }
 
   const blog: SearchItem[] = (await posts()).map((p) => ({

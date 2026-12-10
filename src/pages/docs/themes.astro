@@ -9,7 +9,7 @@ import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID } from '../../data/site';
 
 const DESCRIPTION =
-  'pulsar theme set, or the Themes picker, recolors GNOME, your apps and the terminal with one of twenty-four themes. Import a base16 scheme, or revert to stock GNOME.';
+  'pulsar theme set, or the Themes app, recolors GNOME, your apps, and the terminal with one of 24 themes. Import a base16 scheme, toggle glass, or revert.';
 
 const LIST = [
   '$ pulsar theme list',
@@ -53,23 +53,23 @@ const MORE = [
 ].join('\n');
 
 const OPTOUT = [
-  'pulsar theme set nord --without agents     # leave coding agents’ colors alone',
+  "pulsar theme set nord --without agents     # leave coding agents' colors alone",
   'pulsar theme set nord --without flatpak    # do not widen the Flatpak sandbox',
   'pulsar theme set nord --with flatpak       # turn it back on',
   'pulsar theme targets                       # every target, and whether it applies here',
 ].join('\n');
 
 const RESTART = [
-  'pulsar theme restart-apps                  # which open apps still wear the old colors',
+  'pulsar theme restart-apps                  # open apps still using the previous palette',
   'pulsar theme restart-apps --yes            # ask each to quit and reopen it',
   'pulsar theme set nord --restart            # switch and restart, no question',
   'pulsar theme set nord --no-restart         # switch, never ask',
-  'pulsar theme config restart-prompt on      # undo "Don’t ask again"',
+  'pulsar theme config restart-prompt on      # undo "Don\'t ask again"',
 ].join('\n');
 
 const REVERT = [
-  'pulsar theme revert                 # stock GNOME, exactly',
-  'pulsar theme revert --to image      # Pulsar’s own defaults instead',
+  'pulsar theme revert                 # restore stock GNOME',
+  "pulsar theme revert --to image      # Pulsar's own defaults instead",
 ].join('\n');
 
 const IMPORT = [
@@ -80,16 +80,16 @@ const IMPORT = [
 ].join('\n');
 
 const TARGETS: [string, string, string][] = [
-  ['scheme', 'the system accent, and Dark or Light Style for one-variant themes', 'at once, everywhere'],
+  ['scheme', 'the system accent, and Dark or Light Style for one-variant themes', 'immediately, everywhere'],
   ['gtk4', 'GTK 4 and libadwaita apps', 'next app start'],
   ['gtk3', 'GTK 3 apps', 'next app start'],
-  ['ptyxis', 'the terminal’s palette, on every profile', 'at once'],
-  ['gtksourceview', 'Text Editor, and anything else built on GtkSourceView', 'at once if the app started with this theme’s scheme on disk, otherwise next app start'],
-  ['wallpaper', 'the desktop and lock-screen backgrounds', 'at once'],
-  ['shell', 'the top bar, menus, quick settings, notifications, switchers, dialogs, app folders, the screenshot tool and the on-screen keyboard', 'at once'],
-  ['btop', 'btop’s colors', 'at once'],
-  ['flatpak', 'lets Flatpak apps read the same GTK colors', 'next launch'],
-  ['agents', 'Claude Code and opencode (and Gemini CLI, where set up) draw with the terminal’s colors. Antigravity CLI does by default', 'next start'],
+  ['ptyxis', "the terminal's palette, on every profile", 'immediately'],
+  ['gtksourceview', 'Text Editor, and anything else built on GtkSourceView', "immediately if the app started with this theme's scheme on disk, otherwise next app start"],
+  ['wallpaper', 'the desktop and lock-screen backgrounds', 'immediately'],
+  ['shell', 'the top bar, menus, Quick Settings, notifications, switchers, dialogs, app folders, the screenshot tool, and the on-screen keyboard', 'immediately'],
+  ['btop', "btop's colors", 'immediately'],
+  ['flatpak', 'lets GTK Flatpak apps read the same GTK colors', 'next launch'],
+  ['agents', "Claude Code, opencode, and Gemini CLI (where set up) follow the terminal's colors in dark mode; light themes switch Claude Code and Gemini CLI to their built-in light themes. Antigravity CLI follows the terminal by default", 'next start'],
 ];
 
 const JSONLD = [
@@ -106,6 +106,7 @@ const JSONLD = [
 const TOC = [
   { id: 'pick', label: 'Pick one', level: 2 },
   { id: 'switch', label: 'What a switch changes', level: 2 },
+  { id: 'glass', label: 'Glass and lighting', level: 2 },
   { id: 'dark-light', label: 'Dark and light', level: 2 },
   { id: 'open-apps', label: 'Apps that were already open', level: 2 },
   { id: 'revert', label: 'Put it back', level: 2 },
@@ -124,27 +125,28 @@ const TOC = [
 >
   <h1>Themes</h1>
   <p class="intro">
-    A theme recolors the accent, your apps, the terminal, Text Editor, the top bar and the wallpaper
-    at once. The image ships twenty-four.
+    A theme recolors the accent, GTK 4 and GTK 3 apps, the terminal, Text Editor, the top bar, and
+    the wallpaper in one step. The image ships 24 themes.
   </p>
 
   <h2 id="pick">Pick one</h2>
   <p>
-    Open <strong>Themes</strong> from the app grid (or <arc-kbd>Super</arc-kbd>&nbsp;+&nbsp;<arc-kbd>T</arc-kbd>{' '}
-    on a new account, if free). Type to filter, <arc-kbd>Enter</arc-kbd> applies,{' '}
-    <arc-kbd>Esc</arc-kbd> closes.
+    Open <strong>Themes</strong> from the app grid (or press <arc-kbd>Super+T</arc-kbd> on a new
+    account if that shortcut was free, or run <code>pulsar open themes</code>). Type to filter,{' '}
+    <arc-kbd>Enter</arc-kbd> applies, and <arc-kbd>Esc</arc-kbd> clears the filter or closes the
+    window.
   </p>
   <arc-code-block class="theme-fixed-dark" filename="pulsar theme list" code={LIST}></arc-code-block>
   <p>
-    <code>*</code> marks the current theme. Swatches: background, accent, red, green, yellow, blue,
-    magenta, cyan.
+    <code>*</code> marks the current theme. In an interactive terminal, swatches print as colored
+    blocks instead of hex codes. Order: background, accent, red, green, yellow, blue, magenta, cyan.
   </p>
   <arc-code-block class="theme-fixed-dark" filename="pulsar theme set" code={SET}></arc-code-block>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="more" code={MORE}></arc-code-block>
 
   <h2 id="switch">What a switch changes</h2>
   <p>
-    A switch writes every <em>target</em> or, if one fails, none of them. It doesn’t change fonts
+    A switch writes every <em>target</em> or, if one fails, none of them. It doesn't change fonts
     or icons.
   </p>
   <table>
@@ -156,25 +158,40 @@ const TOC = [
     </tbody>
   </table>
   <p>
-    The login screen keeps Pulsar’s own colors for every account. The lock screen follows the
+    The login screen keeps Pulsar's own colors for every account. The lock screen follows the
     theme through <code>shell</code>.
   </p>
   <p>
-    Pulsar remembers if you leave out <code>agents</code> or <code>flatpak</code>, the two targets
-    that change settings outside the desktop.
+    Pulsar remembers any target you exclude with <code>--without</code> until you pass{' '}
+    <code>--with</code> (commonly <code>agents</code> or <code>flatpak</code>, which change
+    settings outside the desktop).
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="opt out" code={OPTOUT}></arc-code-block>
+
+  <h2 id="glass">Glass and lighting</h2>
+  <p>
+    <strong>Pulsar Settings &gt; Appearance</strong> (also reachable from the gear icon in Themes,
+    or via <code>pulsar open settings appearance</code>) controls frosted glass on GNOME Shell
+    menus and the top bar, glass windows, lighting and glow accents, focus brackets, and automatic
+    switches that turn glass off while a game runs or in Power Saver.
+  </p>
+  <p>
+    On GTK 4.22 and newer, in-window sheets, alert dialogs, and toasts also get backdrop blur
+    (<code>sheet_glass</code>). On older GTK 4 runtimes, those elements stay opaque.
+  </p>
 
   <h2 id="dark-light">Dark and light</h2>
   <ul>
     <li>
-      Sixteen themes have both variants and follow Dark Style in Quick Settings. Settings you changed
-      by hand (btop’s, your agent’s theme) are kept. <code>--variant dark|light</code> pins one.
+      16 themes have both variants and follow Dark Style in Quick Settings. When Dark Style flips,
+      settings you changed by hand (btop, agent, or GTK theme) are kept. A full{' '}
+      <code>pulsar theme set</code> overwrites them. <code>--variant dark|light</code> pins one
+      variant.
     </li>
     <li>
-      Eight have one variant: Amber, Dracula, Eclipse, Magnetosphere, Phosphor, Poimandres and
-      Synthwave ’84 (dark), and Alucard (light). They set Dark or Light Style and ignore the
-      switch.
+      8 have one variant: 7 dark-only (Amber, Dracula, Eclipse, Magnetosphere, Phosphor,
+      Poimandres, and Synthwave '84) and 1 light-only (Alucard). They set Dark or Light Style and
+      ignore the Dark Style toggle.
     </li>
     <li>
       Phosphor and Amber pull every ANSI color toward their tint. Red and the other warm colors stay
@@ -185,9 +202,9 @@ const TOC = [
   <h2 id="open-apps">Apps that were already open</h2>
   <p>
     GTK apps read colors at startup. After a switch, Pulsar lists apps with the old palette and
-    offers <strong>Restart</strong>, <strong>Later</strong> or <strong>Don’t ask again</strong>.
-    Restart quits each app like <arc-kbd>Ctrl</arc-kbd>&nbsp;+&nbsp;<arc-kbd>Q</arc-kbd> (unsaved
-    work gets its save dialog) and reopens only those that quit.
+    offers <strong>Restart</strong>, <strong>Later</strong>, or <strong>Don't ask again</strong>.
+    Restart quits each app like <arc-kbd>Ctrl+Q</arc-kbd> (unsaved work gets its save dialog) and
+    reopens only those that quit.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="restarts" code={RESTART}></arc-code-block>
 
@@ -197,18 +214,18 @@ const TOC = [
     <li>
       The first change saves each original file, and revert puts it back byte for byte. In files the
       theme shares with you, like <code>gtk.css</code> and <code>btop.conf</code>, revert removes
-      only the theme’s lines and keeps what you changed since.
+      only the theme's lines and keeps what you changed since.
     </li>
     <li>
-      <code>revert</code> goes to GNOME’s defaults and turns off the theme’s Shell extension; your
-      other extensions stay. <code>--to image</code> goes to Pulsar’s defaults.
+      <code>revert</code> goes to GNOME's defaults and turns off the theme's Shell extension; your
+      other extensions stay. <code>--to image</code> goes to Pulsar's defaults.
     </li>
   </ul>
 
   <h2 id="your-own">Make your own</h2>
   <p>
     Import any base16 or base24 scheme (a wallpaper is generated from it). The import warns when a
-    slot isn’t the color its name says; fix it with <code>--set</code>:
+    slot isn't the color its name says, and you can fix it with <code>--set</code>:
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="import" code={IMPORT}></arc-code-block>
   <p>
@@ -217,15 +234,17 @@ const TOC = [
     start from a copy of a shipped one.
   </p>
   <p>
-    A coding agent can make one too. The image’s theme skill builds a theme from a scheme, a photo
-    or a mood and checks its contrast (<a href="/docs/agents">Coding agents</a>).
+    A coding agent can make one too. The image's theme skill builds a theme from a scheme, a photo,
+    or a mood and checks its contrast. See <a href="/docs/agents">Coding agents</a> to install an
+    agent.
   </p>
 
   <h2 id="first-login">The first login</h2>
   <p>
-    New accounts start in the Pulsar theme. An already-customized account (accent, wallpaper, GTK
-    or Shell theme, terminal palette) keeps its look and gets one notice that themes exist. This runs
-    once per account and doesn’t run again after a revert.
+    New accounts start in the Pulsar theme. An already-customized account (such as a custom accent,
+    wallpaper, GTK or Shell theme, <code>gtk.css</code>, editor scheme, btop theme, or terminal
+    palette) keeps its settings and gets one notice that themes exist. This runs once per account
+    and doesn't run again after a revert.
   </p>
   <p class="hint"><a href="/docs/theming">How theming works</a> lists every file a switch writes and what revert does with each.</p>
 </Docs>

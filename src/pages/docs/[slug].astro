@@ -2,20 +2,91 @@
 // One repo doc (docs/*.md), rendered where the sidebar points at it.
 import { getCollection, render } from 'astro:content';
 import Docs from '../../layouts/Docs.astro';
+import { APP_ID, ORG_ID } from '../../data/site';
 
 export async function getStaticPaths() {
   const docs = await getCollection('docs');
   return docs.map((doc) => ({ params: { slug: doc.id }, props: { doc } }));
 }
 
+const META: Record<string, { crumb: string; fullTitle: string; description: string }> = {
+  'agents-safety': {
+    crumb: 'Agents and safety',
+    fullTitle: 'Agents and safety on Pulsar | Pulsar docs',
+    description:
+      'What a coding agent on Pulsar can change, how the sandbox and push gate isolate projects, how guard prompts for system changes, and how to undo edits.',
+  },
+  signing: {
+    crumb: 'Signing',
+    fullTitle: 'Image, ISO, and NVIDIA module signing | Pulsar docs',
+    description:
+      'How Pulsar signs NVIDIA kernel modules for Secure Boot and signs nightly images and weekly ISOs with cosign and Rekor on an isolated signing host.',
+  },
+  releases: {
+    crumb: 'Releases',
+    fullTitle: 'Pulsar release notes | Pulsar docs',
+    description:
+      'Release notes for Pulsar releases (YY.M.N), covering desktop themes, glass effects, coding agents, gaming fixes, installer updates, and Rust ports.',
+  },
+  theming: {
+    crumb: 'How theming works',
+    fullTitle: 'How desktop theming works on Pulsar | Pulsar docs',
+    description:
+      'How Pulsar themes recolor GNOME Shell, GTK 4 and GTK 3 apps, GTK Flatpaks, the terminal, Text Editor, and wallpaper in one step, plus every file written.',
+  },
+  'ui-details': {
+    crumb: 'Desktop interface details',
+    fullTitle: 'Pulsar desktop interface details | Pulsar docs',
+    description:
+      'Reference details for Pulsar Settings, Pulsar Commands, glass effects, Themes, Flatpak file-access notifications, NVIDIA alerts, and crash alerts.',
+  },
+};
+
 const { doc } = Astro.props;
 const { Content, headings } = await render(doc);
-const title = headings.find((h) => h.depth === 1)?.text ?? doc.id;
-// the first paragraph, for search and share snippets
-const description = (doc.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).find((p) => p && !p.startsWith('#'))?.replace(/[`*_]/g, '').replace(/\s+/g, ' ').slice(0, 155) ?? title;
-const toc = headings.filter((h) => h.depth === 2 || h.depth === 3).map((h) => ({ id: h.slug, label: h.text, level: h.depth }));
+const meta = META[doc.id];
+const headingTitle = headings.find((h) => h.depth === 1)?.text ?? doc.id.replace(/-/g, ' ');
+const title = meta?.crumb ?? headingTitle;
+const fullTitle = meta?.fullTitle;
+
+// Fallback for any newly shipped upstream doc not yet in META.
+const fallbackDescription =
+  (doc.body ?? '')
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .find((p) => p && !p.startsWith('#') && !p.startsWith('|'))
+    ?.replace(/^[-*+]\s+/, '')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[`*_<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 155) ?? headingTitle;
+
+const description = meta?.description ?? fallbackDescription;
+const toc = headings
+  .filter((h) => h.depth === 2 || h.depth === 3)
+  .map((h) => ({ id: h.slug, label: h.text, level: h.depth }));
+
+const jsonLd = [
+  {
+    '@type': 'TechArticle',
+    headline: headingTitle,
+    description,
+    about: { '@id': APP_ID },
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    url: new URL(`/docs/${doc.id}`, Astro.site).href,
+  },
+];
 ---
 
-<Docs title={title} description={description} path={`/docs/${doc.id}`} headings={toc}>
+<Docs
+  title={title}
+  fullTitle={fullTitle}
+  description={description}
+  path={`/docs/${doc.id}`}
+  headings={toc}
+  jsonLd={jsonLd}
+>
   <Content />
 </Docs>

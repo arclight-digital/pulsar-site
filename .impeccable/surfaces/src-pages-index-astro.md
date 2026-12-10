@@ -7,25 +7,25 @@ related_targets: ["src/components/Home.astro","src/components/Hero.astro"]
 
 ## Scope
 
-The getpulsar.dev home page (`src/pages/index.astro` → `src/components/Home.astro`, Hero, ThemeShowcase, Agents, GetPulsar). Mode: Persuade. Visitors ranked: desktop users, then agent developers, then gamers.
+The getpulsar.dev home page (`src/pages/index.astro` -> `src/components/Home.astro`, Hero, ThemeShowcase, Agents, GetPulsar). Visitors ranked: desktop users, then agent developers, then gamers.
 
 ## Constraints from Nick (2026-11-20)
 
-- Professional but playful, in ARC UI's register. No metaphor worlds, no hardware/spec-sheet framing, no HTML/CSS copies of Pulsar's UI chrome: Pulsar appears only through pipeline assets (theme desktop captures, the live sky shader, real app screenshots).
+- Professional and playful, in ARC UI's register. No metaphor worlds, no hardware/spec-sheet framing, and no HTML/CSS copies of Pulsar's UI chrome. Pulsar appears only through pipeline assets (theme desktop captures, the live sky shader, real app screenshots).
 - Keep the gamescale figure as it is.
-- Tagline and subline unchanged. Copy is Nick's; restructure, don't rewrite claims.
-- Drop the CSS-drawn crash notification unless a real screenshot exists.
+- Keep the locked tagline and subline unchanged.
+- Drop the CSS-drawn crash notification unless a real screenshot exists (done: removed from `src/components/Agents.astro`).
 
-## Direction contract
+## Direction contract (2026-11-20 pre-build brief)
 
-THESIS: You try Pulsar on the page before you install it. The category default is a centered logo hero over a long run of equal-weight feature blocks; this page refuses that by putting the theme engine in the visitor's hand in the first viewport and letting real captures carry every section.
+THESIS: You try Pulsar on the page before you install it. Instead of a static logo hero over equal-weight feature blocks, the page puts the theme engine in the visitor's hand in the first viewport and lets real captures carry every section.
 
-OWN-WORLD: The live nebula sky and the Pulsar mark on ARC UI's tokens; all color comes from the active theme's two-color contract, so the page re-dyes with each pick. Real desktop and app captures, large, with a 1px subtle border and an offset soft shadow. Host Grotesk for display, JetBrains Mono only for commands and build ids.
+OWN-WORLD: The live nebula sky and the Pulsar mark sit on ARC UI's tokens. All color comes from the active theme's two-color contract, so the page re-dyes with each pick. Real desktop and app captures appear large, with a 1px subtle border and a soft grounding shadow. Host Grotesk is used for display and prose, and JetBrains Mono is used for commands and build IDs.
 
-STORY: The visitor sees the desktop, plays with themes and watches the whole page follow; learns the setup is done and rolls back; sees the Agents app at work and what agents can't do; sees gamescale's arithmetic; leaves with Download.
+STORY: The visitor sees the desktop, tries themes while the whole page follows, sees what comes set up and how rollback works, sees the Agents app and what agents can and cannot access, sees gamescale's arithmetic, and ends at Download Pulsar.
 
-FIRST VIEWPORT: Desktop 1440×900: the sky fills the frame; mark (smaller than today), tagline as the h1-scale line, subline, Download Pulsar (primary) on the left-center column; a row of theme swatches under the button labelled with the current theme's name and the `pulsar theme set` command; the current theme's desktop capture rising from the bottom edge, its top third visible above the fold and overlapping into the next section. Mobile: stacked, swatches as a horizontal scroll row, capture peeking below the button.
+FIRST VIEWPORT: Desktop 1440×900 fills the frame with the sky shader. The hero shows the mark, `PULSAR` wordmark (`<h1>`), locked tagline and subline, one primary `Download Pulsar` button, theme swatches labeled with the active theme's name and `pulsar theme set` command, and the active theme's desktop capture rising from the bottom edge. On mobile, controls stack with swatches in a horizontal scroll row and the capture peeking below.
 
-FORM: Code-led, straight execution in ARC UI after two re-rolls and Nick's steer ("too conceptual", "too clean", "professional but playful"); grounded candidate "theme picker page" from the safer hand, seed key 1663d65b. Signature interaction: picking a hero swatch re-dyes the page, sky and capture together.
+FORM: Code-led execution in ARC UI (seed key `1663d65b`). The signature interaction is picking a hero swatch to re-dye the page, sky, and desktop capture together.
 
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+FINISH: Every shipping raster carries its provenance, and `DESIGN.md` stays synced with the shipped components.

@@ -30,11 +30,15 @@ export default function noNotes() {
         const root = fileURLToPath(dir);
         const found = [];
         for await (const page of pages(root)) {
-          for (const [, text] of (await readFile(page, 'utf8')).matchAll(COMMENT)) {
+          const html = await readFile(page, 'utf8');
+          for (const [, text] of html.matchAll(COMMENT)) {
             if (isNote(text)) found.push(`${page.slice(root.length)}: ${text.trim().slice(0, 60)}`);
           }
+          if (html.includes('TODO(copy)')) {
+            found.push(`${page.slice(root.length)}: unresolved TODO(copy) marker in rendered HTML`);
+          }
         }
-        if (found.length) throw new Error(`HTML comments would ship to visitors:\n${found.join('\n')}`);
+        if (found.length) throw new Error(`Internal notes or TODO(copy) markers would ship to visitors:\n${found.join('\n')}`);
       },
     },
   };

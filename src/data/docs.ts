@@ -19,6 +19,7 @@ export const DOCS_NAV: DocGroup[] = [
     links: [
       { label: 'Themes', href: '/docs/themes', icon: 'palette' },
       { label: 'How theming works', slug: 'theming', icon: 'swatches' },
+      { label: 'Desktop interface details', slug: 'ui-details', icon: 'app-window' },
       { label: 'Gaming', href: '/docs/gaming', icon: 'game-controller' },
       { label: 'gamescale', href: '/docs/gamescale', icon: 'arrows-out' },
       { label: 'GPU containers', href: '/docs/gpu-containers', icon: 'graphics-card' },

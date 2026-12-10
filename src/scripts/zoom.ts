@@ -20,7 +20,10 @@ function gallery(): Shot[] {
       seen.add(desk);
       out.push({
         src: hiRes(desk),
-        alt: `The Pulsar desktop in the ${d.name} theme, ${mode}`,
+        alt:
+          d.slug === 'pulsar'
+            ? `The Pulsar desktop in its default ${mode} theme`
+            : `The Pulsar desktop in the ${d.name} theme, ${mode}`,
         caption: `${d.name} · ${mode === 'dark' ? 'Dark' : 'Light'}`,
       });
     }
@@ -50,7 +53,7 @@ export function initZoom(): void {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     img.setAttribute('aria-haspopup', 'dialog');
-    img.title = 'Zoom';
+    img.title = 'Open full-size screenshot';
     img.addEventListener('click', () => open(img));
     img.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {

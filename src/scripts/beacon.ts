@@ -54,7 +54,7 @@ function daysSince(when: string | null | undefined): number | null {
 // of three things moved (pulsar:scripts/nightly.sh, anything_moved()), so a
 // skip names all three.
 const SKIPPED =
-  'Last night’s build was skipped because Fedora’s base image, the Pulsar repo and the packages Pulsar adds on top hadn’t changed since the last build.';
+  "Last night's build was skipped because Fedora Silverblue's base image, the Pulsar repo, and Pulsar's added packages hadn't changed since the previous build.";
 
 export async function initBeacon(): Promise<void> {
   const chip = document.getElementById('build-version');
@@ -114,7 +114,7 @@ export async function initBeacon(): Promise<void> {
     // changelog do. Saying so is the whole point -- an unexplained mismatch
     // between two numbers on one page is worse than either number alone.
     if (rendered && success.version !== rendered) {
-      lines.push(`The manifest and changelog below describe ${rendered}, the build this page was rendered from.`);
+      lines.push(`The package diff above describes ${rendered}, the build this page was rendered from.`);
     }
   }
 
@@ -125,8 +125,8 @@ export async function initBeacon(): Promise<void> {
   if (days !== null && days >= 2) {
     lines.push(
       success?.skipped
-        ? `Last successful nightly was ${days} days ago, and it had nothing to build.`
-        : `Last successful build was ${days} days ago.`,
+        ? `The last successful nightly build was ${days} days ago, and it had nothing to build.`
+        : `The last successful build was ${days} days ago.`,
     );
     stale = true;
   }
@@ -143,10 +143,7 @@ export async function initBeacon(): Promise<void> {
     stale = true;
   }
 
-  // A stale chip stops pulsing. The dot is the page's liveness cue, and a
-  // beacon still sweeping over a pipeline that has not shipped in days is the
-  // one thing on this page that would be decorative rather than true.
-  if (stale) chip.closest('#build-chip')?.setAttribute('data-stale', '');
+  if (stale) chip.setAttribute('data-stale', '');
 
   if (!lines.length) return;
   note.textContent = lines.join(' ');

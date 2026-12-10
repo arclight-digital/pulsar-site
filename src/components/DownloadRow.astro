@@ -6,7 +6,7 @@
 import { ISO_BASE } from '../data/site';
 
 interface Props {
-  /** "standard" or "nvidia" -- the label in the row's first column */
+  /** "vanilla" or "nvidia" -- the label in the row's first column */
   which: string;
   file: string;
   /** sidecar extensions to link, in the order they are listed */
@@ -21,7 +21,7 @@ const { which, file, sums = ['sha256', 'sha256.sig'] } = Astro.props;
   <span class="file">
     <a href={`${ISO_BASE}/${file}`} download>{file}</a>
     <span class="sums">
-      {sums.map((ext) => <a href={`${ISO_BASE}/${file}.${ext}`}>.{ext}</a>)}
+      {sums.map((ext) => <a href={`${ISO_BASE}/${file}.${ext}`} aria-label={`${file}.${ext}`}>.{ext}</a>)}
     </span>
   </span>
 </li>

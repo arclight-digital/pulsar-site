@@ -61,7 +61,9 @@ function show(detail: ThemeDetail) {
 function preview(detail: ThemeDetail) {
   const { v, src, srcset } = pictureOf(detail);
   const alt = v.desktop
-    ? `The Pulsar desktop in the ${detail.name} theme`
+    ? detail.slug === 'pulsar'
+      ? 'The Pulsar desktop in its default theme, showing GNOME Shell, a terminal, and themed windows'
+      : `The Pulsar desktop in the ${detail.name} theme`
     : `The ${detail.name} wallpaper`;
   const mine = ++turn;
   document.querySelectorAll<HTMLImageElement>('[data-preview]').forEach((img) => {
@@ -78,7 +80,7 @@ function preview(detail: ThemeDetail) {
   document.querySelectorAll('[data-preview-name]').forEach((el) => (el.textContent = detail.name));
   // the theme button names what it is wearing
   document.querySelectorAll('[data-fab-name]').forEach((el) => (el.textContent = detail.name));
-  document.querySelectorAll('[data-fab]').forEach((b) => b.setAttribute('aria-label', `Choose a theme (now ${detail.name})`));
+  document.querySelectorAll('[data-fab]').forEach((b) => b.setAttribute('aria-label', `Choose a theme (current: ${detail.name})`));
   const cmd = `pulsar theme set ${detail.slug}`;
   document.querySelectorAll('[data-preview-cmd]').forEach((el) => {
     // an ARC code block takes the command as its attribute; a caption is text

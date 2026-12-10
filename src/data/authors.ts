@@ -17,7 +17,7 @@ export interface Author {
       HTML, for the links */
   bio: string[];
   /** served paths, both square: 640px for the about page, 160px for bylines */
-  photo: { large: string; small: string };
+  photo: { large: string; small: string; alt: string };
   /** the author's own site first, then other profiles, for the page and JSON-LD */
   links: { label: string; href: string }[];
 }
@@ -29,10 +29,14 @@ export const AUTHORS = {
     description:
       'Nick Duncan builds Pulsar. He has written software for more than fifteen years, five of them in AI and computer vision, and started out in design.',
     bio: [
-      'I’m Nick, and I build Pulsar. I’ve been writing software for more than fifteen years, five of them in AI and computer vision, and since I started out in design, I care about whether a desktop looks good just as much as whether it boots. I founded <a href="https://arclight.build">Arclight</a>, a small studio in Colorado Springs, so I could skip the layers and spend my time on hard problems and code that actually ships.',
-      `Pulsar is the Linux I wanted for myself, and as a result it looks good from the first boot, gets rebuilt every night, and goes back to the previous build on its own if an update fails its boot checks. It’s MIT-licensed and built in the open, like the rest of Arclight’s work, including ARC UI, the design system this site runs on. If you find a bug or want something added, please <a href="${REPO}/issues">open an issue</a>.`,
+      'I\'m Nick, and I build Pulsar. I\'ve been writing software for more than fifteen years, five of them in AI and computer vision, and since I started out in design, I care about whether a desktop looks good just as much as whether it boots. I founded <a href="https://arclight.build">Arclight</a>, a small studio in Colorado Springs, so I could spend my time on hard problems and code that ships.',
+      `Pulsar is the Linux I wanted for myself. It looks good from the first boot, builds a new image on nights when its packages or source change, and rolls back to the previous build on its own after three failed boots. It's MIT-licensed and built in the open, like the rest of Arclight's work, including ARC UI, the design system this site runs on. If you find a bug or want something added, please <a href="${REPO}/issues">open an issue</a>.`,
     ],
-    photo: { large: '/assets/authors/nick-640.webp', small: '/assets/authors/nick-160.webp' },
+    photo: {
+      large: '/assets/authors/nick-640.webp',
+      small: '/assets/authors/nick-160.webp',
+      alt: 'Nick Duncan, smiling, in glasses and a dark jacket',
+    },
     links: [
       { label: 'nickduncan.dev', href: 'https://nickduncan.dev' },
       { label: 'Arclight', href: 'https://arclight.build' },

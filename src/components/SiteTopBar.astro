@@ -50,11 +50,11 @@ const groups = await searchIndex();
       type="button"
       class="find"
       data-search-open
-      aria-label="Search docs, themes and commands"
+      aria-label="Search docs, blog, themes, and commands"
       aria-keyshortcuts="Control+K Meta+K /"
     >
       <arc-icon name="magnifying-glass" size="sm"></arc-icon>
-      <span class="find-text">Search docs, themes, commands…</span>
+      <span class="find-text">Search docs, blog, themes, commands…</span>
       <kbd class="find-key" data-search-key>Ctrl K</kbd>
     </button>
   </div>
@@ -84,7 +84,7 @@ const groups = await searchIndex();
 {/* The index rides as data and becomes the palette's items in the browser.
     As markup it was 166 links on every page, which a reader without script
     (a search engine, reader mode, a link preview) took for the page's nav. */}
-<arc-command-palette data-search placeholder="Search docs, themes, commands…" max-results="12"></arc-command-palette>
+<arc-command-palette data-search placeholder="Search docs, blog, themes, commands…" max-results="12"></arc-command-palette>
 <script type="application/json" id="search-index" set:html={JSON.stringify(groups).replace(/</g, '\\u003c')} />
 
 <script>

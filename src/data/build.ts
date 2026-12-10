@@ -59,13 +59,13 @@ export interface Manifest {
   variant?: string;
   /** Pulsar's own release, YY.M.N (26.9.1); absent before the first shipped */
   release?: string;
-  /** the nightly build, 44.YYYYMMDD.N */
+  /** the nightly build, 45.YYYYMMDD.N */
   version: string;
   base: string;
   built: string;
   kernel: string;
   components: Record<string, string>;
-  /** present in the file, deliberately not shown -- see Manifest.astro */
+  /** present in manifest.json but not rendered on the site */
   changelog_url?: string;
   attestation?: string;
   nvidia_driver?: string;

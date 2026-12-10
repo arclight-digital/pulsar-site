@@ -39,32 +39,32 @@ const TOC = [
 >
   <h1>Provenance</h1>
   <p class="intro">
-    Each image is built on a machine created for that night’s build and deleted afterwards. That
+    Each image is built on a machine created for that night's build and deleted afterward. That
     machine holds only a bearer token. The signing keys stay on a separate signing host, which signs
     what the builder sends it.
   </p>
 
   <h2 id="one-night">How an image is built</h2>
-  <Pipeline compact />
+  <Pipeline />
 
   <h2 id="verify">Check it yourself</h2>
   <p>
     Each image has an SPDX SBOM attached in the registry, and <code>oras discover</code> lists it.
-    Images and ISOs are signed with Pulsar’s cosign release key, and each signature is logged in
-    Rekor, Sigstore’s public transparency log.
+    Images and ISOs are signed with Pulsar's cosign release key, and each signature is logged in
+    Rekor, Sigstore's public transparency log.
   </p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="sbom" code={SBOM}></arc-code-block>
   <p>
-    The build diffs each nightly’s SBOM against the previous one’s. The{' '}
-    <a href="/docs/changelog">changelog</a>, <a href="/changelog.json">changelog.json</a> and{' '}
-    <code>pulsar changelog</code> all show that diff.
+    The build diffs each nightly's SBOM against the previous one's. The{' '}
+    <a href="/docs/changelog">nightly changelog</a>, <a href="/changelog.json">changelog.json</a>,
+    and <code>pulsar changelog</code> all show that diff.
   </p>
   <arc-description-list class="endpoints" layout="horizontal">
-    <arc-description-item term="changelog.json"><a href="/changelog.json">the latest build’s package diff</a></arc-description-item>
+    <arc-description-item term="changelog.json"><a href="/changelog.json">the latest build's package diff</a></arc-description-item>
     <arc-description-item term="manifest.json"><a href="/manifest.json">the manifest built into the image</a></arc-description-item>
     <arc-description-item term="cosign.pub"><a href={`${REPO}/blob/main/keys/cosign.pub`}>the release key that signs images and ISOs</a></arc-description-item>
   </arc-description-list>
-  <p>Check an image’s signature and its log entry:</p>
+  <p>Verify an image's signature and Rekor entry with <code>cosign</code>:</p>
   <arc-code-block class="theme-fixed-dark" language="bash" filename="verify" code={VERIFY}></arc-code-block>
   <p>
     The key was replaced on November 9, 2026, and every image signed with the earlier one has been
@@ -75,18 +75,19 @@ const TOC = [
     <code>--insecure-ignore-tlog=true</code>.
   </p>
   <p>
-    On a Pulsar machine, <code>pulsar verify</code> prints the same check for the exact image you
-    booted, by digest, against the key the image ships, and runs it if <code>cosign</code> is
-    installed. Updates are pulled without a signature policy, and a machine doesn’t check
-    signatures on its own.
+    On a Pulsar machine, <code>pulsar verify</code> checks the exact booted image digest against the
+    shipped release key and its Rekor entry (pass <code>--allow-pre-rekor</code> for pre-Rekor
+    images), or prints the <code>cosign</code> command if <code>cosign</code> isn't installed.
+    Updates are pulled without a signature policy, so installed hosts don't enforce signatures
+    automatically.
   </p>
   <p class="hint">
-    <a href="/docs/install#iso">Verify an ISO</a> · <a href="/docs/signing">NVIDIA module signing</a>
+    <a href="/docs/install#iso">Verify an ISO</a> · <a href="/docs/signing">Module and release key signing</a>
   </p>
 
   <h2 id="keys">The NVIDIA module key</h2>
   <ul>
-    <li>The NVIDIA variant builds <code>nvidia-open</code> for the image’s exact kernel and signs it.</li>
+    <li>The NVIDIA variant builds <code>nvidia-open</code> for the image's exact kernel and signs it.</li>
     <li>
       <code>Containerfile</code> needs no secrets. <code>Containerfile.nvidia</code> sends each
       module to the signing host with a bearer token and attaches the returned signature. The token
@@ -94,21 +95,21 @@ const TOC = [
     </li>
     <li>
       Both images ship the public cert, so it can be enrolled before switching to NVIDIA. The build
-      fails if the module’s signer doesn’t match it.
+      fails if the module's signer doesn't match it.
     </li>
     <li>
       If you build your own image, fork it and sign with your own key. Enrolling this cert lets any
-      kernel module signed with Pulsar’s key load on your machine. The standard image needs no keys.
+      kernel module signed with Pulsar's key load on your machine. The vanilla image needs no keys.
     </li>
   </ul>
 
   <h2 id="by-hand">Builds started by hand</h2>
   <p>
-    A build started by hand runs the same pipeline, takes the next version number and is pushed
-    under it. It doesn’t move <code>:latest</code>, the SBOM baseline, the published changelog or
+    A build started by hand runs the same pipeline, takes the next version number, and is pushed
+    under it. It doesn't move <code>:latest</code>, the SBOM baseline, the published changelog, or
     the site, so a machine gets it only if someone switches to that version.
   </p>
-  <p class="hint">MIT-licensed. <a href={REPO}>Source</a>.</p>
+  <p class="hint">MIT-licensed. <a href={REPO}>View source on GitHub</a>.</p>
 </Docs>
 
 <style>

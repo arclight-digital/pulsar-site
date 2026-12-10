@@ -22,6 +22,7 @@ import RENDER_SRC from './render.ts?raw';
 import { AUTHORS, AUTHOR_KEYS, authorHref } from '../data/authors';
 import { postHref, posts } from '../data/blog';
 import { IMAGES, SUBLINE, TAGLINE } from '../data/site';
+import { THEMES } from '../data/themes';
 
 /** A card's command: after a prompt, with an optional comment beside it. */
 export type Line = { cmd: string; note?: string };
@@ -71,7 +72,7 @@ export const CARDS: Card[] = [
     // what Pulsar is
     headline: TAGLINE,
     sub: SUBLINE,
-    alt: `The Pulsar logo, "${TAGLINE}", "${SUBLINE}", and a screenshot of the Pulsar desktop in its own dark theme: GNOME with a code editor, btop, Adwaita Demo, the GTK widget factory and Quick Settings open.`,
+    alt: `The Pulsar logo, "${TAGLINE}", "${SUBLINE}", and a screenshot of the Pulsar desktop in its own dark theme: GNOME with a code editor, btop, Adwaita Demo, the GTK widget factory, and Quick Settings open.`,
     visual: { kind: 'desktops', themes: [{ slug: 'pulsar', variant: 'dark' }] },
   },
   {
@@ -87,16 +88,16 @@ export const CARDS: Card[] = [
     path: '/docs/coming-from',
     headline: 'From Windows or macOS',
     sub: 'Moving your files over, and which Linux apps replace the ones you had.',
-    alt: 'The Pulsar logo, the heading "From Windows or macOS", and the command that installs GIMP from Flathub.',
-    visual: { kind: 'terminal', line: { cmd: 'flatpak install flathub org.gimp.GIMP' } },
+    alt: 'The Pulsar logo, the heading "From Windows or macOS", and the command that installs LibreOffice from Flathub.',
+    visual: { kind: 'terminal', line: { cmd: 'flatpak install --user flathub org.libreoffice.LibreOffice' } },
   },
   {
     slug: 'cli',
     path: '/docs/cli',
     headline: 'The pulsar command',
-    sub: 'Themes, updates, health checks and agents from one CLI.',
-    alt: 'The Pulsar logo, the heading "The pulsar command", and the command pulsar theme set tokyo-night.',
-    visual: { kind: 'terminal', line: { cmd: 'pulsar theme set tokyo-night' } },
+    sub: 'Themes, updates, health checks, and agents from one CLI.',
+    alt: 'The Pulsar logo, the heading "The pulsar command", and the command pulsar open settings.',
+    visual: { kind: 'terminal', line: { cmd: 'pulsar open settings' } },
   },
   {
     slug: 'gamescale',
@@ -110,8 +111,8 @@ export const CARDS: Card[] = [
     slug: 'provenance',
     path: '/docs/provenance',
     headline: 'Provenance',
-    sub: 'How each image is built, and the package list attached to it.',
-    alt: `The Pulsar logo, the heading "Provenance", and the command that lists the package list attached to the image: oras discover ${IMAGES.vanilla}:latest.`,
+    sub: 'How each image is built, and the SPDX SBOM attached to it.',
+    alt: `The Pulsar logo, the heading "Provenance", and the command that lists the SBOM attached to the image: oras discover ${IMAGES.vanilla}:latest.`,
     visual: { kind: 'terminal', line: { cmd: `oras discover ${IMAGES.vanilla}:latest` } },
   },
   {
@@ -125,7 +126,7 @@ export const CARDS: Card[] = [
     slug: 'agents',
     path: '/docs/agents-safety',
     headline: 'Agents and safety',
-    sub: 'What a coding agent can and can’t reach on Pulsar.',
+    sub: "What a coding agent can and can't reach on Pulsar.",
     alt: 'The Pulsar logo, the heading "Agents and safety", and the command pulsar agent sandbox on.',
     visual: { kind: 'terminal', line: { cmd: 'pulsar agent sandbox on' } },
   },
@@ -133,9 +134,9 @@ export const CARDS: Card[] = [
     slug: 'themes',
     path: '/docs/themes',
     headline: 'Themes',
-    sub: '24 themes for GNOME, GTK apps, the terminal, the editor and the wallpaper.',
-    alt: 'The Pulsar logo, the heading "Themes", and the command pulsar theme set catppuccin.',
-    visual: { kind: 'terminal', line: { cmd: 'pulsar theme set catppuccin' } },
+    sub: `${THEMES.length} themes for GNOME, GTK apps, the terminal, Text Editor, and the wallpaper.`,
+    alt: 'The Pulsar logo, the heading "Themes", and the command pulsar theme set nord.',
+    visual: { kind: 'terminal', line: { cmd: 'pulsar theme set nord' } },
   },
   {
     slug: 'theming',
@@ -149,7 +150,7 @@ export const CARDS: Card[] = [
     slug: 'coding-agents',
     path: '/docs/agents',
     headline: 'Coding agents',
-    sub: 'Claude Code, Codex, Antigravity CLI or opencode, in one shared toolbox.',
+    sub: 'Claude Code, Codex CLI, Antigravity CLI, or opencode in one shared toolbox.',
     alt: 'The Pulsar logo, the heading "Coding agents", and the command pulsar agent add claude.',
     visual: { kind: 'terminal', line: { cmd: 'pulsar agent add claude' } },
   },
@@ -157,7 +158,7 @@ export const CARDS: Card[] = [
     slug: 'updates',
     path: '/docs/updates',
     headline: 'Updates and rollback',
-    sub: 'Each night’s image downloads in the background and applies on reboot.',
+    sub: 'New nightly builds download in the background and apply at your next restart.',
     alt: 'The Pulsar logo, the heading "Updates and rollback", and the command sudo pulsar rollback.',
     visual: { kind: 'terminal', line: { cmd: 'sudo pulsar rollback' } },
   },
@@ -181,7 +182,7 @@ export const CARDS: Card[] = [
     slug: 'gaming',
     path: '/docs/gaming',
     headline: 'Gaming',
-    sub: 'Steam, Heroic, Bottles, GameMode, ntsync and the NVIDIA driver.',
+    sub: 'Steam, Faugus, Heroic, Bottles, GameMode, ntsync, and the NVIDIA driver.',
     alt: 'The Pulsar logo, the heading "Gaming", and the command pulsar doctor gamemode flatpak-gl.',
     visual: { kind: 'terminal', line: { cmd: 'pulsar doctor gamemode flatpak-gl' } },
   },
@@ -189,7 +190,7 @@ export const CARDS: Card[] = [
     slug: 'gpu-containers',
     path: '/docs/gpu-containers',
     headline: 'GPU containers',
-    sub: 'CUDA and local models in podman, with nothing layered on the host.',
+    sub: 'CUDA and local models in Podman on the NVIDIA image, with nothing layered.',
     alt: 'The Pulsar logo, the heading "GPU containers", and a podman run command that passes the NVIDIA GPU to a container.',
     visual: { kind: 'terminal', line: { cmd: 'podman run --device nvidia.com/gpu=all …' } },
   },
@@ -197,8 +198,8 @@ export const CARDS: Card[] = [
     slug: 'blog',
     path: '/blog',
     headline: 'Pulsar blog',
-    sub: 'Pulsar releases and Fedora or GNOME upgrades.',
-    alt: `The Pulsar logo, the heading "Pulsar blog", and the latest build, ${version}, built ${buildDate}.`,
+    sub: 'Pulsar releases and Fedora and GNOME upgrades.',
+    alt: `The Pulsar logo, the heading "Pulsar blog", and the latest build, ${version}, built ${buildDate}, with its package counts.`,
     visual: { kind: 'build' },
   },
   {
@@ -206,8 +207,8 @@ export const CARDS: Card[] = [
     path: '/docs',
     headline: 'Pulsar docs',
     sub: 'Install, themes, agents, updates, and how each image is built.',
-    alt: 'The Pulsar logo, the heading "Pulsar docs", and the command pulsar agent guide.',
-    visual: { kind: 'terminal', line: { cmd: 'pulsar agent guide' } },
+    alt: 'The Pulsar logo, the heading "Pulsar docs", and the command pulsar doctor.',
+    visual: { kind: 'terminal', line: { cmd: 'pulsar doctor' } },
   },
 ];
 

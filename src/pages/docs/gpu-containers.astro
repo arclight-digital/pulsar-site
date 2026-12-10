@@ -8,7 +8,7 @@ import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID } from '../../data/site';
 
 const DESCRIPTION =
-  'On Pulsar’s NVIDIA image, podman gives a container the GPU with --device nvidia.com/gpu=all. CUDA and local models run in containers, with nothing layered.';
+  "On Pulsar's NVIDIA image, Podman gives a container the GPU with --device nvidia.com/gpu=all so CUDA and local models run without layering host packages.";
 
 const SMOKE = 'podman run --rm --device nvidia.com/gpu=all registry.fedoraproject.org/fedora nvidia-smi';
 
@@ -22,14 +22,14 @@ const QUADLET = [
 
 const DOCTOR = [
   '$ pulsar doctor gpu-containers',
-  'ok    gpu-containers CDI spec matches driver 615.71.09',
+  'ok    gpu-containers CDI spec matches driver 620.73.04',
   '                     podman run --rm --device nvidia.com/gpu=all IMAGE',
 ].join('\n');
 
 const FINDINGS: [string, string][] = [
   ['no CDI spec, so containers cannot be given the GPU', 'sudo systemctl restart nvidia-cdi-refresh.service, then read journalctl -b -u nvidia-cdi-refresh.service'],
   ['stale CDI spec for driver …', 'If the spec it names is in /etc/cdi, delete it. A hand-written spec there goes stale at every driver update. If it is in /var/run/cdi, run sudo systemctl restart nvidia-cdi-refresh.service, which writes that folder.'],
-  ['CDI spec matches …, but SELinux blocks containers from the GPU', 'The unit that turns the boolean on didn’t run. Look at systemctl status pulsar-gpu-containers.service.'],
+  ['CDI spec matches …, but SELinux blocks containers from the GPU', "The unit that turns the boolean on didn't run. Look at systemctl status pulsar-gpu-containers.service."],
 ];
 
 const JSONLD = [
@@ -61,7 +61,7 @@ const TOC = [
 >
   <h1>GPU containers</h1>
   <p class="intro">
-    Run CUDA and local models in a container. On the NVIDIA image, podman gives a container the GPU
+    Run CUDA and local models in a container. On the NVIDIA image, Podman gives a container the GPU
     with <code>--device nvidia.com/gpu=all</code>.
   </p>
 
@@ -72,10 +72,10 @@ const TOC = [
   <arc-code-block class="theme-fixed-dark" language="bash" filename="ollama" code={OLLAMA}></arc-code-block>
   <p>
     The driver and <code>libcuda</code> come from the image, and the container brings its own CUDA
-    runtime. The same thing as a <a href="/docs/where-things-go#services">quadlet</a>:
+    runtime. The same container as a <a href="/docs/where-things-go#services">quadlet</a>:
   </p>
   <arc-code-block class="theme-fixed-dark" filename="~/.config/containers/systemd/ollama.container" code={QUADLET}></arc-code-block>
-  <p class="hint">NVIDIA image only. On the standard image, pass <code>/dev/dri</code> for Vulkan.</p>
+  <p class="hint">NVIDIA image only. On the vanilla image, pass <code>/dev/dri</code> for Vulkan.</p>
 
   <h2 id="how">What makes it work</h2>
   <p>
@@ -90,12 +90,12 @@ const TOC = [
     <li>
       <code>pulsar-gpu-containers.service</code> turns on the SELinux boolean{' '}
       <code>container_use_xserver_devices</code> each boot. Without it, <code>nvidia-smi</code> fails
-      with “Failed to initialize NVML: Insufficient Permissions”. The boolean lets a container use
+      with "Failed to initialize NVML: Insufficient Permissions". The boolean lets a container use
       a GPU device node it was given, and a container started without <code>--device</code> has no{' '}
       <code>/dev/nvidia0</code> to open.
     </li>
   </ul>
-  <arc-alert variant="warning" heading="Don’t write your own spec to /etc/cdi">
+  <arc-alert variant="warning" heading="Don't write your own spec to /etc/cdi">
     A spec from <code>nvidia-ctk cdi generate</code> in <code>/etc/cdi</code> survives driver
     updates and goes stale.
   </arc-alert>
@@ -117,8 +117,8 @@ const TOC = [
 
   <h2 id="models">A model for your agents</h2>
   <p>
-    <code>pulsar agent model on</code> runs llama.cpp’s server as a rootless quadlet (CUDA, Vulkan
+    <code>pulsar agent model on</code> runs llama.cpp's server as a rootless quadlet (CUDA, Vulkan,
     or CPU) on <code>127.0.0.1</code> behind a key, for opencode. See{' '}
-    <a href="/docs/agents#model">Coding agents</a>.
+    <a href="/docs/agents#model">Coding agents</a> for setup and key paths.
   </p>
 </Docs>

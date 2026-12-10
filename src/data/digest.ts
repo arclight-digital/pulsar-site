@@ -325,7 +325,7 @@ export function buildDigest(source: Changelog = changelog): Digest {
     },
     {
       id: 'declared',
-      title: 'Components the manifest names',
+      title: 'Components in the manifest',
       groups: declared,
     },
     { id: 'upstream', title: 'New upstream versions', groups: upstream },
@@ -375,17 +375,17 @@ const plural = (count: number, one: string, many = `${one}s`) => (count === 1 ? 
 
 export function arithmetic(d: Digest = digest): string {
   if (d.baseline) {
-    return 'There’s nothing to diff this image against yet. The next build will be compared with it.';
+    return "There's nothing to diff this image against yet. The next build will be compared with it.";
   }
   if (d.quiet) {
-    return 'No package changed since the night before, though the image digest did.';
+    return 'No package changed since the previous build, though the image digest did.';
   }
   const parts: string[] = [];
   if (d.packages > 0) {
     const upstream = d.packages - d.rebuiltPackages;
     let sentence = `${d.packages} ${plural(d.packages, 'package')} changed`;
     if (d.transitions !== d.packages) {
-      sentence += ` in ${d.transitions} distinct version ${plural(d.transitions, 'move')} (packages that went between the same two versions count as one)`;
+      sentence += ` in ${d.transitions} distinct version ${plural(d.transitions, 'change')} (packages sharing the same old and new versions count as one)`;
     }
     parts.push(`${sentence}.`);
     if (d.rebuiltPackages > 0) {
@@ -393,7 +393,7 @@ export function arithmetic(d: Digest = digest): string {
         upstream === 0
           ? d.packages === 1
             ? 'It was rebuilt at the same version.'
-            : 'All of them were rebuilt at the versions they were already at.'
+            : 'All of them were rebuilt at the same versions.'
           : `${upstream} ${plural(upstream, 'is a new version', 'are new versions')}, and ${d.rebuiltPackages} ${plural(d.rebuiltPackages, 'was', 'were')} rebuilt at the same version.`,
       );
     }

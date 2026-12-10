@@ -75,4 +75,4 @@ export const SUPPORT_URL: string | null = null;
 // where someone may be meeting Pulsar for the first time (the hero, the
 // cards).
 export const TAGLINE = 'Your lighthouse in the sky.';
-export const SUBLINE = 'Linux that’s beautiful out of the box and rolls back when something breaks.';
+export const SUBLINE = "Linux that's beautiful out of the box and rolls back when something breaks.";

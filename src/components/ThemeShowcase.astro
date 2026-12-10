@@ -14,11 +14,11 @@ const first = THEMES[0];
 
 <section class="chapter showcase" id="themes" data-showcase>
   <h2>A theme engine for the whole desktop</h2>
-  <p class="lede lines">
-    <span>One palette colors GNOME Shell, GTK and Flatpak apps, the terminal, the editor and btop,</span>
-    <span>and the glass and the wallpaper are drawn from it too.</span>
-    <span>{THEMES.length} themes ship with Pulsar and Super+T switches between them.</span>
-    <span>base16 schemes import directly, or your agent can make one.</span>
+  <p class="lede">
+    One palette colors GNOME Shell, GTK 4 and GTK 3 apps (including GTK Flatpaks), the terminal,
+    Text Editor, and btop, along with the glass and wallpaper. {THEMES.length} themes ship with
+    Pulsar, and Super+T opens Themes. You can import base16 schemes directly, or ask a coding
+    agent to build one.
   </p>
 
 
@@ -72,7 +72,7 @@ const first = THEMES[0];
       data-preview-cmd
       code={setCommand(first)}
     ></arc-code-block>
-    <a class="more" href="/docs/themes">Theme docs →</a>
+    <a class="more" href="/docs/themes">Theme docs <span aria-hidden="true">→</span></a>
   </div>
 </section>
 

@@ -102,6 +102,9 @@ function resolves(path) {
 for (const file of pages) {
   const page = '/' + relative(DIST, file).replace(/\\/g, '/');
   const html = readFileSync(file, 'utf8');
+  // Skip Astro's generated meta-refresh redirect stubs (/install.html, etc.).
+  if (/<meta\b[^>]*http-equiv="refresh"/i.test(html)) continue;
+
   const head = (html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i) || [])[1] ?? '';
   const body = lightDom(html);
 

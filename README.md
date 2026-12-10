@@ -7,7 +7,7 @@
 
 <p align="center">
   Your lighthouse in the sky.<br>
-  <sub>Linux that’s beautiful out of the box and rolls back when something breaks.</sub>
+  <sub>Linux that's beautiful out of the box and rolls back when something breaks.</sub>
 </p>
 
 <p align="center">
@@ -23,22 +23,29 @@ static HTML and served by Cloudflare.
 npm ci
 npm run dev             # stages the brand assets, then serves on localhost:4321
 npm run build           # the same, into dist/
-npm run build:checked   # build, then check every page's title, description and headings
+npm run build:checked   # build, then run SEO and prose checks
 ```
+
+Read `AGENTS.md`, `PRODUCT.md`, `DESIGN.md`, `.claude/rules/prose.md`, and
+`docs/voice.md` before changing copy or styling.
 
 ## What comes from the OS repo
 
-The marks, fonts, wallpaper shaders and docs the site uses are copies of
+The marks, fonts, wallpaper shaders, and docs the site uses are copies of
 the OS repo's files, kept in `upstream/`. The OS repo's `scripts/publish.sh`
 replaces them after each nightly it publishes, and the same commit writes
 that night's `src/data/changelog.json` and `src/data/manifest.json`.
+`src/data/themes.json` is generated from the OS repo's `theme.toml` files
+through the theme engine, and `public/assets/` is staged by `stage-assets.mjs`.
 
 `upstream.list` names every file the site takes, and you edit it here. Don't
-edit `upstream/`, `changelog.json` or `manifest.json` by hand. Fix the file in
-the OS repo and it arrives with the next published image.
+edit `upstream/`, `changelog.json`, `manifest.json`, `themes.json`, or
+`public/assets/` by hand. Fix the file in the OS repo and let the next
+published image or theme sync bring it over.
 
 The docs under `/docs` are the OS repo's `docs/*.md` plus the pages in
-`src/pages/docs/`. A repo doc is in the sidebar once a nightly has shipped it.
+`src/pages/docs/`. A repo doc renders at `/docs/<slug>` once a nightly ships
+it, and appears in the sidebar once listed in `src/data/docs.ts`.
 
 ## How a page is built
 
@@ -52,7 +59,7 @@ step, which is why dev pages flash as they load.
 it's restarted, so stop the dev server before you build.
 
 The tagline and the subline are in `src/data/site.ts`. The hero, the footer,
-the share cards and the home page's title and description all read them from
+the share cards, and the home page's title and description all read them from
 there.
 
 ### Blog
@@ -69,11 +76,11 @@ back:
 
 A `banner` line goes above the home page's mark for 30 days
 (`BANNER_DAYS` in `src/data/blog.ts`). The index, `/blog/rss.xml`, the share
-cards, search and the Blog links only ever list live posts.
+cards, search, and the Blog links only ever list live posts.
 
-`author` is a key in `src/data/authors.ts`, which has the name, bio and
+`author` is a key in `src/data/authors.ts`, which has the name, bio, and
 portrait for the byline and the about page (`/blog/authors/nick`). Portraits
-are committed in color in `assets-static/authors/`; CSS tints them to the
+are committed in color in `assets-static/authors/`. CSS tints them to the
 current theme.
 
 Renaming a live post's slug needs a 301 in `public/_redirects`, plus the old
@@ -83,7 +90,7 @@ people have shared to the old address 404.
 ### The rest
 
 - `src/og/` draws a 1200×630 share card for every page at build time with
-  satori, from the site's own lockup, fonts and screenshots. None of the
+  satori, from the site's own lockup, fonts, and screenshots. None of the
   cards are committed.
 - The search index is built with the site (`src/data/search.ts`) and ships
   as JSON on each page. The search palette builds its items from it when the
@@ -97,20 +104,22 @@ people have shared to the old address 404.
   Content-Security-Policy that lists the hash of every inline script.
 - `integrations/design-rules.mjs` fails the build if the source breaks a
   design rule a machine can check: a bar on an edge marking a state, a
-  typeface named outside `styles/tokens.css`, a `--shadow-*` drop shadow, or
-  an `arc-terminal` or `arc-code-block` without `theme-fixed-dark`. The
-  rules are `DESIGN.md`'s, the site's design system: read it before changing
-  how anything looks.
+  typeface named outside `styles/tokens.css`, a `--shadow-*` drop shadow, an
+  `arc-terminal` or `arc-code-block` without `theme-fixed-dark`, or `::part()`
+  re-styling of `arc-terminal` or `arc-code-block` chrome. The rules come from
+  `DESIGN.md`.
 - `integrations/no-notes.mjs` fails the build if an HTML comment longer than
-  a few words would reach visitors. Put notes in `{/* */}` or `//` comments,
-  which Astro drops.
+  a few words or an unresolved `TODO(copy)` marker would reach visitors. Put
+  notes in `{/* */}` or `//` comments, which Astro drops.
 - The share-card renderer fails the build if a card's text is too small to
   read or overflows.
-- `npm run seo`, which `npm run build:checked` runs after the build, checks
-  each page's title and description length, its `h1` and its structured data.
-  The redirect pages Astro writes for `redirects` (`/install.html` and the
-  rest) have no description, `h1` or structured data, so it reports them as
-  failures.
+- `npm run seo` (`scripts/seo-check.mjs`) checks each page's title and
+  description length, its `h1`, internal links, image `alt` attributes,
+  structured data, `robots.txt`, and sitemap (skipping meta-refresh redirect
+  stubs).
+- `npm run prose` (`scripts/prose-lint.mjs`) checks site prose, brand specs,
+  and docs for banned dashes, UK spellings, curly apostrophes, retired brand
+  phrases, unresolved `TODO(copy)` markers, and `AGENTS.md` wiring.
 
 ## Deploying
 

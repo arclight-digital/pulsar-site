@@ -60,7 +60,7 @@ const cardVars = (t: Theme) =>
 const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
 ---
 
-<button type="button" class="fab" data-picker-open data-fab aria-haspopup="dialog" aria-label="Choose a theme">
+<button type="button" class="fab" data-picker-open data-fab aria-haspopup="dialog" aria-label="Choose a theme (current: Pulsar)">
   <span class="fab-sw" aria-hidden="true"><i></i><i></i><i></i></span>
   <span class="fab-tx"><span class="fab-k">Theme</span><span class="fab-name" data-fab-name>Pulsar</span></span>
 </button>
@@ -78,7 +78,7 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
         <span class="mode-only mode-only--light"><arc-icon name="sun" size="sm"></arc-icon>Light only</span>
       </span>
     </div>
-    <p class="grp-note">Recolors the whole site, like <code>pulsar theme set</code> does your desktop.</p>
+    <p class="grp-note">Recolors the whole site, the way <code>pulsar theme set</code> recolors your desktop.</p>
     <div class="themes" role="radiogroup" aria-labelledby="pk-theme" data-theme-radios>
       {
         GROUPS.map((g) => (
@@ -137,8 +137,8 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
     <div class="grp-top">
       <h2 class="grp-h" id="pk-wall">Wallpaper</h2>
     </div>
-    <p class="grp-note">The home page’s animated wallpaper, in the theme’s colors. Picking a theme switches it to the look that theme’s desktop wallpaper has.</p>
-    <div class="looks" role="group" aria-label="Looks">
+    <p class="grp-note">The home page's animated wallpaper, in the active theme's colors. Picking a theme switches to that theme's default look.</p>
+    <div class="looks" role="group" aria-label="Wallpaper looks">
       {
         LOOKS.map((name, index) => (
           <button type="button" class="lk" data-look={index} aria-pressed={index === 0 ? 'true' : 'false'}>

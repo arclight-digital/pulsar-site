@@ -1,6 +1,6 @@
 // `pulsar --help`, as the CLI page prints it. Shared with the site search,
-// which lists each command. Verbatim from cli/pulsar usage() on the OS repo's
-// main (1e7f098e): replace the whole array when the help changes.
+// which lists each command. Verbatim from `/usr/bin/pulsar --help` (26.12.1
+// Rust CLI): replace the whole array when the help changes.
 export const USAGE = [
   "pulsar: manage a Pulsar system",
   "",
@@ -20,7 +20,7 @@ export const USAGE = [
   "  pulsar changelog         packages upgraded, added and removed in the latest",
   "                           published image",
   "  pulsar sbom              this system's packages as SPDX 2.3",
-  "  pulsar verify            check the running image's signature",
+  "  pulsar verify            check the running image's signature and its Rekor entry",
   "",
   "Updates and undo",
   "  pulsar update            download and stage the newest image    (root)",
@@ -35,6 +35,9 @@ export const USAGE = [
   "Desktop",
   "  pulsar theme <command>   recolor the desktop: list | set <theme> |",
   "                           revert | ...",
+  "  pulsar open <app>        open one of Pulsar's apps: settings [page] |",
+  "                           agents [session] | themes | commands |",
+  "                           welcome | whats-new",
   "  pulsar setup <recipe>    apps | devbox | gamemode | quadlet | gamescale",
   "  pulsar screen text|qr    the text or QR code in an area of the screen,",
   "                           onto the clipboard (Super+Print: text, if the",
@@ -57,7 +60,8 @@ export const USAGE = [
   "                           run | list | log | wait | stop | rm | attach",
   "  pulsar machine           your other Pulsar machines, over SSH: add | remove |",
   "                           list | check | sessions | run | job | fetch |",
-  "                           discover | announce [on|off] | exec",
+  "                           shell | discover | announce [on|off] | exec |",
+  "                           pair (a phone, with a QR code)",
   "",
   "Options",
   "  --json                   JSON output, anywhere on the line. A command",

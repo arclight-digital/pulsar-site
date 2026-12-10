@@ -13,6 +13,7 @@ import ThemePicker from '../components/ThemePicker.astro';
 import SiteTopBar from '../components/SiteTopBar.astro';
 import { manifest, version } from '../data/build';
 import { APP_ID, ISO_BASE, ISOS, ORG_ID, REPO, SUBLINE } from '../data/site';
+import { THEMES } from '../data/themes';
 import { cardFor, cardUrl } from '../og/cards';
 
 interface Props {
@@ -86,20 +87,20 @@ const app = {
   processorRequirements: 'x86_64',
   softwareVersion: version,
   ...(manifest.built ? { dateModified: manifest.built } : {}),
-  description: `${SUBLINE} A Fedora Silverblue image with twenty-four desktop themes, rebuilt each night that its packages or source change.`,
+  description: `${SUBLINE} ${THEMES.length} desktop themes, rebuilt each night that its packages or source change.`,
   featureList: [
-    'Twenty-four desktop themes, switched with one command',
+    `${THEMES.length} desktop themes, switched with one command`,
     'Image-based updates that sudo pulsar rollback undoes',
-    'Rolls back to the previous image after three failed boots in a row',
+    'Automatic rollback to the previous image after three failed boots in a row',
     'Coding agents installed on request into one shared toolbox',
-    'Gamescope, GameMode and MangoHud in the image, and Steam from Flathub on first boot',
+    'GameMode, MangoHud, and gamescope in the image, and Steam from Flathub on first online boot',
     'Open NVIDIA kernel module, signed for Secure Boot, in the NVIDIA image',
   ],
   url: home,
   image: ogImage,
   downloadUrl: `${ISO_BASE}/${ISOS.vanilla}`,
   installUrl: new URL('/docs/install', Astro.site).href,
-  releaseNotes: new URL('/docs/changelog', Astro.site).href,
+  releaseNotes: new URL('/docs/releases', Astro.site).href,
   license: `${REPO}/blob/main/LICENSE`,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
