@@ -2,9 +2,9 @@
   "image": "pulsar-nvidia",
   "variant": "nvidia-open",
   "release": "26.12.1",
-  "version": "45.20261209.0",
+  "version": "45.20261210.0",
   "base": "fedora-silverblue:45",
-  "built": "2026-12-09T03:13:52Z",
+  "built": "2026-12-10T03:16:11Z",
   "kernel": "7.3.8-300.fc45.x86_64",
   "components": {
     "scheduler": "eevdf",
@@ -17,5 +17,5 @@
     "gamescale": "v3.0.0"
   },
   "changelog_url": "https://getpulsar.dev/changelog.json",
-  "nvidia_driver": "620.73.04"
+  "nvidia_driver": "620.85.02"
 }
