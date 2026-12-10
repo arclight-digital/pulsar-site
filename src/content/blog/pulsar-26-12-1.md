@@ -8,7 +8,7 @@ card: pulsar agent inbox work
 author: nick
 ---
 
-Pulsar 26.12.1 is here, and the biggest change in it is one you hopefully won't notice: all of Pulsar's own programs are now written in Rust, and they work the same way they did before. On top of that, the Agents app has a new Inbox for the messages your agent sessions send each other, Steam and Faugus lose a Flatpak permission that let them run any command on your system, and the installer gets a few fixes.
+Pulsar 26.12.1 is here, and the biggest change in it is one you hopefully won't notice: all of Pulsar's own programs are now written in Rust, and they work the same way they did before. On top of that, the Agents app has a new Inbox for the messages your agent sessions send each other, you can pair an iPhone with a QR code, Steam and Faugus lose a Flatpak permission that let them run any command on your system, and the installer gets a few fixes.
 
 ## Rewritten in Rust
 
@@ -65,6 +65,22 @@ A few other changes in the app:
 * Closing a shell tab now ends its shell. If the tab is running a command, it asks first.
 * A session whose turn it is has an accent ring on its icon, and nothing pulses any more. The pulse redrew the window on every frame, and the app's memory grew until it froze (4.3 GB after three days).
 * The sandbox now refuses to start when an agent's config file in the project is a symbolic link, such as a committed `.agents` that points at `~/.ssh`.
+
+## Pair a phone
+
+There's also a Pulsar Agents app for iPhone. It connects to your machine over SSH and shows the same sessions the Agents app does, with the agent's terminal, its changes (tap a line to leave a comment), and the Inbox, and you can start a new session from it. It isn't on the App Store yet, so for now you build it yourself from `ios/` in the Pulsar repository with Xcode.
+
+To add your machine to the app, run:
+
+```bash
+pulsar machine pair
+```
+
+Or open Agents > Preferences > Phones and click Pair a Phone. Either one shows a QR code. Scan it from Add machine in the app, or just point the iPhone's Camera at it, and the phone is on your machine's SSH without typing a hostname, a password or a key. The code lists the machine's local address, its `.local` name and its Tailscale address, and the app tries them in that order, so one pairing works at home and away.
+
+The code holds a throwaway key that can only finish the pairing. It works once and expires after ten minutes, and after that sshd itself refuses it. Before the phone sends anything, it checks your machine's host key against the one in the code, then sends the public half of a key it made in its own Keychain. Its private key never leaves the phone. Anyone who photographs the code in those ten minutes and can reach your machine could pair their phone in place of yours, but you'd know, because your own pairing would fail and their phone would show up in the list.
+
+Pairing needs the SSH server on, which Pulsar leaves off, and Pair a Phone offers to turn it on. Phones lists every paired phone with a Remove button, and `pulsar machine pair --list` and `pulsar machine pair --revoke <name>` do the same from a terminal.
 
 ## Gaming
 
