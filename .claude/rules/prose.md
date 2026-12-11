@@ -40,7 +40,7 @@ The aim is copy that reads as written by a specific person about a specific thin
 ## 4. Pages
 
 - A section exists because there is content for it. Don't start from the stock layout (hero tagline, three feature cards, FAQ, closing call to action that repeats the hero) and then write text to fill it.
-- Headings, labels, and UI copy use sentence case and name what's under them.
+- Headings, labels, and UI copy use sentence case and name what's under them. Marketing display headers stay punchy and follow The Balanced-Stack Rule in `DESIGN.md` (shorter line at least 75% of the longer line's rendered width in Host Grotesk Bold, max 6.5em per line).
 - Buttons and links say what happens when you click: `"Download Pulsar"`, `"Install Pulsar"`, `"Download the ISO"`, `"Open an issue on GitHub"`. Never use vague CTAs like `"Get started"` or `"Let us know."`.
 - Use a list when items are parallel and prose when you're explaining. Bold marks the one thing a skimming reader must not miss. No emoji in copy. No generic `> **Tip:**` or `> **Note:**` callout boxes.
 - Titles, meta descriptions, and alt text follow the same rules. They describe what's on the page or in the image.

@@ -138,6 +138,7 @@ Hard constraints carried from ARC and `PRODUCT.md`:
 - No colored left borders or side bars for state.
 - No literal font families outside `styles/tokens.css`, and no `--shadow-*` drop-shadow tokens.
 - No motion without a state change to explain it.
+- Stacked two-line display headers stay punchy and visually even (shorter line at least 75% of the longer line in Host Grotesk Bold, max 6.5em per line so neither line wraps onto a third).
 
 **Key Characteristics:**
 - Ink-blue-black ground with cyan and periwinkle accents on dark. Violet is the single accent on light, chosen for contrast.
@@ -183,7 +184,7 @@ Six named brand colors map per theme onto ARC's accent, surface, text, and borde
 **Character:** One grotesk at two weights handles prose and headings. Everything a machine produced (package names, versions, digests, filenames, commands, timeline stage names) uses monospace. Display headlines sit tight with negative tracking. Labels are small, bold, and widely tracked. The wordmark stretches that label treatment to `0.3em`.
 
 ### Hierarchy
-- **Display** (700, `clamp(2.4rem, 6.5vw, 4.25rem)`, 0.98, -0.03em): hero wordmark and display stats on the home page and changelog. Balanced wrap with `overflow-wrap: anywhere` for long package names.
+- **Display** (700, `clamp(2.4rem, 6.5vw, 4.25rem)`, 0.98, -0.03em): hero wordmark, stacked home statements (`.statement` with a block `.lift` accent line at `clamp(2.4rem, 5.2vw, 4.25rem)`), and display stats on the home page and changelog. Balanced wrap with `overflow-wrap: anywhere` for long package names.
 - **Headline** (700, `--text-2xl`, `--heading-lh` 1.2, -0.01em): chapter `h2` headings and page headings.
 - **Title** (700, `--text-lg`, 1.2): `h3` band headings in the ledger and docs subsections.
 - **Lede** (400, `--text-lg`, `--text-secondary`, max 62ch): the opening paragraph under a chapter heading.
@@ -201,6 +202,8 @@ Six named brand colors map per theme onto ARC's accent, surface, text, and borde
 **The Type-Context Rule.** Text uses an ARC context (`--label-*`, `--label-inline-*`, `--heading-lh`, `--glyph-lh`, `--body-*`) or a `--text-*` step. Do not write typeface names outside `src/styles/tokens.css` (enforced by `integrations/design-rules.mjs`).
 
 **The Whole-Version Rule.** A version transition prints both versions in full. Shared head and tail parts dim to ghost, and the moving part of the target lifts to accent. Never factor out shared parts.
+
+**The Balanced-Stack Rule.** A stacked two-line display headline (such as `.statement` with a block `.lift` accent line) stays punchy and visually even: the shorter line is at least 75% as wide as the longer line in Host Grotesk Bold, and neither line exceeds 6.5em so it never wraps onto a third line in a split column (enforced by `integrations/design-rules.mjs`).
 
 ## Layout
 
@@ -272,6 +275,7 @@ Every authored transition uses `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`). D
 - **Do** open chapters with `h2` -> `.lede` (62ch) -> content -> `.hint` or `.more` inside `<section class="chapter">`.
 - **Do** declare light-theme overrides twice, under `[data-theme='light']` and `@media (prefers-color-scheme: light) [data-theme='auto']`, mirroring ARC's structure.
 - **Do** guard motion with `prefers-reduced-motion` and use `--ease-out` for every transition.
+- **Do** keep marketing display headers punchy and balance stacked two-line display headers so both lines sit within 75% of each other's rendered width in Host Grotesk Bold (max 6.5em per line).
 
 ### Don't
 - **Don't** mark state with a colored left border, an active-edge bar, or a side stripe on an alert (`integrations/design-rules.mjs` fails the build).
@@ -282,3 +286,4 @@ Every authored transition uses `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`). D
 - **Don't** step hierarchy down the gray ramp (secondary, muted, and ghost sit close together). Lift toward primary and accent instead.
 - **Don't** factor shared parts out of a version transition or truncate package names. Dim shared parts and let long names wrap.
 - **Don't** hard-code an accent for contrast. Use the theme's accent slot or the chip family so both dark and light modes clear 4.5:1.
+- **Don't** stack a lopsided display header where one line is much wider than its `.lift` twin, or flatten a marketing display header into a dry sidebar label (`integrations/design-rules.mjs` fails the build on unbalanced stacks).

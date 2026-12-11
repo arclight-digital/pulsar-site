@@ -20,7 +20,7 @@
       "chip-line": { "role": "neutral", "displayName": "Chip hairline", "canonical": "rgba(143, 168, 255, 0.14)" }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero wordmark and large stat lines on the home page and changelog." },
+      "display": { "displayName": "Display", "purpose": "Hero wordmark, stacked home statements (.statement + .lift), and large stat lines on the home page and changelog." },
       "headline": { "displayName": "Headline", "purpose": "Chapter h2 and page headings." },
       "title": { "displayName": "Title", "purpose": "Ledger band h3 headings and docs subsections." },
       "lede": { "displayName": "Lede", "purpose": "Opening paragraph under a chapter heading (62ch measure)." },
@@ -118,6 +118,7 @@
       { "name": "The Machine-Wrote-It Rule", "body": "Set anything a build, shell, or package manager produced in --font-mono. Prose uses Host Grotesk.", "section": "typography" },
       { "name": "The Type-Context Rule", "body": "Use ARC typography contexts and --text-* tokens. Do not name a typeface outside styles/tokens.css.", "section": "typography" },
       { "name": "The Whole-Version Rule", "body": "Print both versions in full in a version transition. Dim shared head and tail parts to ghost and lift the moving target to accent.", "section": "typography" },
+      { "name": "The Balanced-Stack Rule", "body": "Keep stacked two-line display headers (like .statement with a block .lift line) punchy and visually even: shorter line at least 75% as wide as the longer line in Host Grotesk Bold, max 6.5em per line.", "section": "typography" },
       { "name": "The Glow-Over-Outline Rule", "body": "Express emphasis and hover with --glow-* on the accent color instead of thicker borders.", "section": "elevation" },
       { "name": "The Dark-Frame Rule", "body": "Code blocks and the footer stay theme-fixed-dark in both themes. Use arc-code-block in its default variant and never target ::part() on its chrome.", "section": "elevation" }
     ],
@@ -129,7 +130,8 @@
       "Do add class=\"theme-fixed-dark\" to every arc-code-block.",
       "Do open chapters with h2 -> .lede (62ch) -> content -> .hint or .more inside <section class=\"chapter\">.",
       "Do declare light-theme overrides twice, under [data-theme='light'] and @media (prefers-color-scheme: light) [data-theme='auto'].",
-      "Do guard motion with prefers-reduced-motion and use --ease-out for every transition."
+      "Do guard motion with prefers-reduced-motion and use --ease-out for every transition.",
+      "Do keep marketing display headers punchy and balance stacked two-line display headers so both lines sit within 75% of each other's rendered width in Host Grotesk Bold (max 6.5em per line)."
     ],
     "donts": [
       "Don't mark state with a colored left border, an active-edge bar, or a side stripe on an alert.",
@@ -139,7 +141,8 @@
       "Don't let a code block follow the light theme, use arc-terminal or variant=\"window\", or restyle arc-code-block chrome with ::part().",
       "Don't step hierarchy down the gray ramp. Lift toward primary and accent instead.",
       "Don't factor shared parts out of a version transition or truncate package names. Dim shared parts and wrap.",
-      "Don't hard-code an accent for contrast. Use the theme's accent slot or the chip family."
+      "Don't hard-code an accent for contrast. Use the theme's accent slot or the chip family.",
+      "Don't stack a lopsided display header where one line is much wider than its .lift twin, or flatten a marketing display header into a dry sidebar label."
     ]
   }
 }
