@@ -1,368 +1,87 @@
 {
-  "generated": "2026-12-10T03:37:24Z",
+  "generated": "2026-12-12T03:37:02Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:292ed687aa9d0c8e418b95da842507eb8d108bccd9079c5c2162710da2a5c240",
-    "digest": "sha256:292ed687aa9d0c8e418b95da842507eb8d108bccd9079c5c2162710da2a5c240"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:7407c9320f96d11572d9afa553bd52b04bb9a3db3c4d25e561e96f91e4f7f6f9",
     "digest": "sha256:7407c9320f96d11572d9afa553bd52b04bb9a3db3c4d25e561e96f91e4f7f6f9"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:5192a6b05a33f106c842a475749aacbd1a5ea51b824e9a9efabdbeb31e9c3df1",
+    "digest": "sha256:5192a6b05a33f106c842a475749aacbd1a5ea51b824e9a9efabdbeb31e9c3df1"
+  },
   "summary": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
-    "upgraded": 57,
+    "upgraded": 11,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [
-    {
-      "name": "qrencode",
-      "version": "4.1.1-13.fc45"
-    }
-  ],
+  "added": [],
   "removed": [],
   "changed": [
     {
-      "name": "c2esp",
-      "from": "2.7-38.fc45",
-      "to": "2.7-39.fc45",
+      "name": "curl",
+      "from": "8.21.0-12.fc45",
+      "to": "8.21.0-13.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups",
-      "from": "1:2.4.19-4.fc45",
-      "to": "1:2.4.20-1.fc45",
+      "name": "dbus-common",
+      "from": "1:1.16.4-2.fc45",
+      "to": "1:1.16.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-browsed",
-      "from": "1:2.1.1-8.fc45",
-      "to": "1:2.1.1-9.fc45",
+      "name": "dbus-daemon",
+      "from": "1:1.16.4-2.fc45",
+      "to": "1:1.16.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-client",
-      "from": "1:2.4.19-4.fc45",
-      "to": "1:2.4.20-1.fc45",
+      "name": "dbus-libs",
+      "from": "1:1.16.4-2.fc45",
+      "to": "1:1.16.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-filesystem",
-      "from": "1:2.4.19-4.fc45",
-      "to": "1:2.4.20-1.fc45",
+      "name": "dbus-tools",
+      "from": "1:1.16.4-2.fc45",
+      "to": "1:1.16.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-filters",
-      "from": "1:2.0.1-17.fc45",
-      "to": "1:2.0.1-18.fc45",
+      "name": "gdm",
+      "from": "1:51.1.1-1.fc45",
+      "to": "1:51.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-filters-driverless",
-      "from": "1:2.0.1-17.fc45",
-      "to": "1:2.0.1-18.fc45",
+      "name": "greenboot",
+      "from": "0.16.6-0.fc45",
+      "to": "0.16.7-0.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-ipptool",
-      "from": "1:2.4.19-4.fc45",
-      "to": "1:2.4.20-1.fc45",
+      "name": "greenboot-default-health-checks",
+      "from": "0.16.6-0.fc45",
+      "to": "0.16.7-0.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-libs",
-      "from": "1:2.4.19-4.fc45",
-      "to": "1:2.4.20-1.fc45",
+      "name": "libcurl",
+      "from": "8.21.0-12.fc45",
+      "to": "8.21.0-13.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "cups-pk-helper",
-      "from": "0.2.7-13.fc45",
-      "to": "0.2.7-14.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "distribution-gpg-keys",
-      "from": "1.124-1.fc45",
-      "to": "1.125-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "dymo-cups-drivers",
-      "from": "1.4.0.5-26.fc45",
-      "to": "1.4.0.5-27.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "epiphany-runtime",
-      "from": "1:51.2-1.fc45",
-      "to": "1:51.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "firefox",
-      "from": "161.0-1.fc45",
-      "to": "162.0-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "firefox-langpacks",
-      "from": "161.0-1.fc45",
-      "to": "162.0-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "freerdp-libs",
-      "from": "2:3.34.1-1.fc45",
-      "to": "2:3.34.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ghostscript",
-      "from": "10.07.1-4.fc45",
-      "to": "10.07.1-5.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ghostscript-tools-fontutils",
-      "from": "10.07.1-4.fc45",
-      "to": "10.07.1-5.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ghostscript-tools-printing",
-      "from": "10.07.1-4.fc45",
-      "to": "10.07.1-5.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gnome-control-center",
-      "from": "51.2.1-1.fc45",
-      "to": "51.2.1-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gnome-control-center-filesystem",
-      "from": "51.2.1-1.fc45",
-      "to": "51.2.1-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gnome-settings-daemon",
+      "name": "mutter",
       "from": "51.1-1.fc45",
-      "to": "51.1-2.fc45",
+      "to": "51.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gtk-update-icon-cache",
-      "from": "3.24.52-6.fc45",
-      "to": "3.24.52-7.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gtk3",
-      "from": "3.24.52-6.fc45",
-      "to": "3.24.52-7.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gtk4",
-      "from": "4.24.2-1.fc45",
-      "to": "4.24.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gutenprint",
-      "from": "5.3.5-8.fc45",
-      "to": "5.3.5-9.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gutenprint-cups",
-      "from": "5.3.5-8.fc45",
-      "to": "5.3.5-9.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gutenprint-libs",
-      "from": "5.3.5-8.fc45",
-      "to": "5.3.5-9.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "hplip",
-      "from": "3.26.6-2.fc45",
-      "to": "3.26.6-3.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "hplip-common",
-      "from": "3.26.6-2.fc45",
-      "to": "3.26.6-3.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "hplip-libs",
-      "from": "3.26.6-2.fc45",
-      "to": "3.26.6-3.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "hwdata",
-      "from": "0.413-1.fc45",
-      "to": "0.414-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libcupsfilters",
-      "from": "1:2.2.1^20261125.c13d9e8-1.fc45",
-      "to": "1:2.2.1^20261125.c13d9e8-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libgs",
-      "from": "10.07.1-4.fc45",
-      "to": "10.07.1-5.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libldb",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libppd",
-      "from": "1:2.1.1-5.fc45",
-      "to": "1:2.1.1-6.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libsane-hpaio",
-      "from": "3.26.6-2.fc45",
-      "to": "3.26.6-3.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libsmbclient",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libtevent",
-      "from": "0.17.2-2.fc45",
-      "to": "0.17.4-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libwbclient",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libwinpr",
-      "from": "2:3.34.1-1.fc45",
-      "to": "2:3.34.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mise",
-      "from": "2026.12.5-1",
-      "to": "2026.12.6-1",
-      "direction": "upgraded"
-    },
-    {
-      "name": "paps",
-      "from": "0.8.0-19.fc45",
-      "to": "0.8.0-20.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "printer-driver-brlaser",
-      "from": "6.2.8-1.fc45",
-      "to": "6.2.8-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ptouch-driver",
-      "from": "1.7.1-4.fc45",
-      "to": "1.7.1-5.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "python3-cups",
-      "from": "2.0.4-11.fc45",
-      "to": "2.0.4-12.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qt6-qtbase",
-      "from": "6.11.2-3.fc45",
-      "to": "6.11.2-4.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qt6-qtbase-common",
-      "from": "6.11.2-3.fc45",
-      "to": "6.11.2-4.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qt6-qtbase-gui",
-      "from": "6.11.2-3.fc45",
-      "to": "6.11.2-4.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "samba-client",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "samba-client-libs",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "samba-common",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "samba-core-libs",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "samba-ndr-libs",
-      "from": "2:4.25.1-1.fc45",
-      "to": "2:4.25.2-2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "splix",
-      "from": "2.0.1-7.fc45",
-      "to": "2.0.1-8.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "system-config-printer-libs",
-      "from": "1.5.18-20.fc45",
-      "to": "1.5.18-21.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "system-config-printer-udev",
-      "from": "1.5.18-20.fc45",
-      "to": "1.5.18-21.fc45",
+      "name": "mutter-common",
+      "from": "51.1-1.fc45",
+      "to": "51.2-1.fc45",
       "direction": "upgraded"
     }
   ]
