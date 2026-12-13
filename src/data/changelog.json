@@ -1,87 +1,266 @@
 {
-  "generated": "2026-12-12T03:37:02Z",
+  "generated": "2026-12-13T03:39:17Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:7407c9320f96d11572d9afa553bd52b04bb9a3db3c4d25e561e96f91e4f7f6f9",
-    "digest": "sha256:7407c9320f96d11572d9afa553bd52b04bb9a3db3c4d25e561e96f91e4f7f6f9"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:5192a6b05a33f106c842a475749aacbd1a5ea51b824e9a9efabdbeb31e9c3df1",
     "digest": "sha256:5192a6b05a33f106c842a475749aacbd1a5ea51b824e9a9efabdbeb31e9c3df1"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:fcffd53807465ca9bbc3da1ee321f338986013d94d06d3d8b2116c6075dc2222",
+    "digest": "sha256:fcffd53807465ca9bbc3da1ee321f338986013d94d06d3d8b2116c6075dc2222"
+  },
   "summary": {
-    "added": 0,
+    "added": 1,
     "removed": 0,
-    "upgraded": 11,
+    "upgraded": 40,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [],
+  "added": [
+    {
+      "name": "jxrlib",
+      "version": "1.4.7-2.fc45"
+    }
+  ],
   "removed": [],
   "changed": [
     {
-      "name": "curl",
-      "from": "8.21.0-12.fc45",
-      "to": "8.21.0-13.fc45",
+      "name": "ca-certificates",
+      "from": "2026.2.92_v9.0.319-2.fc45",
+      "to": "2026.2.94_v10.0.405-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "dbus-common",
+      "name": "dbus",
       "from": "1:1.16.4-2.fc45",
       "to": "1:1.16.6-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "dbus-daemon",
-      "from": "1:1.16.4-2.fc45",
-      "to": "1:1.16.6-1.fc45",
+      "name": "glib2",
+      "from": "2.90.1-1.fc45",
+      "to": "2.90.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "dbus-libs",
-      "from": "1:1.16.4-2.fc45",
-      "to": "1:1.16.6-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "dbus-tools",
-      "from": "1:1.16.4-2.fc45",
-      "to": "1:1.16.6-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "gdm",
-      "from": "1:51.1.1-1.fc45",
-      "to": "1:51.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "greenboot",
-      "from": "0.16.6-0.fc45",
-      "to": "0.16.7-0.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "greenboot-default-health-checks",
-      "from": "0.16.6-0.fc45",
-      "to": "0.16.7-0.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libcurl",
-      "from": "8.21.0-12.fc45",
-      "to": "8.21.0-13.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mutter",
+      "name": "gnome-shell",
       "from": "51.1-1.fc45",
       "to": "51.2-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "mutter-common",
+      "name": "gnome-shell-common",
       "from": "51.1-1.fc45",
       "to": "51.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "gstreamer1-plugins-good",
+      "from": "1.28.9-1.fc45",
+      "to": "1.28.9-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "gstreamer1-plugins-good-qt6",
+      "from": "1.28.9-1.fc45",
+      "to": "1.28.9-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kf6-filesystem",
+      "from": "6.32.0-1.fc45",
+      "to": "6.33.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kf6-karchive",
+      "from": "6.32.0-1.fc45",
+      "to": "6.33.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kf6-kimageformats",
+      "from": "6.32.0-1.fc45",
+      "to": "6.33.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kmscon",
+      "from": "10.1.3-2.fc45",
+      "to": "10.1.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kmscon-freetype",
+      "from": "10.1.3-2.fc45",
+      "to": "10.1.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "langtable",
+      "from": "0.0.71-2.fc45",
+      "to": "0.0.72-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libcloudproviders",
+      "from": "0.4.1-1.fc45",
+      "to": "0.4.2-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdeflate",
+      "from": "1.26-1.fc45",
+      "to": "1.27-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libgtop2",
+      "from": "2.41.4-1.fc45",
+      "to": "2.41.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libportal",
+      "from": "0.11.0-1.fc45",
+      "to": "0.11.0-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libportal-gtk4",
+      "from": "0.11.0-1.fc45",
+      "to": "0.11.0-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libudisks2",
+      "from": "2.11.2-1.fc45",
+      "to": "2.12.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mcelog",
+      "from": "3:213-1.fc45",
+      "to": "3:214-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mise",
+      "from": "2026.12.6-1",
+      "to": "2026.12.7-1",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nautilus",
+      "from": "51.1-2.fc45",
+      "to": "51.2-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nautilus-extensions",
+      "from": "51.1-2.fc45",
+      "to": "51.2-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "openssl",
+      "from": "1:4.0.3-1.fc45",
+      "to": "1:4.0.4-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "openssl-devel",
+      "from": "1:4.0.3-1.fc45",
+      "to": "1:4.0.4-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "openssl-libs",
+      "from": "1:4.0.3-1.fc45",
+      "to": "1:4.0.4-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "pango",
+      "from": "1.58.2-1.fc45",
+      "to": "1.58.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-langtable",
+      "from": "0.0.71-2.fc45",
+      "to": "0.0.72-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-filesystem",
+      "from": "6.11.2-1.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtbase",
+      "from": "6.11.2-4.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtbase-common",
+      "from": "6.11.2-4.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtbase-gui",
+      "from": "6.11.2-4.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtdeclarative",
+      "from": "6.11.2-3.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtsvg",
+      "from": "6.11.2-1.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qttranslations",
+      "from": "6.11.2-1.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtwayland",
+      "from": "6.11.2-1.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qt6-qtwayland-adwaita-decoration",
+      "from": "6.11.2-1.fc45",
+      "to": "6.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "udisks2",
+      "from": "2.11.2-1.fc45",
+      "to": "2.12.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "unbound-anchor",
+      "from": "1.26.2-2.fc45",
+      "to": "1.26.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "unbound-libs",
+      "from": "1.26.2-2.fc45",
+      "to": "1.26.3-1.fc45",
       "direction": "upgraded"
     }
   ]
