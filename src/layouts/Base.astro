@@ -263,10 +263,10 @@ const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     {/* One script block, and hydrate first inside it: Lit must adopt the
         server-rendered shadow roots rather than render over them, and the
         chunking rule in astro.config.mjs is what makes "first" true. Then the
-        icon pack, then only the elements this site uses -- the full registry
-        is 185 components and this site wears about twenty. */}
+        icon pack, then only the 29 elements this site uses (out of 195). */}
     <script>
       import '@arclux/arc-ui/hydrate';
+      if (import.meta.env.DEV) import('@arclux/arc-ui/dev');
       import '@arclux/arc-ui/icon';
       import '@arclux/arc-ui-icons/phosphor';
       import '@arclux/arc-ui/skip-link';
@@ -277,15 +277,11 @@ const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
       import '@arclux/arc-ui/icon-button';
       import '@arclux/arc-ui/badge';
       import '@arclux/arc-ui/button';
-      import '@arclux/arc-ui/link';
       import '@arclux/arc-ui/footer';
-      import '@arclux/arc-ui/section';
       import '@arclux/arc-ui/container';
       import '@arclux/arc-ui/page-header';
       import '@arclux/arc-ui/code-block';
       import '@arclux/arc-ui/lightbox';
-      import '@arclux/arc-ui/stepper';
-      import '@arclux/arc-ui/step';
       import '@arclux/arc-ui/description-list';
       import '@arclux/arc-ui/description-item';
       import '@arclux/arc-ui/divider';
@@ -294,11 +290,9 @@ const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
       import '@arclux/arc-ui/command-palette';
       import '@arclux/arc-ui/command-group';
       import '@arclux/arc-ui/command-item';
-      import '@arclux/arc-ui/time-ago';
       import '@arclux/arc-ui/scroll-to-top';
       import '@arclux/arc-ui/timeline';
       import '@arclux/arc-ui/timeline-item';
-      import '@arclux/arc-ui/cta-banner';
       import '@arclux/arc-ui/sheet';
       import '@arclux/arc-ui/toast';
       import '@arclux/arc-ui/scroll-spy';

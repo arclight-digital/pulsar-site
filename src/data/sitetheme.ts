@@ -65,9 +65,6 @@ function tokens(v: Variant, light: boolean): string {
   // Dark themes need more: ARC's primary badge and active nav item paint a
   // mix of the accent, not the accent itself, and that mix has to clear AA.
   const accentText = fit(accent, fg, [...surfaces, ...tinted], light ? 4.8 : 7.5);
-  // text ON an accent fill (a pressed control): whichever of the theme's
-  // ends reads best against the accent
-  const onAccent = [deep, fg, bg].sort((a, b) => contrast(b, accentText) - contrast(a, accentText))[0];
   const secondary = fit(mix(fg, bg, 0.22), fg, surfaces);
   const muted = fit(mix(fg, bg, 0.3), fg, surfaces);
   const ghost = fit(mix(fg, bg, 0.36), fg, surfaces);
@@ -98,8 +95,7 @@ function tokens(v: Variant, light: boolean): string {
     // chip), which stay dark in light mode too. A light
     // theme's accent is fitted dark for its pale page, so light themes keep
     // the brand cyan there; dark themes take their own.
-    // ARC has its own --on-accent (white); this one is the site's.
-    ...(light ? [] : [`--pulsar-on-accent: ${toHex(onAccent)}`, `--cyan: ${toHex(accentText)}`]),
+    ...(light ? [] : [`--cyan: ${toHex(accentText)}`]),
     `--peri: ${toHex(mix(accent, fg, 0.35))}`,
     `--violet: ${toHex(mix(accent, deep, 0.35))}`,
   ].join('; ');

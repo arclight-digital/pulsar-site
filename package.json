@@ -27,8 +27,8 @@
     "esbuild@0.28.1": true
   },
   "dependencies": {
-    "@arclux/arc-ui": "^4.9.0",
-    "@arclux/arc-ui-icons": "^4.2.0",
+    "@arclux/arc-ui": "^5.0.1",
+    "@arclux/arc-ui-icons": "^5.0.1",
     "@astrojs/sitemap": "^3.7.4",
     "@lit-labs/ssr": "^4.1.0",
     "@shikijs/langs": "^3.23.0",

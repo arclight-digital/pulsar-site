@@ -128,7 +128,7 @@ components:
 
 ## Overview
 
-Pulsar's site pairs the OS's own wallpaper shader, real desktop captures, and nightly build diffs with ARC UI (Arclight's Lit component library, v4.9.0). Pulsar passes its palette into ARC through ARC's two-color contract and its two typefaces through ARC's font roles. The glow vocabulary, spacing scale, and type contexts come from ARC and are not restated here. What is Pulsar's own is the ink ground, the live wallpaper shader, the theme switcher that re-dyes the entire site in any of the 24 OS themes, and the diff typography that makes version transitions readable at a glance.
+Pulsar's site pairs the OS's own wallpaper shader, real desktop captures, and nightly build diffs with ARC UI (Arclight's Lit component library, v5.0.1). Pulsar passes its palette into ARC through ARC's two-color contract and its two typefaces through ARC's font roles. The glow vocabulary, spacing scale, and type contexts come from ARC and are not restated here. What is Pulsar's own is the ink ground, the live wallpaper shader, the theme switcher that re-dyes the entire site in any of the 24 OS themes, and the diff typography that makes version transitions readable at a glance.
 
 The mood is dry and inspectable. The hero opens with the animated mark, the PULSAR wordmark, the locked tagline and subline, one primary Download Pulsar button, an interactive swatch strip of all 24 themes, and the active theme's desktop screenshot peeking up from the bottom edge. Proof across the site is shown as code blocks rendering real commands and outputs, real desktop and app captures, and ruled monospace lists. Emphasis uses light and hue rather than heavy weight: the moving part of a version number glows in the accent, the answer row in the gamescale table lifts to primary and then to accent, and shared or secondary text dims toward ghost.
 
@@ -234,7 +234,7 @@ Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairli
 
 ## Components
 
-34 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
+29 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
 
 ### Buttons
 - **Shape:** ARC's (`--radius-md`).
