@@ -214,7 +214,7 @@ const TOC = [
   <h2 id="install">Install one</h2>
   <p>Welcome to Pulsar offers them at first login, or you can add one from a terminal.</p>
   <arc-code-block class="theme-fixed-dark" filename="pulsar agent list" code={LIST}></arc-code-block>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="add" code={ADD}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Add or remove" code={ADD}></arc-code-block>
   <p>
     <code>add</code> creates an <code>agents</code> toolbox, installs the agent into{' '}
     <code>~/.local/share/pulsar/agents</code>, and adds a command to <code>~/.local/bin</code>.
@@ -281,7 +281,7 @@ const TOC = [
   <arc-code-block class="theme-fixed-dark" filename="pulsar agent" code={STATUS}></arc-code-block>
 
   <h2 id="ask">Ask it to fix something</h2>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="ask" code={ASK}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Ask" code={ASK}></arc-code-block>
   <p>
     <code>ask</code> writes a redacted <code>pulsar report</code> (plus the crash, if named) to a
     private file in <code>$XDG_RUNTIME_DIR</code> (deleted at logout), then starts your agent with
@@ -379,7 +379,7 @@ const TOC = [
     <strong>Your turn</strong>, and <strong>Stopped</strong> states as <code>running</code>,{' '}
     <code>waiting</code>, and <code>ended</code>.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="sessions" code={SESSIONS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Sessions" code={SESSIONS}></arc-code-block>
   <p>
     A stopped session restarts with its agent, project folder, conversation, and sandbox setting.{' '}
     <code>--new</code> starts a fresh conversation. With <code>--worktree</code>, the session gets a
@@ -396,7 +396,7 @@ const TOC = [
     switches to <strong>Your turn</strong> (or <strong>Needs you</strong>) until you send it
     something. opencode notifies you when it rings the terminal bell.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="undo" code={UNDO}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Undo" code={UNDO}></arc-code-block>
   <p>
     Undo works in git repositories. It puts the files back as they were when the session first
     started (or last started with <code>--new</code>), however often it restarted since, and deletes
@@ -418,7 +418,7 @@ const TOC = [
     <code>/var/tmp</code>, <code>~/.cache</code>, and the sessions' scratch folders, each with a{' '}
     <strong>Delete</strong> button.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="disk" code={DISK}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Disk space" code={DISK}></arc-code-block>
   <p>
     On the NVIDIA image, the driver saves the GPU's memory to <code>/var/lib/systemd/sleep</code>{' '}
     as the machine suspends. Without room for it, the suspend fails and the machine stays awake.
@@ -429,7 +429,7 @@ const TOC = [
     One session can read another's screen and leave it a message, and a long command can run as a
     job that tells a session how it ended. Agents use the same tools through <code>pulsar mcp</code>.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="messages" code={MESSAGES}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Messages" code={MESSAGES}></arc-code-block>
   <ul>
     <li>
       By default (<strong>Human-Driven</strong>), <code>pulsar agent send</code> stages each message
@@ -461,7 +461,7 @@ const TOC = [
     reading untrusted text. The sender's name is what the sending session says it is, because an
     agent with a shell can claim any name.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="jobs" code={JOBS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Jobs" code={JOBS}></arc-code-block>
   <p>
     A job runs as you, outside any sandbox, so a sandboxed agent can't start one.
   </p>
@@ -472,7 +472,7 @@ const TOC = [
     can start an agent on a desktop, run a long job there, and fetch the branch back. You can also
     pair a phone to view sessions, diffs, and the Inbox over SSH.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="machine" code={MACHINE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Other machines" code={MACHINE}></arc-code-block>
   <p>
     <code>run</code> and <code>job</code> send your branch by git over SSH, with what isn't
     committed as one extra commit, to the same project path in your home folder there. The agent
@@ -507,7 +507,7 @@ const TOC = [
     Pulsar runs ssh with no prompts, so SSH has to be enabled on the other machine (Pulsar doesn't
     turn it on) and your key has to be there already:
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="once" code={SSH_SETUP}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="One-time SSH setup" code={SSH_SETUP}></arc-code-block>
   <p>
     A key that asks for a passphrase fails. If your SSH agent holds many keys (1Password's does),
     set <code>IdentityFile</code> and <code>IdentitiesOnly</code> for that host in{' '}
@@ -529,7 +529,7 @@ const TOC = [
 
   <h2 id="model">A model on your own GPU</h2>
   <p>opencode can use a local OpenAI-compatible server, with no account.</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="model" code={MODEL}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Local model" code={MODEL}></arc-code-block>
   <ul>
     <li>
       Runs llama.cpp's server image as a rootless user service: CUDA on the NVIDIA image, Vulkan
@@ -557,7 +557,7 @@ const TOC = [
     bus. Pushes go through a gate on the host that pushes with your credentials and refuses
     force-pushes, deletions, and tags.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="sandbox" code={SANDBOX}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Sandbox" code={SANDBOX}></arc-code-block>
   <ul>
     <li>
       The agent can commit, but git config and hooks (the repo's, its submodules', and any
@@ -601,7 +601,7 @@ const TOC = [
     that. Scripts, other shells, and <code>command claude</code> bypass the wrapper.{' '}
     <code>pulsar agent run claude</code> always follows your settings.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="more" code={SANDBOX_MORE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Sandbox options" code={SANDBOX_MORE}></arc-code-block>
   <p>A repository can require the sandbox (this file can only tighten settings):</p>
   <arc-code-block class="theme-fixed-dark" filename=".pulsar/agent.toml" code={REPO_TOML}></arc-code-block>
   <p class="hint">

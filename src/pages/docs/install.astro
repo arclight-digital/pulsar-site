@@ -96,7 +96,7 @@ const TOC = [
     <li>
       <h3>Import the certificate</h3>
       <p><code>mokutil</code> asks for a one-time password you retype at the next boot.</p>
-      <arc-code-block class="theme-fixed-dark" language="bash" filename="enroll" code={ENROLL}></arc-code-block>
+      <arc-code-block class="theme-fixed-dark" language="bash" label="Enroll" code={ENROLL}></arc-code-block>
     </li>
     <li>
       <h3>Answer MokManager</h3>
@@ -114,11 +114,11 @@ const TOC = [
     <li>
       <h3>If you switched, move to the NVIDIA image</h3>
       <p>Skip this if you installed from the NVIDIA ISO. Otherwise, once the key is enrolled:</p>
-      <arc-code-block class="theme-fixed-dark" language="bash" filename="switch" code={TAKE}></arc-code-block>
+      <arc-code-block class="theme-fixed-dark" language="bash" label="Switch to NVIDIA" code={TAKE}></arc-code-block>
     </li>
     <li>
       <h3>Check the driver loaded</h3>
-      <arc-code-block class="theme-fixed-dark" language="bash" filename="check" code={CHECK}></arc-code-block>
+      <arc-code-block class="theme-fixed-dark" language="bash" label="Check the driver" code={CHECK}></arc-code-block>
     </li>
   </ol>
 
@@ -134,8 +134,10 @@ const TOC = [
     boot menu until the next update. On NVIDIA with Secure Boot on, switch to the vanilla image
     first, <a href="#secure-boot">enroll the key</a> it ships, and then switch to NVIDIA.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="vanilla (Intel or AMD)" code={switchTo(IMAGES.vanilla)}></arc-code-block>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="NVIDIA" code={switchTo(IMAGES.nvidia)}></arc-code-block>
+  <arc-code-group class="theme-fixed-dark" sync-key="image" label="Image variant">
+    <arc-code-block class="theme-fixed-dark" language="bash" label="Intel or AMD" code={switchTo(IMAGES.vanilla)}></arc-code-block>
+    <arc-code-block class="theme-fixed-dark" language="bash" label="NVIDIA" code={switchTo(IMAGES.nvidia)}></arc-code-block>
+  </arc-code-group>
 
   <h2 id="first-login">When you log in</h2>
   <p>
@@ -150,7 +152,7 @@ const TOC = [
     a network. <code>sudo pulsar setup apps</code> reinstalls any that are missing.
   </p>
   <p>If something looks wrong, run a health check:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="health" code="pulsar doctor"></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Health check" code="pulsar doctor"></arc-code-block>
   <p class="hint">
     <a href="/docs/troubleshooting">Troubleshooting</a> · <a href="/docs/where-things-go">Where things go</a>
   </p>

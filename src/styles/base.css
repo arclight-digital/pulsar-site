@@ -175,7 +175,8 @@ figcaption {
 
 /* A code block or terminal is a grid or flex item almost everywhere it
    appears; its unwrapped line must scroll inside it, never widen the page. */
-arc-code-block {
+arc-code-block,
+arc-code-group {
   min-width: 0;
   max-width: 100%;
 }

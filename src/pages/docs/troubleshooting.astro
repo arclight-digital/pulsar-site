@@ -174,7 +174,7 @@ const TOC = [
     Only <code>FAIL</code> exits 1. A <code>warn</code> can still need fixing, such as{' '}
     <code>flatpak-gl</code> finding Steam on the wrong GPU. Checks that don't apply print nothing.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="one check at a time" code={ONE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="One check at a time" code={ONE}></arc-code-block>
 
   <h3 id="checks">What each check reads</h3>
   <table>
@@ -208,7 +208,7 @@ const TOC = [
     GPUs and their drivers, and Flatpak remotes and apps. It outputs JSON by default, and{' '}
     <code>--text</code> prints plain text.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="report" code={REPORT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Generate a report" code={REPORT}></arc-code-block>
   <arc-code-block class="theme-fixed-dark" filename="pulsar report --text" code={REPORT_OUT}></arc-code-block>
   <p>
     It leaves out the full journal, earlier boots (except a crash you name with{' '}
@@ -237,7 +237,7 @@ const TOC = [
     which stops announcing that program's crashes. Nothing reaches the agent until you click{' '}
     <strong>Ask</strong>.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="crashes" code={CRASH}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Crashes" code={CRASH}></arc-code-block>
   <p>
     A crash report adds the program, signal, package, unit, command line, the crashing thread's
     stack trace, and its log lines. It never includes the core file. A command line can hold a
@@ -254,7 +254,7 @@ const TOC = [
   </p>
 
   <h2 id="logs">The logs</h2>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="logs" code={LOGS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Logs" code={LOGS}></arc-code-block>
   <ul>
     <li>
       System units: <code>pulsar-flatpaks</code> (first-boot apps), <code>pulsar-gamemode-group</code>,{' '}

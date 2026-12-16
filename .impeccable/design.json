@@ -120,14 +120,14 @@
       { "name": "The Whole-Version Rule", "body": "Print both versions in full in a version transition. Dim shared head and tail parts to ghost and lift the moving target to accent.", "section": "typography" },
       { "name": "The Balanced-Stack Rule", "body": "Keep stacked two-line display headers (like .statement with a block .lift line) punchy and visually even: shorter line at least 75% as wide as the longer line in Host Grotesk Bold, max 6.5em per line.", "section": "typography" },
       { "name": "The Glow-Over-Outline Rule", "body": "Express emphasis and hover with --glow-* on the accent color instead of thicker borders.", "section": "elevation" },
-      { "name": "The Dark-Frame Rule", "body": "Code blocks and the footer stay theme-fixed-dark in both themes. Use arc-code-block in its default variant and never target ::part() on its chrome.", "section": "elevation" }
+      { "name": "The Dark-Frame Rule", "body": "Code blocks (arc-code-block, arc-code-group) and the footer stay theme-fixed-dark in both themes. Use arc-code-block in its default variant and never target ::part() on its chrome.", "section": "elevation" }
     ],
     "dos": [
       "Do use var(--*) tokens from ARC or tokens.css for colors, sizes, radii, and typefaces.",
       "Do put machine output in --font-mono with font-variant-numeric: tabular-nums where figures align.",
       "Do build emphasis by lifting muted -> primary -> accent with text-shadow: var(--glow-xs), and hover by glow with at most a border color shift.",
       "Do contain lists with 1px solid var(--border-subtle) hairlines and no fill. Reserve --radius-full pills for floating controls and tags.",
-      "Do add class=\"theme-fixed-dark\" to every arc-code-block.",
+      "Do add class=\"theme-fixed-dark\" to every arc-code-block and arc-code-group.",
       "Do open chapters with h2 -> .lede (62ch) -> content -> .hint or .more inside <section class=\"chapter\">.",
       "Do declare light-theme overrides twice, under [data-theme='light'] and @media (prefers-color-scheme: light) [data-theme='auto'].",
       "Do guard motion with prefers-reduced-motion and use --ease-out for every transition.",

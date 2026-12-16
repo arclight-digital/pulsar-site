@@ -3,9 +3,10 @@
 // once sat in Base.astro went out to anyone who viewed the source. Notes go
 // in {/* */} or // comments, which Astro drops.
 //
-// Lit's hydration markers and the one-word labels ARC templates carry
-// (<!-- Sun -->) are allowed; anything longer is a note. Runs after arc-dsd,
-// which writes the shadow DOM markup this reads.
+// Lit's hydration markers and comments inside declarative shadow roots
+// (<template shadowrootmode>) belong to ARC UI's own templates, not to this
+// site's Astro markup, so shadow roots are stripped before scanning comments
+// (TODO(copy) is still checked across the full HTML).
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,29 @@ import { fileURLToPath } from 'node:url';
 const COMMENT = /<!--([\s\S]*?)-->/g;
 const LIT = /^\??(lit-part\b|\/lit-part\b|lit-node\b|$)/;
 const isNote = (text) => !LIT.test(text) && (text.includes('\n') || text.trim().split(/\s+/).length > 3);
+
+function lightDom(html) {
+  let out = '';
+  let depth = 0;
+  const re = /<template\b[^>]*>|<\/template>/gi;
+  let last = 0;
+  let m;
+  while ((m = re.exec(html))) {
+    const open = m[0][1] !== '/';
+    if (depth === 0) out += html.slice(last, m.index);
+    if (open) {
+      if (depth > 0 || /shadowrootmode/i.test(m[0])) depth++;
+      else out += m[0];
+    } else if (depth > 0) {
+      depth--;
+    } else {
+      out += m[0];
+    }
+    last = re.lastIndex;
+  }
+  if (depth === 0) out += html.slice(last);
+  return out;
+}
 
 async function* pages(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -31,7 +55,7 @@ export default function noNotes() {
         const found = [];
         for await (const page of pages(root)) {
           const html = await readFile(page, 'utf8');
-          for (const [, text] of html.matchAll(COMMENT)) {
+          for (const [, text] of lightDom(html).matchAll(COMMENT)) {
             if (isNote(text)) found.push(`${page.slice(root.length)}: ${text.trim().slice(0, 60)}`);
           }
           if (html.includes('TODO(copy)')) {

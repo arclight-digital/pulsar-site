@@ -77,7 +77,7 @@ export default defineConfig({
         const nightly = path === '/' || path === '/docs/changelog';
         item.changefreq = nightly ? ChangeFreqEnum.DAILY : ChangeFreqEnum.WEEKLY;
         if (nightly && NIGHTLY) item.lastmod = NIGHTLY;
-        item.priority = path === '/' ? 1 : path === '/docs/install' ? 0.9 : 0.7;
+        item.priority = path === '/' ? 1 : path === '/docs/install' || path === '/agents' ? 0.9 : 0.7;
         return item;
       },
     }),

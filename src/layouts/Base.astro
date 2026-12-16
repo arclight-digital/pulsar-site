@@ -263,7 +263,7 @@ const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     {/* One script block, and hydrate first inside it: Lit must adopt the
         server-rendered shadow roots rather than render over them, and the
         chunking rule in astro.config.mjs is what makes "first" true. Then the
-        icon pack, then only the 29 elements this site uses (out of 195). */}
+        icon pack, then only the 40 elements this site uses (out of 195). */}
     <script>
       import '@arclux/arc-ui/hydrate';
       if (import.meta.env.DEV) import('@arclux/arc-ui/dev');
@@ -271,16 +271,27 @@ const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
       import '@arclux/arc-ui-icons/phosphor';
       import '@arclux/arc-ui/skip-link';
       import '@arclux/arc-ui/top-bar';
+      import '@arclux/arc-ui/link';
       import '@arclux/arc-ui/navigation-menu';
       import '@arclux/arc-ui/nav-item';
+      import '@arclux/arc-ui/sidebar';
+      import '@arclux/arc-ui/sidebar-section';
+      import '@arclux/arc-ui/sidebar-link';
       import '@arclux/arc-ui/theme-toggle';
       import '@arclux/arc-ui/icon-button';
       import '@arclux/arc-ui/badge';
       import '@arclux/arc-ui/button';
+      import '@arclux/arc-ui/card';
+      import '@arclux/arc-ui/collapsible';
       import '@arclux/arc-ui/footer';
       import '@arclux/arc-ui/container';
       import '@arclux/arc-ui/page-header';
       import '@arclux/arc-ui/code-block';
+      import '@arclux/arc-ui/code-group';
+      import '@arclux/arc-ui/diff';
+      import '@arclux/arc-ui/qr-code';
+      import '@arclux/arc-ui/tabs';
+      import '@arclux/arc-ui/tab';
       import '@arclux/arc-ui/lightbox';
       import '@arclux/arc-ui/description-list';
       import '@arclux/arc-ui/description-item';

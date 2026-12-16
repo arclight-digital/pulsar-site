@@ -20,7 +20,15 @@ export async function searchIndex(): Promise<SearchGroup[]> {
   const docs = await getCollection('docs');
   const shipped = new Set(docs.map((d) => d.id));
 
-  const pages: SearchItem[] = [];
+  const pages: SearchItem[] = [
+    {
+      label: 'Pulsar Agents',
+      href: '/agents',
+      description: 'Built-in MCP, tmux session control, Inbox, Agents app, and phone pairing',
+      keywords: 'agents mcp tmux inbox mobile ios android phone ssh',
+      icon: 'terminal',
+    },
+  ];
   const sections: SearchItem[] = [];
   for (const group of DOCS_NAV) {
     for (const l of group.links) {

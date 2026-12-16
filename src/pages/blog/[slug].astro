@@ -72,18 +72,22 @@ const JSONLD = [
   <nav class="more" aria-label="More posts">
     {
       older && (
-        <a class="step" href={postHref(older)}>
-          <span class="step-k"><arc-icon name="arrow-left" size="sm"></arc-icon> Older</span>
-          <span class="step-t">{older.data.title}</span>
-        </a>
+        <arc-card padding="md" class="step">
+          <a class="step-link" href={postHref(older)}>
+            <span class="step-k"><arc-icon name="arrow-left" size="sm"></arc-icon> Older</span>
+            <span class="step-t">{older.data.title}</span>
+          </a>
+        </arc-card>
       )
     }
     {
       newer && (
-        <a class="step next" href={postHref(newer)}>
-          <span class="step-k">Newer <arc-icon name="arrow-right" size="sm"></arc-icon></span>
-          <span class="step-t">{newer.data.title}</span>
-        </a>
+        <arc-card padding="md" class="step next">
+          <a class="step-link" href={postHref(newer)}>
+            <span class="step-k">Newer <arc-icon name="arrow-right" size="sm"></arc-icon></span>
+            <span class="step-t">{newer.data.title}</span>
+          </a>
+        </arc-card>
       )
     }
     <a class="all" href="/blog"><arc-icon name="arrow-left" size="sm"></arc-icon> All posts</a>
@@ -238,21 +242,11 @@ const JSONLD = [
     gap: var(--space-md);
     margin-top: var(--space-xl);
   }
-  .step {
-    display: grid;
+  .step-link {
     gap: var(--space-xs);
-    padding: var(--space-md) var(--space-lg);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
     /* base.css keeps a link in a .more on one line; a post's title in a
        card has to wrap */
     white-space: normal;
-    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
-  }
-  .step:hover {
-    border-color: var(--border-bright);
-    background: color-mix(in oklab, var(--accent-primary) 5%, transparent);
   }
   .step.next {
     grid-column: 2;

@@ -43,27 +43,29 @@ const JSONLD = [
 
   {
     latest ? (
-      <article class="lead">
-        <div class="lead-text">
-          <p class="facts">
-            <time datetime={isoDay(latest.data.date)}>{longDate(latest.data.date)}</time>
-            <span aria-hidden="true" class="sep" />
-            <span>{readingMinutes(latest)} min read</span>
-          </p>
-          <h2>
-            <a class="lead-link" href={postHref(latest)}>{latest.data.title}</a>
-          </h2>
-          <p class="lead-desc">{latest.data.description}</p>
-          <a class="by" href={authorHref(latest.data.author)}>
-            <Portrait author={latest.data.author} size="sm" />
-            <span>{AUTHORS[latest.data.author].name}</span>
-          </a>
-        </div>
-        <div class="lead-cmd">
-          <span class="prompt" aria-hidden="true">$</span>
-          <code>{latest.data.card}</code>
-        </div>
-      </article>
+      <arc-card padding="none" interactive class="lead-card">
+        <article class="lead">
+          <div class="lead-text">
+            <p class="facts">
+              <time datetime={isoDay(latest.data.date)}>{longDate(latest.data.date)}</time>
+              <span aria-hidden="true" class="sep" />
+              <span>{readingMinutes(latest)} min read</span>
+            </p>
+            <h2>
+              <a class="lead-link" href={postHref(latest)}>{latest.data.title}</a>
+            </h2>
+            <p class="lead-desc">{latest.data.description}</p>
+            <a class="by" href={authorHref(latest.data.author)}>
+              <Portrait author={latest.data.author} size="sm" />
+              <span>{AUTHORS[latest.data.author].name}</span>
+            </a>
+          </div>
+          <div class="lead-cmd">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code>{latest.data.card}</code>
+          </div>
+        </article>
+      </arc-card>
     ) : (
       <p class="empty">Nothing here yet.</p>
     )
@@ -111,15 +113,8 @@ const JSONLD = [
   /* ---- the newest post -------------------------------------------------- */
   .lead {
     position: relative;
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-lg);
-    background: color-mix(in oklab, var(--bg-card) 85%, transparent);
+    border-radius: calc(var(--radius-lg) - 1px);
     overflow: hidden;
-    transition: border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
-  }
-  .lead:hover {
-    border-color: var(--border-bright);
-    box-shadow: 0 18px 48px -24px rgb(var(--accent-primary-rgb) / 0.35);
   }
   .lead-text {
     padding: var(--space-2xl) var(--space-2xl) var(--space-xl);

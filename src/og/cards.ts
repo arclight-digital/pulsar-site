@@ -30,6 +30,8 @@ export type Line = { cmd: string; note?: string };
 export type Visual =
   /** One real desktop screenshot, from site/assets-static/themes. */
   | { kind: 'desktops'; themes: { slug: string; variant: 'dark' | 'light' }[] }
+  /** One real app screenshot, from site/assets-static/. */
+  | { kind: 'shot'; file: string; width: number; height: number }
   /** One real command, as the poster's small print along the bottom. */
   | { kind: 'terminal'; line: Line; icon?: string }
   /** The latest build, from the build data the changelog page renders. */
@@ -74,6 +76,14 @@ export const CARDS: Card[] = [
     sub: SUBLINE,
     alt: `The Pulsar logo, "${TAGLINE}", "${SUBLINE}", and a screenshot of the Pulsar desktop in its own dark theme: GNOME with a code editor, btop, Adwaita Demo, the GTK widget factory, and Quick Settings open.`,
     visual: { kind: 'desktops', themes: [{ slug: 'pulsar', variant: 'dark' }] },
+  },
+  {
+    slug: 'agents-app',
+    path: '/agents',
+    headline: 'A thin layer over tmux.',
+    sub: 'Built-in MCP, git undo, an Inbox between sessions, and SSH phone pairing.',
+    alt: 'The Pulsar logo, "A thin layer over tmux.", and a screenshot of the Pulsar Agents app showing project sessions, a Claude Code terminal, and the Changes diff pane.',
+    visual: { kind: 'shot', file: 'agents-app.webp', width: 1800, height: 1133 },
   },
   {
     slug: 'install',

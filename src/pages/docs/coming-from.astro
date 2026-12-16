@@ -191,7 +191,7 @@ const TOC = [
       browser's passwords.
     </li>
   </ul>
-  <arc-code-block class="theme-fixed-dark" filename="PowerShell (admin)" code={BITLOCKER}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" label="PowerShell (admin)" code={BITLOCKER}></arc-code-block>
 
   <h2 id="stick">Make the USB stick</h2>
   <p>
@@ -259,7 +259,7 @@ const TOC = [
     Windows keeps the hardware clock in local time and Pulsar keeps it in UTC, so after you've been
     in Windows the clock can be off by your time zone. This command sets Pulsar to local time too:
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="clock" code={CLOCK}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Local clock" code={CLOCK}></arc-code-block>
 
   <h2 id="habits">Where things moved</h2>
   <table>
@@ -286,7 +286,7 @@ const TOC = [
     Apps are Flatpaks from Flathub and Fedora. Install them in GNOME Software (listed as{' '}
     <strong>Software</strong> in the app grid), or in the terminal.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="flatpak" code={APPS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Install from Flathub" code={APPS}></arc-code-block>
   <p>
     Firefox is built in. The first boot with a network installs a starting set (text editor,
     calculator, image and PDF viewers, video and music players, Steam, Faugus, Heroic, Bottles,
@@ -317,7 +317,7 @@ const TOC = [
     notification titled <strong>Pulsar update ready</strong> offers a Restart button. The new build
     starts at your next restart.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="update" code={UPDATE_CMDS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Update" code={UPDATE_CMDS}></arc-code-block>
   <arc-code-block class="theme-fixed-dark" filename="pulsar status" code={UPDATES}></arc-code-block>
   <p>
     In <code>pulsar status</code>, the row right after <code>booted</code> is the previous build. If
@@ -371,8 +371,8 @@ const TOC = [
   </p>
 
   <h2 id="stuck">When you're stuck</h2>
-  <p>Open the terminal (Super, type <em>terminal</em>) and run:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="health" code="pulsar doctor"></arc-code-block>
+  <p>Open the terminal (<arc-kbd>Super</arc-kbd>, type <em>terminal</em>) and run:</p>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Health check" code="pulsar doctor"></arc-code-block>
   <p>
     Each check prints <code>ok</code>, <code>warn</code>, or <code>FAIL</code>, and a warning or
     failure can add a line saying what to do. To ask for help, share the output of{' '}

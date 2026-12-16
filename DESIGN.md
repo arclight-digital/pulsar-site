@@ -144,7 +144,7 @@ Hard constraints carried from ARC and `PRODUCT.md`:
 - Ink-blue-black ground with cyan and periwinkle accents on dark. Violet is the single accent on light, chosen for contrast.
 - One display face at two weights (Host Grotesk 400/700) and one mono face (JetBrains Mono 400). Labels are Host Grotesk Bold tracked, overriding ARC's default Tomorrow.
 - The wallpaper shader and its pre-rendered stills supply the hero and footer sky. The other rasters are OS outputs: theme renders, desktop screenshots, and the Agents app capture.
-- Code blocks (`arc-code-block`) and the footer are pinned dark in both themes (`theme-fixed-dark`). The top bar follows the page's light or dark theme everywhere.
+- Code blocks (`arc-code-block`, `arc-code-group`) and the footer are pinned dark in both themes (`theme-fixed-dark`). The top bar follows the page's light or dark theme everywhere.
 - Hover and emphasis rely on `--glow-xs`, `--glow-sm`, and `--glow-hover` on the accent color rather than thicker borders.
 - Hairline-ruled lists (`1px solid var(--border-subtle)`) are the default container. Filled surfaces appear sparingly for screenshots, nightly summary cards, and pill controls.
 
@@ -226,7 +226,7 @@ Depth comes from ARC's glow tokens on the accent color and tonal surface steps (
 ### Named Rules
 **The Glow-Over-Outline Rule.** Emphasis and hover use `--glow-*` on the accent color, never a thicker or darker border. A border may shift color on hover (`subtle -> bright`) only alongside a glow.
 
-**The Dark-Frame Rule.** Code blocks (`arc-code-block`) and the footer stay `theme-fixed-dark` in both themes. Commands and transcripts use `<arc-code-block class="theme-fixed-dark">` in its `default` variant: a filename header, code, and copy button, with no window chrome and no status bar. `arc-terminal` and `variant="window"` are not used, and stylesheets must not target `arc-code-block::part(...)` (enforced by `integrations/design-rules.mjs`).
+**The Dark-Frame Rule.** Code blocks (`arc-code-block`, `arc-code-group`) and the footer stay `theme-fixed-dark` in both themes. Commands and transcripts use `<arc-code-block class="theme-fixed-dark">` in its `default` variant (`label` for prose titles, `filename` for literal files or invoked commands) and `<arc-code-group class="theme-fixed-dark" sync-key="image">` for paired Intel/AMD and NVIDIA commands, with no window chrome and no status bar. `arc-terminal` and `variant="window"` are not used, and stylesheets must not target `arc-code-block::part(...)` or `arc-code-group::part(...)` (enforced by `integrations/design-rules.mjs`).
 
 ## Shapes
 
@@ -234,7 +234,7 @@ Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairli
 
 ## Components
 
-29 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
+40 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
 
 ### Buttons
 - **Shape:** ARC's (`--radius-md`).
@@ -246,12 +246,16 @@ Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairli
 ### Controls & Containers
 - **Theme picker (`ThemePicker.astro`):** floating pill button (bottom-right) that opens an `<arc-sheet>` listing all 24 themes and all 8 wallpaper shader looks.
 - **Ruled list:** no fill, hairline rows. Used by diff rows (`.drow`), download rows (`.row`), and comparison tables.
-- **Fold (`<details class="fold">`):** pill summary on `--bg-card` with `--border-subtle`, lifting to `--border-bright` and `--glow-hover` on hover.
-- **Code block:** `<arc-code-block class="theme-fixed-dark" language="bash" filename="...">` for copyable commands and transcripts.
-- **Timeline:** `<arc-timeline heading-level="3">` in mono for the five pipeline stages in `Pipeline.astro`.
+- **Disclosures (`<arc-collapsible>`):** FAQ items (`GetPulsar.astro`), changelog rebuild folds (`Ledger.astro`), and the mobile docs menu (`Docs.astro`).
+- **Cards (`<arc-card>`):** nightly build record (`Home.astro`), onboarding and docs callouts (`GetPulsar.astro`), featured blog card (`blog/index.astro`), and prev/next post navigation (`blog/[slug].astro`).
+- **Code blocks & groups:** `<arc-code-block class="theme-fixed-dark">` for copyable commands and transcripts, and `<arc-code-group class="theme-fixed-dark" sync-key="image">` for paired Intel/AMD and NVIDIA commands.
+- **Timelines:** `<arc-timeline heading-level="3">` for the nightly update loop (`Home.astro`), phone pairing steps (`agents.astro`), and supply chain pipeline (`Pipeline.astro`).
+- **Interactive previews (`agents.astro`):** `<arc-tabs>` / `<arc-tab>` for the MCP tool directory and wiring paths, `<arc-diff>` for the Changes revert preview, and `<arc-qr-code contrast>` for the SSH phone pairing card.
+- **Description lists:** `<arc-description-list>` for pairing metadata (`agents.astro`) and verifiable endpoints (`docs/provenance.astro`).
 
 ### Navigation
-- **Top bar (`SiteTopBar.astro`):** `<arc-top-bar fixed contained="lg" nav-align="left" mobile-menu="nav">`, 28px animated mark + `PULSAR` wordmark, plain `<nav>` links on desktop (and `<arc-navigation-menu>` in the mobile drawer), command-palette search trigger (`<arc-command-palette>`), theme toggle, GitHub icon button, and `Install` primary button. Transparent on `/` until scrolled, and follows the active light or dark theme everywhere.
+- **Top bar (`SiteTopBar.astro`):** `<arc-top-bar fixed contained="lg" mobile-menu="nav">`, 28px animated mark + `PULSAR` wordmark, `<arc-link variant="nav">` desktop links (and `<arc-navigation-menu>` in the mobile drawer), command-palette search trigger (`<arc-command-palette>` + `<arc-kbd>`), theme toggle, GitHub icon button, and `Install` primary button. Transparent on `/` until scrolled, and follows the active light or dark theme everywhere.
+- **Docs sidebar (`Docs.astro`):** `<arc-sidebar>` + `<arc-sidebar-section>` + `<arc-sidebar-link>` (anchor-adoption form) on desktop, paired with `<arc-scroll-spy>` on the right and `<arc-collapsible>` on phones.
 - **Footer (`SiteFooter.astro`):** `<arc-footer contained="lg" no-border>` inside a `theme-fixed-dark` wrapper under the 2px spectrum line, with three label-titled link columns, the Arclight badge, license line, and the pulsing mark over the nebula sky.
 - **Skip link** and **scroll-to-top** (threshold 900) come from ARC.
 
@@ -271,7 +275,7 @@ Every authored transition uses `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`). D
 - **Do** set machine output in `--font-mono` with `font-variant-numeric: tabular-nums` where figures align.
 - **Do** build emphasis by lifting muted -> primary -> accent with `text-shadow: var(--glow-xs)`, and hover by glow (`--glow-xs` / `--glow-hover`) with at most a border color shift.
 - **Do** contain lists with `1px solid var(--border-subtle)` hairlines (row top, list bottom) and no fill. Reserve `--radius-full` pills for floating controls and tags.
-- **Do** add `class="theme-fixed-dark"` to every `arc-code-block`.
+- **Do** add `class="theme-fixed-dark"` to every `arc-code-block` and `arc-code-group`.
 - **Do** open chapters with `h2` -> `.lede` (62ch) -> content -> `.hint` or `.more` inside `<section class="chapter">`.
 - **Do** declare light-theme overrides twice, under `[data-theme='light']` and `@media (prefers-color-scheme: light) [data-theme='auto']`, mirroring ARC's structure.
 - **Do** guard motion with `prefers-reduced-motion` and use `--ease-out` for every transition.

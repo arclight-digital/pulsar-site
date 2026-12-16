@@ -70,13 +70,10 @@ const presence = [
       to read. Folded, counted in the sentence above, and one click away. */}
   {
     digest.rebuilds.length > 0 && (
-      <details class="fold">
-        <summary>
-          <span class="fold-count">
-            {digest.rebuiltPackages} {plural(digest.rebuiltPackages, 'package')}
-          </span>
-          rebuilt at the same upstream version
-        </summary>
+      <arc-collapsible
+        class="fold"
+        heading={`${digest.rebuiltPackages} ${plural(digest.rebuiltPackages, 'package')} rebuilt at the same upstream version`}
+      >
         <ul class="rows">
           {digest.rebuilds.slice(0, FOLD_LIMIT).map((group) => (
             <DiffRow group={group} />
@@ -87,7 +84,7 @@ const presence = [
             </li>
           )}
         </ul>
-      </details>
+      </arc-collapsible>
     )
   }
 </div>
@@ -135,36 +132,5 @@ const presence = [
     border-top: 1px solid var(--border-subtle);
     color: var(--text-muted);
     font-size: var(--text-sm);
-  }
-
-  .fold summary {
-    cursor: pointer;
-    list-style: none;
-    display: inline-flex;
-    align-items: baseline;
-    gap: var(--space-sm);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-full);
-    background: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    color: var(--text-secondary);
-    font-size: var(--text-sm);
-    transition:
-      border-color 0.2s var(--ease-out),
-      box-shadow 0.2s var(--ease-out);
-  }
-  .fold summary::-webkit-details-marker {
-    display: none;
-  }
-  .fold summary:hover {
-    border-color: var(--border-bright);
-    box-shadow: var(--glow-hover);
-  }
-  .fold-count {
-    font-family: var(--font-mono);
-    color: var(--text-primary);
-  }
-  .fold[open] summary {
-    margin-bottom: var(--space-md);
   }
 </style>

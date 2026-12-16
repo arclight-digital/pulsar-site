@@ -67,9 +67,9 @@ const TOC = [
 
   <h2 id="run">Give a container the GPU</h2>
   <p>If this prints your card, it works:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="smoke test" code={SMOKE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Smoke test" code={SMOKE}></arc-code-block>
   <p>For example, ollama:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="ollama" code={OLLAMA}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Ollama" code={OLLAMA}></arc-code-block>
   <p>
     The driver and <code>libcuda</code> come from the image, and the container brings its own CUDA
     runtime. The same container as a <a href="/docs/where-things-go#services">quadlet</a>:

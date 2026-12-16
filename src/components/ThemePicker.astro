@@ -74,8 +74,8 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
           worn, and this spot says which look it is instead. */}
       <span class="mode">
         <arc-theme-toggle size="sm" class="mode-toggle"></arc-theme-toggle>
-        <span class="mode-only mode-only--dark"><arc-icon name="moon" size="sm"></arc-icon>Dark only</span>
-        <span class="mode-only mode-only--light"><arc-icon name="sun" size="sm"></arc-icon>Light only</span>
+        <arc-badge size="sm" class="mode-only mode-only--dark"><arc-icon name="moon" size="xs"></arc-icon>Dark only</arc-badge>
+        <arc-badge size="sm" class="mode-only mode-only--light"><arc-icon name="sun" size="xs"></arc-icon>Light only</arc-badge>
       </span>
     </div>
     <p class="grp-note">Recolors the whole site, the way <code>pulsar theme set</code> recolors your desktop.</p>
@@ -114,9 +114,7 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
                       </span>
                     )}
                     <span class="th-check">
-                      <svg viewBox="0 0 16 16" width="10" height="10">
-                        <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
+                      <arc-icon name="check" size="xs"></arc-icon>
                     </span>
                   </span>
                   <span class="th-name">
@@ -146,9 +144,7 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
             <span class="lk-pv">
               <canvas data-look-thumb={index} width="256" height="160" aria-hidden="true" hidden></canvas>
               <span class="th-check lk-check">
-                <svg viewBox="0 0 16 16" width="10" height="10">
-                  <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
+                <arc-icon name="check" size="xs"></arc-icon>
               </span>
             </span>
             <span class="lk-name">{name}</span>
@@ -316,14 +312,6 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
   }
   .mode-only {
     display: none;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-default);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
   }
   :global(:root[data-mode-pinned]) .mode-toggle {
     display: none;
@@ -488,6 +476,10 @@ const only = (t: Theme) => (t.variants.dark ? 'dark' : 'light');
     transition:
       opacity 0.15s var(--ease-out),
       transform 0.25s var(--ease-out);
+  }
+  .th-check arc-icon {
+    width: 11px;
+    height: 11px;
   }
   .th[aria-checked='true'] .th-check {
     opacity: 1;

@@ -137,7 +137,7 @@ const TOC = [
   </ul>
   <p>You can check without root.</p>
   <arc-code-block class="theme-fixed-dark" filename="pulsar update --check" code={CHECK}></arc-code-block>
-  <arc-code-block class="theme-fixed-dark" filename="the four answers" code={CHECK_ANSWERS}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" label="The four answers" code={CHECK_ANSWERS}></arc-code-block>
   <p>
     The exit status (0, 10, or 1) matches the answer, and <code>--json</code> prints{' '}
     <code>{'{status, booted, latest, image, staged}'}</code>. GNOME Software's update downloads and
@@ -145,7 +145,7 @@ const TOC = [
   </p>
 
   <h2 id="update">Taking an update</h2>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="update" code={UPDATE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Update" code={UPDATE}></arc-code-block>
   <p>
     <code>pulsar update</code> fetches and <strong>stages</strong> the new image so it becomes the
     default at the next boot. On the NVIDIA image, staging an update also starts{' '}
@@ -158,7 +158,7 @@ const TOC = [
     minutes after boot, then every 12 hours awake, at idle CPU priority. It skips (and logs why) on
     battery, on a metered connection, or when the newest build is already staged.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="turn it off" code={AUTO_OFF}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Disable background downloads" code={AUTO_OFF}></arc-code-block>
   <p>
     The notification's <strong>Update</strong> button starts the same download through{' '}
     <code>pulsar-update-stage.service</code>. A polkit rule lets a local admin start that one
@@ -179,12 +179,12 @@ const TOC = [
 
   <h2 id="rollback">Going back</h2>
   <p>The previous deployment stays on disk. Make it the default and restart into it:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="rollback" code={ROLLBACK}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Rollback" code={ROLLBACK}></arc-code-block>
   <p>
     To boot the older version once, pick it in the boot menu instead. To discard a staged update you
     haven't booted yet:
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="discard" code={DISCARD}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Discard a staged update" code={DISCARD}></arc-code-block>
 
   <h3 id="greenboot">When a boot fails</h3>
   <p>
@@ -195,7 +195,7 @@ const TOC = [
 
   <h2 id="pin">Pinning</h2>
   <p>Updates garbage-collect old deployments. A pinned deployment stays on disk until you unpin it.</p>
-  <arc-code-block class="theme-fixed-dark" filename="pin" code={PIN}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" label="Pinning" code={PIN}></arc-code-block>
   <p><code>sudo pulsar pin off</code> unpins the deployment so future updates can clean it up.</p>
 
   <h2 id="checkpoint">Checkpoints</h2>
@@ -203,8 +203,8 @@ const TOC = [
     <code>sudo pulsar checkpoint</code> saves <code>/etc</code> and your settings, which rollback
     doesn't restore. Take one before you, or a coding agent, change either.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="checkpoint" code={CHECKPOINT}></arc-code-block>
-  <arc-code-block class="theme-fixed-dark" filename="what a new checkpoint prints" code={CHECKPOINT_OUT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Checkpoints" code={CHECKPOINT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" label="What a new checkpoint prints" code={CHECKPOINT_OUT}></arc-code-block>
   <p>
     A checkpoint saves all of <code>/etc</code> with owners, modes, ACLs, and SELinux labels, and
     pins the booted deployment. It also saves the settings of whoever ran <code>sudo</code> (home

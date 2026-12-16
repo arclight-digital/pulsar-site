@@ -53,7 +53,7 @@ const TOC = [
     Images and ISOs are signed with Pulsar's cosign release key, and each signature is logged in
     Rekor, Sigstore's public transparency log.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="sbom" code={SBOM}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="SBOM" code={SBOM}></arc-code-block>
   <p>
     The build diffs each nightly's SBOM against the previous one's. The{' '}
     <a href="/docs/changelog">nightly changelog</a>, <a href="/changelog.json">changelog.json</a>,
@@ -65,7 +65,7 @@ const TOC = [
     <arc-description-item term="cosign.pub"><a href={`${REPO}/blob/main/keys/cosign.pub`}>the release key that signs images and ISOs</a></arc-description-item>
   </arc-description-list>
   <p>Verify an image's signature and Rekor entry with <code>cosign</code>:</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="verify" code={VERIFY}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Verify" code={VERIFY}></arc-code-block>
   <p>
     The key was replaced on November 9, 2026, and every image signed with the earlier one has been
     signed again with this one. ISOs published before then were not, and check only with the earlier
@@ -116,7 +116,13 @@ const TOC = [
   .endpoints {
     display: block;
     margin: var(--space-md) 0;
+  }
+  .endpoints arc-description-item::part(term) {
     font-family: var(--font-mono);
+    font-weight: var(--font-mono-weight);
     font-size: var(--text-sm);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-primary);
   }
 </style>

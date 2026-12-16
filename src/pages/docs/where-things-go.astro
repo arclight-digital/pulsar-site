@@ -115,7 +115,7 @@ const TOC = [
     ProtonPlus, protontricks, OBS Studio, Discord, EasyEffects, virt-manager, Flatseal, the Showtime
     video player, the Decibels music player, and the GNOME set, and doesn't reinstall any you remove.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="flatpak" code={FLATPAK}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Flatpak" code={FLATPAK}></arc-code-block>
   <p>
     <code>--user</code> installs for your account only and needs no password. A system install
     (GNOME Software's default) is shared by all accounts.
@@ -125,12 +125,12 @@ const TOC = [
   <p>
     Compilers, SDKs, and runtimes go in a toolbox, a Fedora container that shares your home folder.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="toolbox" code={TOOLBOX}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Toolbox" code={TOOLBOX}></arc-code-block>
   <p>
     <code>pulsar setup devbox</code> creates a ready-made distrobox with git, git-lfs, gcc, cmake,
     gdb, make, ripgrep, fd-find, jq, and Python headers:
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="devbox" code={DEVBOX}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Devbox" code={DEVBOX}></arc-code-block>
   <p>
     It is a distrobox, so <code>toolbox list</code> doesn't show it. The recipe is{' '}
     <code>/usr/share/pulsar/distrobox.ini</code>.
@@ -139,7 +139,7 @@ const TOC = [
     For per-project toolchains, <code>mise</code> (which installs into <code>$HOME</code>) and{' '}
     <code>direnv</code> are built into the host.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="mise" code={MISE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="mise" code={MISE}></arc-code-block>
   <p>
     <code>bpftrace</code>, <code>bcc-tools</code>, <code>perf</code>, and <code>sysstat</code> are
     on the host because they probe its kernel.
@@ -150,7 +150,7 @@ const TOC = [
     Run a long-running container with a quadlet, a <code>.container</code> file that systemd manages
     as a rootless service. <code>pulsar setup quadlet</code> copies a template to start from.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="quadlet" code={QUADLET}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Quadlet" code={QUADLET}></arc-code-block>
   <ul>
     <li><code>myapp.container</code> becomes <code>myapp.service</code>.</li>
     <li><code>podman-auto-update.timer</code> updates containers with <code>AutoUpdate=registry</code> in their <code>.container</code> file (already set in the template).</li>
@@ -160,7 +160,7 @@ const TOC = [
 
   <h2 id="layering">Host packages: layering</h2>
   <p>Layer a package onto the host only when it can't run in a container, such as a kernel module, udev rule, or host daemon.</p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="layer" code={LAYER}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Layering" code={LAYER}></arc-code-block>
   <p>
     A layered package applies at the next boot. <code>pulsar update</code> keeps it through updates
     by running <code>rpm-ostree upgrade</code>, which is slower than a regular <code>bootc</code>{' '}

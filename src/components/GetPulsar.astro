@@ -38,12 +38,13 @@ const STOPS = [
 // own corner and a phone scrolls only the image name.
 const switchTo = (image: string) => `sudo bootc switch \\\n  ${image}:latest\nsudo systemctl reboot`;
 const ENROLL = 'sudo mokutil --import /etc/pki/pulsar/MOK.der && sudo systemctl reboot';
-const VERIFY = [
-  `cosign verify-blob ${ISOS.vanilla}.sha256 \\`,
-  `  --key ${COSIGN_PUB} \\`,
-  `  --bundle ${ISOS.vanilla}.sha256.sigstore.json \\`,
-  `&& sha256sum -c ${ISOS.vanilla}.sha256`,
-].join('\n');
+const verifyIso = (file: string) =>
+  [
+    `cosign verify-blob ${file}.sha256 \\`,
+    `  --key ${COSIGN_PUB} \\`,
+    `  --bundle ${file}.sha256.sigstore.json \\`,
+    `&& sha256sum -c ${file}.sha256`,
+  ].join('\n');
 ---
 
 <section class="chapter install" id="install" aria-labelledby="install-h">
@@ -99,18 +100,21 @@ const VERIFY = [
   <section class="faq" aria-labelledby="faq-h">
     <div class="faq-head">
       <h3 id="faq-h">Questions</h3>
-      <a class="from" href="/docs/coming-from">
-        <arc-icon name="arrows-left-right" size="md" aria-hidden="true"></arc-icon>
-        <span>
-          <strong>Coming from Windows or macOS?</strong>
-          <span class="from-d">Whether your computer can run it, and how to keep Windows next to it.</span>
-        </span>
-        <span class="from-go" aria-hidden="true">→</span>
-      </a>
+      <arc-card padding="md" class="from-card">
+        <a class="from" href="/docs/coming-from">
+          <span class="from-row">
+            <arc-icon name="arrows-left-right" size="md" aria-hidden="true"></arc-icon>
+            <span>
+              <strong>Coming from Windows or macOS?</strong>
+              <span class="from-d">Whether your computer can run it, and how to keep Windows next to it.</span>
+            </span>
+            <span class="from-go" aria-hidden="true">→</span>
+          </span>
+        </a>
+      </arc-card>
     </div>
     <div class="folds">
-      <details class="fold">
-        <summary>Will my games run?</summary>
+      <arc-collapsible heading="Will my games run?">
         <div class="fold-body">
           <p>
             Some online games won't start on Linux at all because their anti-cheat blocks it. Look
@@ -120,9 +124,8 @@ const VERIFY = [
           </p>
           <p class="hint"><a href="/docs/gaming">What's set up for games <span aria-hidden="true">→</span></a></p>
         </div>
-      </details>
-      <details class="fold" id="mok">
-        <summary>I have NVIDIA and Secure Boot on. What do I do?</summary>
+      </arc-collapsible>
+      <arc-collapsible id="mok" heading="I have NVIDIA and Secure Boot on. What do I do?">
         <div class="fold-body">
           <p>
             Enroll Pulsar's driver key once and leave Secure Boot on. Until you do, the NVIDIA
@@ -137,16 +140,15 @@ const VERIFY = [
             <arc-kbd>View key 0</arc-kbd>, <arc-kbd>Continue</arc-kbd>, and <arc-kbd>Yes</arc-kbd>,
             and enter the password. The NVIDIA driver loads from then on.
           </p>
-          <arc-code-block class="theme-fixed-dark" language="bash" filename="enroll the key" code={ENROLL}></arc-code-block>
+          <arc-code-block class="theme-fixed-dark" language="bash" label="Enroll the key" code={ENROLL}></arc-code-block>
           <p>
             Or use GNOME Software, which prompts you to enroll the key after login. Follow its
             prompts and restart.
           </p>
           <p class="hint"><a href="/docs/install#secure-boot">Full Secure Boot enrollment steps <span aria-hidden="true">→</span></a></p>
         </div>
-      </details>
-      <details class="fold">
-        <summary>How do I install something that isn't on Flathub?</summary>
+      </arc-collapsible>
+      <arc-collapsible heading="How do I install something that isn't on Flathub?">
         <div class="fold-body">
           <p>
             Command-line tools and anything you'd normally get with <code>dnf</code> go in a toolbox:
@@ -160,9 +162,8 @@ const VERIFY = [
           </p>
           <p class="hint"><a href="/docs/where-things-go">Where things go <span aria-hidden="true">→</span></a></p>
         </div>
-      </details>
-      <details class="fold">
-        <summary>What does a rollback take back?</summary>
+      </arc-collapsible>
+      <arc-collapsible heading="What does a rollback take back?">
         <div class="fold-body">
           <p>
             Only the system image and its copy of <code>/etc</code>. Your home folder, Flatpak apps
@@ -170,9 +171,8 @@ const VERIFY = [
           </p>
           <p class="hint"><a href="/docs/updates#rollback">Updates and rollback <span aria-hidden="true">→</span></a></p>
         </div>
-      </details>
-      <details class="fold">
-        <summary>Can I turn the glass off?</summary>
+      </arc-collapsible>
+      <arc-collapsible heading="Can I turn the glass off?">
         <div class="fold-body">
           <p>
             Yes. Pulsar Settings &gt; Appearance has separate switches for glass on menus and the
@@ -180,19 +180,20 @@ const VERIFY = [
             Saver.
           </p>
         </div>
-      </details>
-      <details class="fold">
-        <summary>How do I check the ISO came from Pulsar?</summary>
+      </arc-collapsible>
+      <arc-collapsible heading="How do I check the ISO came from Pulsar?">
         <div class="fold-body">
           <p>
             Each ISO's checksum file is signed with Pulsar's release key, and the signature is logged
             in Rekor, Sigstore's public transparency log. Put the ISO, its <code>.sha256</code> file,
-            and its <code>.sha256.sigstore.json</code> bundle in one folder, then run this command
-            (substitute <code>{ISOS.nvidia}</code> for the NVIDIA ISO):
+            and its <code>.sha256.sigstore.json</code> bundle in one folder, then run:
           </p>
-          <arc-code-block class="theme-fixed-dark" language="bash" filename="verify" code={VERIFY}></arc-code-block>
+          <arc-code-group class="theme-fixed-dark" sync-key="image" label="Image variant">
+            <arc-code-block class="theme-fixed-dark" language="bash" label="Intel or AMD" code={verifyIso(ISOS.vanilla)}></arc-code-block>
+            <arc-code-block class="theme-fixed-dark" language="bash" label="NVIDIA" code={verifyIso(ISOS.nvidia)}></arc-code-block>
+          </arc-code-group>
         </div>
-      </details>
+      </arc-collapsible>
     </div>
   </section>
 
@@ -207,32 +208,37 @@ const VERIFY = [
       </p>
     </div>
     <div class="switch-cmds">
-      <arc-code-block class="theme-fixed-dark" language="bash" filename="vanilla (Intel or AMD)" code={switchTo(IMAGES.vanilla)}></arc-code-block>
-      <arc-code-block class="theme-fixed-dark" language="bash" filename="NVIDIA" code={switchTo(IMAGES.nvidia)}></arc-code-block>
+      <arc-code-group class="theme-fixed-dark" sync-key="image" label="Image variant">
+        <arc-code-block class="theme-fixed-dark" language="bash" label="Intel or AMD" code={switchTo(IMAGES.vanilla)}></arc-code-block>
+        <arc-code-block class="theme-fixed-dark" language="bash" label="NVIDIA" code={switchTo(IMAGES.nvidia)}></arc-code-block>
+      </arc-code-group>
     </div>
   </div>
 
-  <aside class="learn" aria-label="Documentation">
-    <arc-icon name="book-open" size="md" aria-hidden="true"></arc-icon>
-    <p>The docs cover installing, every <code>pulsar</code> command, themes, gaming, coding agents, and troubleshooting.</p>
-    <arc-button href="/docs" variant="secondary" size="sm">Read the docs</arc-button>
-  </aside>
+  <arc-card padding="md" class="learn-card">
+    <aside class="learn" aria-label="Documentation">
+      <arc-icon name="book-open" size="md" aria-hidden="true"></arc-icon>
+      <p>The docs cover installing, every <code>pulsar</code> command, themes, gaming, coding agents, and troubleshooting.</p>
+      <arc-button href="/docs" variant="secondary" size="sm">Read the docs</arc-button>
+    </aside>
+  </arc-card>
 </section>
 
 <script>
+  const openFold = (el: Element | null) => {
+    if (!el || el.tagName !== 'ARC-COLLAPSIBLE') return;
+    (el as HTMLElement & { open: boolean }).open = true;
+    el.setAttribute('open', '');
+  };
   const openTargetFold = () => {
     const id = location.hash.slice(1);
     if (!id) return;
-    const target = document.getElementById(id);
-    if (target instanceof HTMLDetailsElement) target.open = true;
+    openFold(document.getElementById(id));
   };
   openTargetFold();
   window.addEventListener('hashchange', openTargetFold);
   document.querySelectorAll<HTMLAnchorElement>('a[href="#mok"]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const mok = document.getElementById('mok');
-      if (mok instanceof HTMLDetailsElement) mok.open = true;
-    });
+    link.addEventListener('click', () => openFold(document.getElementById('mok')));
   });
 </script>
 
@@ -483,21 +489,17 @@ const VERIFY = [
     font-size: clamp(1.75rem, 3.2vw, 2.5rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
-    margin: 0 0 var(--space-sm);
+    margin: 0 0 var(--space-md);
   }
-  .faq-head > p {
-    margin: 0 0 var(--space-lg);
-    color: var(--text-secondary);
+  .from-card {
+    margin-top: var(--space-md);
   }
-  .from {
+  .from-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--space-md);
-    padding: var(--space-md) 0;
-    border-block: 1px solid var(--border-subtle);
     color: var(--text-primary);
-    text-decoration: none;
   }
   .from arc-icon {
     color: var(--accent-primary);
@@ -509,6 +511,7 @@ const VERIFY = [
   }
   .from-d {
     color: var(--text-secondary);
+    font-size: var(--text-sm);
   }
   .from-go {
     font-size: var(--text-xl);
@@ -520,48 +523,29 @@ const VERIFY = [
     transform: translateX(4px);
   }
 
-  /* ---- the questions: plain ruled rows --------------------------------- */
+  /* ---- the questions: ARC collapsible disclosures ----------------------- */
   .folds {
-    border-top: 1px solid var(--border-subtle);
-  }
-  .fold {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .fold summary {
-    display: flex;
-    align-items: center;
+    display: grid;
     gap: var(--space-sm);
-    padding: var(--space-md) 0;
-    cursor: pointer;
-    list-style: none;
-    font-size: var(--text-lg);
-    color: var(--text-primary);
-  }
-  .fold summary::-webkit-details-marker {
-    display: none;
-  }
-  .fold summary::before {
-    content: '+';
-    width: 1ch;
-    font-family: var(--font-mono);
-    color: var(--accent-primary);
-  }
-  .fold[open] summary::before {
-    content: '−';
-  }
-  .fold summary:hover {
-    color: var(--accent-primary);
   }
   .fold-body {
     max-width: 62ch;
-    padding: 0 0 var(--space-lg) calc(1ch + var(--space-sm));
   }
   .fold-body p {
     margin: 0 0 var(--space-md);
     color: var(--text-secondary);
   }
-  .fold-body arc-code-block {
+  .fold-body p:last-child {
+    margin-bottom: 0;
+  }
+  .fold-body arc-code-block,
+  .fold-body arc-code-group {
     display: block;
+    margin: 0 0 var(--space-md);
+  }
+  .fold-body arc-code-group:last-child,
+  .fold-body arc-code-block:last-child {
+    margin-bottom: 0;
   }
   .fold-body .hint {
     margin: var(--space-sm) 0 0;
@@ -585,27 +569,23 @@ const VERIFY = [
     color: var(--text-secondary);
   }
   .switch-cmds {
-    display: grid;
-    gap: var(--space-sm);
     min-width: 0;
   }
-  .switch-cmds arc-code-block {
+  .switch-cmds arc-code-group {
     display: block;
   }
 
   /* a sliver of its own: a slim band after the section's last ask, the way
      on to the docs */
+  .learn-card {
+    width: fit-content;
+    max-width: 100%;
+    margin: var(--space-2xl) 0 0;
+  }
   .learn {
     display: flex;
     align-items: center;
-    width: fit-content;
-    max-width: 100%;
     gap: var(--space-md);
-    margin: var(--space-2xl) 0 0;
-    padding: var(--space-md) var(--space-lg);
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    background: color-mix(in oklab, var(--accent-primary) 5%, transparent);
   }
   .learn arc-icon {
     flex: none;

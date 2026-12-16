@@ -11,19 +11,13 @@ const SUMS = ['sha256', 'sha256.sigstore.json', 'sha256.sig', 'json'];
 // without cosign reading four gigabytes. The .sigstore.json bundle carries
 // the signature and its Rekor entry (scripts/build-iso.sh in the OS repo logs
 // every one, and verifies it this same way before publishing).
-const VERIFY = [
-  `cosign verify-blob ${ISOS.vanilla}.sha256`,
-  `--key ${COSIGN_PUB}`,
-  `--bundle ${ISOS.vanilla}.sha256.sigstore.json`,
-  `&& sha256sum -c ${ISOS.vanilla}.sha256`,
-].join(' ');
-
-const shown = [
-  `cosign verify-blob ${ISOS.vanilla}.sha256 \\`,
-  `  --key ${COSIGN_PUB} \\`,
-  `  --bundle ${ISOS.vanilla}.sha256.sigstore.json \\`,
-  `&& sha256sum -c ${ISOS.vanilla}.sha256`,
-].join('\n');
+const verifyIso = (file: string) =>
+  [
+    `cosign verify-blob ${file}.sha256 \\`,
+    `  --key ${COSIGN_PUB} \\`,
+    `  --bundle ${file}.sha256.sigstore.json \\`,
+    `&& sha256sum -c ${file}.sha256`,
+  ].join('\n');
 ---
 
 <div class="iso">
@@ -47,15 +41,22 @@ const shown = [
 
     <div>
       <p class="cap">
-        <span>Verify the checksum manifest and ISO (substitute <code>{ISOS.nvidia}</code> for NVIDIA):</span>
+        <span>Verify the checksum manifest and ISO:</span>
       </p>
-      <arc-code-block
-        class="theme-fixed-dark"
-        language="bash"
-        filename="verify"
-        code={shown}
-        data-copy={VERIFY}
-      ></arc-code-block>
+      <arc-code-group class="theme-fixed-dark" sync-key="image" label="Image variant">
+        <arc-code-block
+          class="theme-fixed-dark"
+          language="bash"
+          label="Intel or AMD"
+          code={verifyIso(ISOS.vanilla)}
+        ></arc-code-block>
+        <arc-code-block
+          class="theme-fixed-dark"
+          language="bash"
+          label="NVIDIA"
+          code={verifyIso(ISOS.nvidia)}
+        ></arc-code-block>
+      </arc-code-group>
       <p class="hint">
         The private half of the release key never leaves the signing host. The public half is
         published next to the ISOs and committed to the repo as <code>keys/cosign.pub</code>. Every
@@ -89,7 +90,7 @@ const shown = [
     font-size: var(--text-sm);
     color: var(--text-muted);
   }
-  arc-code-block {
+  arc-code-group {
     display: block;
   }
   .hint {

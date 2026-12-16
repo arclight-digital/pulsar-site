@@ -27,6 +27,7 @@ const onDocs = path === '/docs' || path.startsWith('/docs/');
 // sidebar does), so the bar never links to a page that is not there yet.
 const hasReleases = (await getCollection('docs')).some((d) => d.id === 'releases');
 const NAV = [
+  { label: 'Agents', href: '/agents', on: path === '/agents' },
   { label: 'Docs', href: '/docs', on: onDocs && path !== '/docs/themes' && path !== '/docs/releases' },
   { label: 'Themes', href: '/docs/themes', on: path === '/docs/themes' },
   ...(hasReleases ? [{ label: 'Releases', href: '/docs/releases', on: path === '/docs/releases' }] : []),
@@ -44,7 +45,11 @@ const groups = await searchIndex();
 
   <div slot="center" class="center">
     <nav class="links" aria-label="Site">
-      {NAV.map((l) => <a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a>)}
+      {NAV.map((l) => (
+        <arc-link variant="nav" active={l.on || undefined}>
+          <a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a>
+        </arc-link>
+      ))}
     </nav>
     <button
       type="button"
@@ -55,13 +60,15 @@ const groups = await searchIndex();
     >
       <arc-icon name="magnifying-glass" size="sm"></arc-icon>
       <span class="find-text">Search docs, blog, themes, commands…</span>
-      <kbd class="find-key" data-search-key>Ctrl K</kbd>
+      <arc-kbd class="find-key" data-search-key>Ctrl K</arc-kbd>
     </button>
   </div>
 
   <div slot="actions" class="actions">
     {/* shown only once the center links fold away, so Docs is never lost */}
-    <a class="docs-compact" href="/docs" aria-current={onDocs ? 'page' : undefined}>Docs</a>
+    <arc-link class="docs-compact" variant="nav" active={onDocs || undefined}>
+      <a href="/docs" aria-current={onDocs ? 'page' : undefined}>Docs</a>
+    </arc-link>
     <arc-theme-toggle icon-only size="md"></arc-theme-toggle>
     <arc-icon-button href={REPO} name="github-logo" label="Source on GitHub" variant="ghost" size="md"></arc-icon-button>
     <arc-button href="/#install" variant="primary" size="sm">Install</arc-button>
@@ -174,23 +181,12 @@ const groups = await searchIndex();
   .center {
     display: flex;
     align-items: center;
-    gap: var(--space-xl);
+    gap: var(--space-lg);
   }
   .links {
     display: flex;
     align-items: center;
     gap: var(--space-lg);
-  }
-  .links a {
-    padding: var(--space-xs) 0;
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: var(--text-sm);
-    transition: color 0.2s var(--ease-out);
-  }
-  .links a:hover,
-  .links a[aria-current='page'] {
-    color: var(--text-primary);
   }
 
   /* A button that reads as a field: it opens the palette, it takes no text. */
@@ -198,7 +194,7 @@ const groups = await searchIndex();
     display: flex;
     align-items: center;
     gap: 0.625rem;
-    width: 25rem;
+    width: clamp(14rem, 23vw, 22rem);
     height: 2.5rem;
     padding: 0 0.5rem 0 0.875rem;
     border-radius: var(--radius-md);
@@ -231,13 +227,7 @@ const groups = await searchIndex();
   /* small and quiet: a hint, not a second button */
   .find-key {
     flex: none;
-    padding: 0.125rem 0.375rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid color-mix(in oklab, var(--text-primary) 16%, transparent);
-    font-family: var(--font-mono);
-    font-size: 0.6875rem;
-    line-height: 1.4;
-    color: var(--text-muted);
+    font-size: var(--text-xs);
   }
 
   .actions {
@@ -259,12 +249,6 @@ const groups = await searchIndex();
   .docs-compact {
     display: none;
     margin-right: var(--space-sm);
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: var(--text-sm);
-  }
-  .docs-compact[aria-current='page'] {
-    color: var(--text-primary);
   }
   /* narrower: the links fold into a single Docs link on the right (the
      docs sidebar and the footer carry the rest), the field shrinks */

@@ -365,19 +365,32 @@ async function inner(card: Card): Promise<Node> {
   );
 }
 
-// The home card: one real desktop, shown big and running off the bottom
-// edge, with the lockup, the line and the address above it. The screenshot is
-// the theme harness's own, so the card shows the product rather than
-// describing it.
+async function staticShot(file: string, width: number): Promise<string> {
+  const jpeg = await sharp(asset(join(SITE, 'assets-static', file)))
+    .resize({ width: width * 2 })
+    .jpeg({ quality: 82, mozjpeg: true })
+    .toBuffer();
+  return dataUri('image/jpeg', jpeg);
+}
+
+// The showcase card (home and /agents): one real screenshot peeking up from
+// the bottom edge under the lockup, headline, subline, and address.
 async function home(card: Card): Promise<Node> {
   const v = card.visual;
-  if (v.kind !== 'desktops' || v.themes.length !== 1) {
-    throw new Error('og: the home card shows exactly one desktop screenshot');
-  }
-  if (!card.sub) throw new Error('og: the home card carries the subline');
+  if (!card.sub) throw new Error(`og: showcase card "${card.slug}" carries a subline`);
   const TW = W - 2 * PAD;
-  const TH = Math.round((TW * 1000) / 1600); // the screenshots are 16:10
-  const shot = await desktopShot(v.themes[0].slug, v.themes[0].variant, TW);
+  let shot: string;
+  let TH: number;
+  if (v.kind === 'desktops') {
+    if (v.themes.length !== 1) throw new Error('og: the home card shows exactly one desktop screenshot');
+    TH = Math.round((TW * 1000) / 1600);
+    shot = await desktopShot(v.themes[0].slug, v.themes[0].variant, TW);
+  } else if (v.kind === 'shot') {
+    TH = Math.round((TW * v.height) / v.width);
+    shot = await staticShot(v.file, TW);
+  } else {
+    throw new Error(`og: unexpected showcase visual for "${card.slug}"`);
+  }
   const LH = 60; // the lockup's height
   const TOP = 236;
   // the tagline and the subline start at the P, not at the mark
@@ -412,13 +425,17 @@ async function home(card: Card): Promise<Node> {
       ),
     ),
     // the address on the lockup's line, clear of the subline's width
-    h('div', { position: 'absolute', top: 58, right: PAD, display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 26, color: MUTED }, SITE_HOST),
+    h(
+      'div',
+      { position: 'absolute', top: 58, right: PAD, display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 26, color: MUTED },
+      `${SITE_HOST}${card.path === '/' ? '' : card.path}`,
+    ),
   );
 }
 
 /** Render one card to a JPEG, and refuse to return anything malformed. */
 export async function renderCard(card: Card): Promise<Buffer> {
-  const tree = card.visual.kind === 'desktops' ? await home(card) : await inner(card);
+  const tree = card.visual.kind === 'desktops' || card.visual.kind === 'shot' ? await home(card) : await inner(card);
   const svg = await satori(tree as never, { width: W, height: H, fonts: FONTS });
 
   // resvg only emits PNG, the wrong container for a photographic ground (the

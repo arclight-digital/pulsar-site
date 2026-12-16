@@ -289,10 +289,10 @@ export function check(root = SRC) {
       for (const m of text.matchAll(/var\(\s*--shadow-[\w-]*/g)) at(m.index, `${m[0]}) is a drop shadow: depth is glow and tonal steps`);
     }
 
-    for (const m of text.matchAll(/<arc-(terminal|code-block)\b((?:=>|[^>])*)>/g))
+    for (const m of text.matchAll(/<arc-(terminal|code-block|code-group)\b((?:=>|[^>])*)>/g))
       if (!/\btheme-fixed-dark\b/.test(m[2])) at(m.index, `arc-${m[1]} without class="theme-fixed-dark": it would follow the light theme`);
 
-    for (const m of text.matchAll(/arc-(?:terminal|code-block)[^{};]*::part\(/g)) at(m.index, `restyles the window chrome of ${m[0].split(/\s|:/)[0]}`);
+    for (const m of text.matchAll(/arc-(?:terminal|code-block|code-group)[^{};]*::part\(/g)) at(m.index, `restyles the window chrome of ${m[0].split(/\s|:/)[0]}`);
 
     if (path.endsWith('.astro')) checkStackedHeadings(text, at);
   }

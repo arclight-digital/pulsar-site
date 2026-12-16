@@ -142,7 +142,7 @@ const TOC = [
     blocks instead of hex codes. Order: background, accent, red, green, yellow, blue, magenta, cyan.
   </p>
   <arc-code-block class="theme-fixed-dark" filename="pulsar theme set" code={SET}></arc-code-block>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="more" code={MORE}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="More theme commands" code={MORE}></arc-code-block>
 
   <h2 id="switch">What a switch changes</h2>
   <p>
@@ -166,7 +166,7 @@ const TOC = [
     <code>--with</code> (commonly <code>agents</code> or <code>flatpak</code>, which change
     settings outside the desktop).
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="opt out" code={OPTOUT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Opt out of targets" code={OPTOUT}></arc-code-block>
 
   <h2 id="glass">Glass and lighting</h2>
   <p>
@@ -206,10 +206,10 @@ const TOC = [
     Restart quits each app like <arc-kbd>Ctrl+Q</arc-kbd> (unsaved work gets its save dialog) and
     reopens only those that quit.
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="restarts" code={RESTART}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Restarting open apps" code={RESTART}></arc-code-block>
 
   <h2 id="revert">Put it back</h2>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="revert" code={REVERT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Revert" code={REVERT}></arc-code-block>
   <ul>
     <li>
       The first change saves each original file, and revert puts it back byte for byte. In files the
@@ -227,7 +227,7 @@ const TOC = [
     Import any base16 or base24 scheme (a wallpaper is generated from it). The import warns when a
     slot isn't the color its name says, and you can fix it with <code>--set</code>:
   </p>
-  <arc-code-block class="theme-fixed-dark" language="bash" filename="import" code={IMPORT}></arc-code-block>
+  <arc-code-block class="theme-fixed-dark" language="bash" label="Import base16" code={IMPORT}></arc-code-block>
   <p>
     Your themes go in <code>~/.local/share/pulsar/themes/</code> and the shipped ones are in{' '}
     <code>/usr/share/pulsar/themes/</code>. Each is a folder with a <code>theme.toml</code>. You can

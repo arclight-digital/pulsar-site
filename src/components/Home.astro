@@ -119,7 +119,7 @@ const MODES = [
             shrunk to fit. gamescale sets scaling to 100% while a game runs, so it renders at the real
             <span data-gs="panel">2560×1600</span>, and puts it back when the game quits.
           </p>
-          <arc-code-block class="theme-fixed-dark" language="bash" filename="Steam launch options" code="gamescale %command%"></arc-code-block>
+          <arc-code-block class="theme-fixed-dark" language="bash" label="Steam launch options" code="gamescale %command%"></arc-code-block>
           <p class="more"><a href="/docs/gamescale">How gamescale works <span aria-hidden="true">→</span></a></p>
         </div>
         <figure class="modes">
@@ -224,19 +224,16 @@ const MODES = [
             packages. Your previous build stays on disk until the next update, and you can pick it
             from the boot menu if a new build causes trouble.
           </p>
-          <ol class="loop" aria-label="How nightly updates work">
+          <arc-timeline heading-level="3" label="How nightly updates work" class="loop">
             {
               LOOP.map((s) => (
-                <li>
-                  <p class="st-t">{s.t}</p>
-                  <p class="st-d">{s.d}</p>
-                </li>
+                <arc-timeline-item heading={s.t}>{s.d}</arc-timeline-item>
               ))
             }
-          </ol>
+          </arc-timeline>
         </div>
 
-        <div class="night">
+        <arc-card padding="lg" class="night">
           <div class="night-head">
             <a class="night-v mono" href="/docs/changelog" id="build-version" data-build-version>{version}</a>
             <p class="night-when">
@@ -268,7 +265,7 @@ const MODES = [
             )}
             <a class="go" href="/docs/changelog">Full build diff <span aria-hidden="true">→</span></a>
           </p>
-        </div>
+        </arc-card>
 
         <div class="buildline">
           <p class="facts">
@@ -592,62 +589,29 @@ const MODES = [
     gap: var(--space-xl) var(--space-3xl);
     align-items: start;
   }
-  /* the four steps down a rail, the dots in the theme's accent */
+  /* the four steps down ARC's timeline rail */
   .loop {
-    list-style: none;
-    margin: var(--space-xl) 0 0;
-    padding: 0 0 0 var(--space-xl);
-    position: relative;
-    display: grid;
-    gap: var(--space-lg);
+    margin-top: var(--space-xl);
   }
-  .loop::before {
-    content: '';
-    position: absolute;
-    top: 0.6em;
-    bottom: 0.6em;
-    left: 4px;
-    width: 1px;
-    background: var(--border-default);
-  }
-  .loop li {
-    position: relative;
-  }
-  .loop li::before {
-    content: '';
-    position: absolute;
-    left: calc(-1 * var(--space-xl));
-    top: 0.45em;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--accent-primary);
-    box-shadow: 0 0 0 4px var(--bg-deep);
-  }
-  .st-t {
+  .loop::part(title) {
     font-family: var(--font-display);
     font-weight: var(--font-display-weight);
     font-size: var(--text-lg);
+    letter-spacing: -0.01em;
+    text-transform: none;
     line-height: var(--heading-lh);
-    margin: 0 0 var(--space-xs);
   }
-  .st-d {
-    margin: 0;
+  .loop::part(description) {
+    margin-top: var(--space-xs);
+    font-size: var(--body-size);
     color: var(--text-secondary);
     max-width: 52ch;
   }
 
-  /* Last night's build: the build id large, then what moved in it. A record,
-     so it sits on the page's raised ground with a hairline, like a code
-     block, rather than floating. */
+  /* Last night's build: an ARC card holding the build id and what moved. */
   .night {
     position: sticky;
     top: 6rem;
-    padding: var(--space-xl);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    background: var(--bg-elevated);
-    box-shadow: 0 24px 60px -36px rgb(0 0 0 / 0.6);
   }
   .night-head {
     padding-bottom: var(--space-md);
@@ -750,7 +714,6 @@ const MODES = [
     }
     .night {
       position: static;
-      padding: var(--space-lg);
     }
   }
 </style>
