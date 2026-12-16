@@ -4,6 +4,7 @@
 // other Pulsar machines and phones.
 import Base from '../layouts/Base.astro';
 import BlogSky from '../components/BlogSky.astro';
+import MobileStoreButtons from '../components/MobileStoreButtons.astro';
 import { APP_ID, ORG_ID, REPO } from '../data/site';
 
 const DESCRIPTION =
@@ -20,7 +21,7 @@ const CLIENTS = [
   { icon: 'app-window', name: 'Agents app', how: 'pulsar open agents', note: 'GTK 4 window' },
   { icon: 'terminal-window', name: 'Any terminal', how: 'pulsar agent attach', note: 'Plain tmux' },
   { icon: 'desktop', name: 'Other Pulsar PCs', how: 'pulsar machine', note: 'Direct SSH' },
-  { icon: 'device-mobile', name: 'iPhone & Android', how: 'pulsar machine pair', note: 'Direct SSH' },
+  { icon: 'device-mobile', name: 'iOS & Android', how: 'pulsar machine pair', note: 'Flutter · Direct SSH' },
 ];
 
 const LAYER_PRIMS = [
@@ -147,6 +148,25 @@ const MESSAGE_CMDS = [
   'pulsar job run --name check --notify api -- make check',
 ].join('\n');
 
+const MOBILE_FEATURES = [
+  {
+    icon: 'terminal-window',
+    text: 'Attach to the same tmux -L pulsar-agents sessions running on every paired Pulsar machine.',
+  },
+  {
+    icon: 'git-diff',
+    text: 'Inspect Changes diffs, revert a single file, or tap a line to send a path:line: comment.',
+  },
+  {
+    icon: 'tray',
+    text: 'Read inter-agent Inbox messages and paste them into an agent prompt away from your desk.',
+  },
+  {
+    icon: 'lock-key',
+    text: 'Connect directly over LAN, .local, or Tailscale with an SSH keypair created on the phone.',
+  },
+];
+
 const PAIR_STEPS = [
   {
     title: 'Show a one-time QR code',
@@ -208,6 +228,7 @@ const JSONLD = [
         </p>
         <div class="hero-actions">
           <arc-button href="/#install" variant="primary" size="lg">Download Pulsar</arc-button>
+          <a class="more" href="#mobile">Mobile app&nbsp;<span aria-hidden="true">→</span></a>
           <a class="more" href="/docs/agents">CLI reference&nbsp;<span aria-hidden="true">→</span></a>
         </div>
         <figure class="app">
@@ -526,16 +547,125 @@ const JSONLD = [
         </p>
       </section>
 
-      <section class="chapter" id="remote" aria-labelledby="remote-h">
-        <h2 id="remote-h">Other machines, and your phone</h2>
-        <p class="lede">
-          <code>pulsar machine</code> sends branches and GPU jobs to your other Pulsar computers
-          over SSH. The Pulsar Agents <strong>iPhone</strong> app (built from <code>ios/</code> in
-          the repo for now) and upcoming <strong>Android</strong> app connect over the same SSH
-          protocol with no relay server or cloud account.
-        </p>
+      <section class="chapter" id="mobile" aria-labelledby="mobile-h">
+        <div class="mobile-hero">
+          <div class="mobile-copy">
+            <div class="mobile-eyebrow">
+              <span class="arch-k">Mobile app</span>
+              <arc-badge size="sm">Coming soon</arc-badge>
+              <span class="mobile-stack mono">Flutter · iOS &amp; Android</span>
+            </div>
+            <h2 id="mobile-h">Pulsar Agents on your phone</h2>
+            <p class="lede">
+              One Flutter app for iOS and Android, so both platforms work the same way. Pair a
+              phone over SSH and control your Pulsar sessions on LAN or Tailscale with no relay
+              server or cloud account.
+            </p>
+            <MobileStoreButtons />
+            <ul class="mobile-features">
+              {
+                MOBILE_FEATURES.map((f) => (
+                  <li>
+                    <arc-icon name={f.icon} size="sm" aria-hidden="true"></arc-icon>
+                    <span>{f.text}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
 
-        <div class="remote-grid">
+          <figure class="mobile-stage">
+            <div class="phone-shell theme-fixed-dark" aria-hidden="true">
+              <div class="phone-screen">
+                <div class="phone-status mono">
+                  <span>11:11</span>
+                  <span class="phone-notch" />
+                  <span>SSH · LAN</span>
+                </div>
+
+                <div class="phone-bar">
+                  <strong>Agents</strong>
+                  <span class="phone-inbox-pill">
+                    <arc-icon name="tray" size="xs"></arc-icon>
+                    <span>Inbox</span>
+                    <span class="phone-count mono">2</span>
+                  </span>
+                </div>
+
+                <div class="phone-body">
+                  <div class="phone-group mono">
+                    <span>webapp</span>
+                    <span>magnetar</span>
+                  </div>
+
+                  <div class="phone-card is-active">
+                    <div class="phone-row-top">
+                      <i class="dot dot--accent" />
+                      <strong>Fix the flaky login test</strong>
+                      <span class="phone-ctx mono">32%</span>
+                    </div>
+                    <div class="phone-term mono">
+                      <div>200 runs after the fix: 0 failures</div>
+                      <div class="phone-prompt">&gt; commit it</div>
+                    </div>
+                    <div class="phone-diff-bar mono">
+                      <span class="phone-diff-file">src/auth/login.py</span>
+                      <span class="phone-diff-stat">
+                        <span class="stat-add">+2</span>
+                        <span class="stat-del">-4</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="phone-card">
+                    <div class="phone-row-top">
+                      <i class="dot dot--accent" />
+                      <span>Speed up the search index</span>
+                      <span class="phone-meta mono">Codex</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-group mono">
+                    <span>vision · magnetar</span>
+                    <span>sandbox</span>
+                  </div>
+
+                  <div class="phone-card">
+                    <div class="phone-row-top">
+                      <i class="dot dot--success" />
+                      <span>Train the defect classifier</span>
+                      <span class="phone-meta mono">Your turn</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="phone-nav">
+                  <span class="is-on">
+                    <arc-icon name="devices" size="xs"></arc-icon>
+                    <span>Sessions</span>
+                  </span>
+                  <span>
+                    <arc-icon name="terminal-window" size="xs"></arc-icon>
+                    <span>Terminal</span>
+                  </span>
+                  <span>
+                    <arc-icon name="git-diff" size="xs"></arc-icon>
+                    <span>Changes</span>
+                  </span>
+                  <span>
+                    <arc-icon name="tray" size="xs"></arc-icon>
+                    <span>Inbox</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+            <figcaption>
+              Preview of the Flutter app attached to the same session shown above.
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="pair-band">
           <div class="remote-left">
             <arc-timeline heading-level="3" label="How phone pairing works" class="pair-steps">
               {
@@ -544,10 +674,12 @@ const JSONLD = [
                 ))
               }
             </arc-timeline>
-            <arc-code-group class="theme-fixed-dark" label="Remote commands">
-              <arc-code-block class="theme-fixed-dark" language="bash" label="Pair a phone" code={PAIR_CMDS}></arc-code-block>
-              <arc-code-block class="theme-fixed-dark" language="bash" label="Other machines" code={MACHINE_CMDS}></arc-code-block>
-            </arc-code-group>
+            <arc-code-block
+              class="theme-fixed-dark"
+              language="bash"
+              label="Pair a phone"
+              code={PAIR_CMDS}
+            ></arc-code-block>
           </div>
 
           <arc-card padding="lg" class="pair-card">
@@ -567,7 +699,8 @@ const JSONLD = [
                   <arc-description-item term="Valid">10 min</arc-description-item>
                   <arc-description-item term="Routes">LAN · .local · Tailscale</arc-description-item>
                   <arc-description-item term="Key">Created on phone</arc-description-item>
-                  <arc-description-item term="Mobile">iOS (Xcode) · Android soon</arc-description-item>
+                  <arc-description-item term="App">Flutter (iOS &amp; Android)</arc-description-item>
+                  <arc-description-item term="Stores">Coming soon</arc-description-item>
                 </arc-description-list>
               </div>
             </div>
@@ -575,6 +708,30 @@ const JSONLD = [
               <span>Example QR above opens the pairing docs. Real codes come from your machine.</span>
             </div>
           </arc-card>
+        </div>
+      </section>
+
+      <section class="chapter" id="machines" aria-labelledby="machines-h">
+        <div class="machines-grid">
+          <div class="machines-copy">
+            <h2 id="machines-h">Other Pulsar machines</h2>
+            <p class="lede">
+              <code>pulsar machine</code> sends branches and GPU jobs to your other Pulsar computers
+              over SSH. Start an agent on a desktop from your laptop, notify a local session when a
+              job finishes, and fetch the resulting branch back.
+            </p>
+            <p class="hint">
+              Turn on <strong>Announce This Machine</strong> (<code>pulsar machine announce on</code>)
+              to list computers on your local network in Preferences and{' '}
+              <code>pulsar machine discover</code>.
+            </p>
+          </div>
+          <arc-code-block
+            class="theme-fixed-dark"
+            language="bash"
+            label="Other machines"
+            code={MACHINE_CMDS}
+          ></arc-code-block>
         </div>
 
         <p class="end-links">
@@ -1083,13 +1240,234 @@ const JSONLD = [
     color: var(--text-muted);
   }
 
-  /* ---- Remote & phone pairing ------------------------------------------- */
-  .remote-grid {
+  /* ---- Mobile app showcase & phone pairing ------------------------------ */
+  .mobile-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .mobile-copy {
+    display: grid;
+    gap: var(--space-lg);
+    min-width: 0;
+  }
+  .mobile-copy h2,
+  .mobile-copy .lede {
+    margin: 0;
+  }
+  .mobile-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .mobile-stack {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .mobile-features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mobile-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  .mobile-features li:last-child {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .mobile-features arc-icon {
+    flex: none;
+    margin-top: 2px;
+    color: var(--accent-primary);
+  }
+
+  .mobile-stage {
+    margin: 0;
+    display: grid;
+    justify-items: center;
+    gap: var(--space-md);
+  }
+  .mobile-stage figcaption {
+    max-width: 34ch;
+    text-align: center;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .phone-shell {
+    width: 100%;
+    max-width: 21rem;
+    padding: 10px;
+    border-radius: 2rem;
+    border: 1px solid var(--border-bright);
+    background: var(--bg-deep);
+    color: var(--text-primary);
+    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  }
+  .phone-screen {
+    display: grid;
+    border-radius: 1.45rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  .phone-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-xs) var(--space-md);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .phone-notch {
+    width: 4.25rem;
+    height: 0.65rem;
+    border-radius: var(--radius-full);
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+  }
+  .phone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-xs) var(--space-md) var(--space-sm);
+    border-bottom: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+  }
+  .phone-inbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px var(--space-sm);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-default);
+    background: var(--bg-card);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+  .phone-inbox-pill arc-icon {
+    color: var(--accent-primary);
+  }
+  .phone-count {
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: color-mix(in oklab, var(--accent-primary) 20%, transparent);
+    color: var(--accent-primary);
+  }
+  .phone-body {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md) var(--space-md);
+  }
+  .phone-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: var(--space-xs);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .phone-group:first-child {
+    margin-top: 0;
+  }
+  .phone-card {
+    display: grid;
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+  .phone-card.is-active {
+    border-color: var(--border-bright);
+    background: color-mix(in oklab, var(--accent-primary) 6%, var(--bg-card));
+    color: var(--text-primary);
+  }
+  .phone-row-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+  .phone-row-top strong,
+  .phone-row-top > span:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .phone-ctx,
+  .phone-meta {
+    margin-left: auto;
+    flex: none;
+    color: var(--text-muted);
+  }
+  .phone-term {
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    background: var(--bg-deep);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+  .phone-prompt {
+    color: var(--accent-primary);
+  }
+  .phone-diff-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-top: 2px;
+    font-size: 0.72rem;
+  }
+  .phone-diff-file {
+    color: var(--text-secondary);
+  }
+  .phone-diff-stat {
+    display: inline-flex;
+    gap: var(--space-xs);
+  }
+  .stat-add {
+    color: var(--color-success);
+  }
+  .stat-del {
+    color: var(--color-error);
+  }
+  .phone-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--border-subtle);
+    background: var(--bg-deep);
+    padding: var(--space-xs) 0;
+  }
+  .phone-nav > span {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+  .phone-nav > span.is-on {
+    color: var(--accent-primary);
+  }
+
+  .pair-band {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
     gap: var(--space-2xl);
     align-items: start;
-    margin-top: var(--space-xl);
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-2xl);
+    border-top: 1px solid var(--border-subtle);
   }
   .remote-left {
     display: grid;
@@ -1139,6 +1517,23 @@ const JSONLD = [
     color: var(--text-muted);
   }
 
+  /* ---- Other Pulsar machines -------------------------------------------- */
+  .machines-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .machines-copy {
+    display: grid;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+  .machines-copy .lede,
+  .machines-copy .hint {
+    margin: 0;
+  }
+
   .end-links {
     margin: var(--space-2xl) 0 0;
     font-size: var(--text-sm);
@@ -1173,7 +1568,9 @@ const JSONLD = [
     .mcp-grid,
     .changes-grid,
     .msg-grid,
-    .remote-grid {
+    .mobile-hero,
+    .pair-band,
+    .machines-grid {
       grid-template-columns: 1fr;
     }
     .pair-top {

@@ -27,7 +27,7 @@ Tagline: "Your lighthouse in the sky." Subline: "Linux that's beautiful out of t
 What distinguishes Pulsar:
 - One theme engine recolors GNOME Shell, GTK 4 and GTK 3 apps, GTK Flatpaks, the terminal, Text Editor, btop, glass, and the wallpaper together. There are 24 themes (16 light-and-dark, 7 dark-only, 1 light-only), and the wallpaper is a live nebula shader.
 - The whole OS is one signed image, rebuilt on nights when its base image, repo, or added packages change. Every update stages a new deployment, and greenboot rolls back automatically after three failed boots in a row.
-- Coding agents are built into the workflow: `pulsar agent add`, the guide at `/usr/share/pulsar/AGENTS.md`, the `pulsar mcp` server, the sandbox, session undo, the Agents app and its Inbox, handing work to other Pulsar machines (`pulsar machine`), and pairing an iPhone with a QR code (`pulsar machine pair`).
+- Coding agents are built into the workflow: `pulsar agent add`, the guide at `/usr/share/pulsar/AGENTS.md`, the `pulsar mcp` server, the sandbox, session undo, the Agents app and its Inbox, handing work to other Pulsar machines (`pulsar machine`), and pairing a phone with a QR code (`pulsar machine pair`).
 
 Guardrails:
 - Fedora Silverblue is the base, never the lead. State Fedora Silverblue plainly only where it is a technical fact (such as install or provenance).
@@ -44,7 +44,7 @@ Guardrails:
 
 - Gaming: Steam, Faugus, Heroic, and Bottles install on the first boot with a network. GameMode, gamescope, MangoHud, and gamescale (v3.0.0 Rust binary with `gamescale-broker.socket`) ship in the image, alongside an NVIDIA image with Secure Boot module signing (MOK enrollment required once when Secure Boot is on).
 - Signed nightly images and weekly ISOs (cosign + Rekor), Secure Boot support, and an SPDX SBOM. Honest limit: `pulsar verify` checks manually, and installed hosts do not enforce signatures on update.
-- Pulsar's own programs are written in Rust: `pulsar` CLI (including `pulsar open`), Pulsar Settings, Pulsar Commands (`Super+Space`), Themes (`Super+T`), Welcome to Pulsar, What's New, the installer, the theme engine, and the Agents app (plus the iOS companion app paired via `pulsar machine pair`).
+- Pulsar's own programs are written in Rust: `pulsar` CLI (including `pulsar open`), Pulsar Settings, Pulsar Commands (`Super+Space`), Themes (`Super+T`), Welcome to Pulsar, What's New, the installer, the theme engine, and the Agents app (plus the upcoming Flutter companion app for iOS and Android paired via `pulsar machine pair`).
 - Never edit `upstream/`, `src/data/changelog.json`, `src/data/manifest.json`, or `src/data/themes.json` by hand.
 - Copy follows `AGENTS.md`, `.claude/rules/prose.md`, and `docs/voice.md`. Nick's own wording beats rewording, and AI-written prose fails his Pangram check, so new blog posts and major copy drafts go to him as an outline plus facts.
 

@@ -25,8 +25,15 @@ export async function searchIndex(): Promise<SearchGroup[]> {
       label: 'Pulsar Agents',
       href: '/agents',
       description: 'Built-in MCP, tmux session control, Inbox, Agents app, and phone pairing',
-      keywords: 'agents mcp tmux inbox mobile ios android phone ssh',
+      keywords: 'agents mcp tmux inbox mobile ios android flutter phone ssh',
       icon: 'terminal',
+    },
+    {
+      label: 'Pulsar Agents mobile app',
+      href: '/agents#mobile',
+      description: 'Upcoming Flutter companion app for iOS and Android over direct SSH',
+      keywords: 'mobile app flutter ios android app store google play phone qr ssh coming soon',
+      icon: 'device-mobile',
     },
   ];
   const sections: SearchItem[] = [];

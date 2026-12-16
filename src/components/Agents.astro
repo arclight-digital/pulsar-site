@@ -4,6 +4,7 @@
 // gets the same weight (and the same number of rows) as the first. The limit
 // that matters most (rollback covers the system, never the home folder) is in
 // the hint under them, linked.
+import MobileStoreButtons from './MobileStoreButtons.astro';
 
 // All true on a fresh install, as you, with no password: the MCP server's
 // tools and theme_set, `flatpak install --user` and toolbox dnf (AGENTS.md
@@ -79,6 +80,25 @@ const CANT = [
     backups.
     {' '}<a href="/docs/agents-safety">What an agent can access&nbsp;<span aria-hidden="true">→</span></a>
   </p>
+
+  <arc-card padding="lg" class="mobile-banner">
+    <div class="mobile-banner-grid">
+      <div class="mobile-banner-copy">
+        <div class="mobile-eyebrow">
+          <span class="mobile-k">Mobile app</span>
+          <arc-badge size="sm">Coming soon</arc-badge>
+          <span class="mobile-stack mono">Flutter · iOS &amp; Android</span>
+        </div>
+        <h3>Pulsar Agents on your phone</h3>
+        <p>
+          One Flutter app for iOS and Android, with the same features on both platforms. Check
+          sessions, inspect Changes diffs, and answer Inbox messages directly over SSH.{' '}
+          <a href="/agents#mobile">See how phone pairing works&nbsp;<span aria-hidden="true">→</span></a>
+        </p>
+      </div>
+      <MobileStoreButtons compact />
+    </div>
+  </arc-card>
 </section>
 
 <style>
@@ -158,6 +178,58 @@ const CANT = [
     padding: var(--space-sm) 0;
     border-top: 1px solid var(--border-subtle);
     color: var(--text-secondary);
+  }
+
+  .mobile-banner {
+    display: block;
+    margin-top: var(--space-2xl);
+  }
+  .mobile-banner-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+  }
+  .mobile-banner-copy {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 48ch;
+  }
+  .mobile-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .mobile-k {
+    font-family: var(--font-label);
+    font-weight: var(--label-weight);
+    font-size: var(--label-inline-size);
+    letter-spacing: var(--label-spacing);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .mobile-stack {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .mobile-banner-copy h3 {
+    margin: 0;
+    font-size: var(--text-xl);
+  }
+  .mobile-banner-copy p {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  .mobile-banner-copy a {
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .mobile-banner-copy a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 
   @media (max-width: 56rem) {

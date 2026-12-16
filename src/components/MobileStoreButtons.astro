@@ -1,0 +1,105 @@
+---
+// Greyed-out store buttons for the upcoming Flutter companion app (identical
+// features on iOS and Android). Disabled buttons keep keyboard/screen-reader
+// semantics honest and avoid dead placeholder links.
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+
+const STORES = [
+  {
+    icon: 'apple-logo',
+    kicker: 'Coming soon on the',
+    store: 'App Store',
+    platform: 'iOS',
+    label: 'Pulsar Agents on the App Store for iOS (coming soon)',
+  },
+  {
+    icon: 'google-play-logo',
+    kicker: 'Coming soon on',
+    store: 'Google Play',
+    platform: 'Android',
+    label: 'Pulsar Agents on Google Play for Android (coming soon)',
+  },
+];
+---
+
+<div class:list={['store-row', { 'is-compact': compact }]} role="group" aria-label="Mobile app store availability">
+  {
+    STORES.map((s) => (
+      <button type="button" class="store-btn" disabled aria-disabled="true" aria-label={s.label}>
+        <arc-icon name={s.icon} size="lg" aria-hidden="true"></arc-icon>
+        <span class="store-text">
+          <span class="store-kicker">{s.kicker}</span>
+          <span class="store-name">{s.store}</span>
+        </span>
+        <span class="store-os mono">{s.platform}</span>
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .store-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 14.25rem;
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    text-align: left;
+    opacity: 0.6;
+    cursor: not-allowed;
+    user-select: none;
+  }
+  .is-compact .store-btn {
+    min-width: 13.5rem;
+  }
+  .store-btn arc-icon {
+    flex: none;
+    color: var(--text-muted);
+  }
+  .store-text {
+    display: grid;
+    gap: 1px;
+    line-height: 1.15;
+  }
+  .store-kicker {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .store-name {
+    font-family: var(--font-display);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-md);
+    letter-spacing: -0.01em;
+    color: var(--text-secondary);
+  }
+  .store-os {
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    font-size: var(--text-xs);
+    color: var(--text-ghost);
+  }
+
+  @media (max-width: 34rem) {
+    .store-btn,
+    .is-compact .store-btn {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+  }
+</style>
