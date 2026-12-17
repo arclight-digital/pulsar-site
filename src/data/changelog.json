@@ -1,164 +1,266 @@
 {
-  "generated": "2026-12-16T03:41:57Z",
+  "generated": "2026-12-17T03:45:02Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:59065e6de0c0ccdfebec3886e8e7947e7354f91cfa00d777e2bc4a4f2b627d53",
-    "digest": "sha256:59065e6de0c0ccdfebec3886e8e7947e7354f91cfa00d777e2bc4a4f2b627d53"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:b5872c9654e4623d1a9bc17c81873632e467f3265ac33ccb42a8d4af123fc4d6",
     "digest": "sha256:b5872c9654e4623d1a9bc17c81873632e467f3265ac33ccb42a8d4af123fc4d6"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:3d046b34921cf035f6f284be389f1c6e1fc73e3415ef80e0a8560f83520896a3",
+    "digest": "sha256:3d046b34921cf035f6f284be389f1c6e1fc73e3415ef80e0a8560f83520896a3"
+  },
   "summary": {
-    "added": 0,
-    "removed": 1,
-    "upgraded": 23,
+    "added": 1,
+    "removed": 0,
+    "upgraded": 40,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [],
-  "removed": [
+  "added": [
     {
       "name": "mesa-va-drivers-freeworld",
-      "version": "26.2.8-1.fc45"
+      "version": "26.3.2-1.fc45"
     }
   ],
+  "removed": [],
   "changed": [
     {
-      "name": "android-tools",
-      "from": "1:37.0.0p1-2.fc45",
-      "to": "1:37.0.1-1.fc45",
+      "name": "cups",
+      "from": "1:2.4.20-1.fc45",
+      "to": "1:2.4.21-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gettext",
-      "from": "1.0-5.fc45",
-      "to": "1.0-6.fc45",
+      "name": "cups-client",
+      "from": "1:2.4.20-1.fc45",
+      "to": "1:2.4.21-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gettext-envsubst",
-      "from": "1.0-5.fc45",
-      "to": "1.0-6.fc45",
+      "name": "cups-filesystem",
+      "from": "1:2.4.20-1.fc45",
+      "to": "1:2.4.21-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gettext-libs",
-      "from": "1.0-5.fc45",
-      "to": "1.0-6.fc45",
+      "name": "cups-ipptool",
+      "from": "1:2.4.20-1.fc45",
+      "to": "1:2.4.21-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gettext-runtime",
-      "from": "1.0-5.fc45",
-      "to": "1.0-6.fc45",
+      "name": "cups-libs",
+      "from": "1:2.4.20-1.fc45",
+      "to": "1:2.4.21-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "glibc",
-      "from": "2.44-2.fc45",
-      "to": "2.44-3.fc45",
+      "name": "daxctl-libs",
+      "from": "85-2.fc45",
+      "to": "86-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "glibc-all-langpacks",
-      "from": "2.44-2.fc45",
-      "to": "2.44-3.fc45",
+      "name": "dnf5",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "glibc-common",
-      "from": "2.44-2.fc45",
-      "to": "2.44-3.fc45",
+      "name": "dnf5-plugins",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "glibc-devel",
-      "from": "2.44-2.fc45",
-      "to": "2.44-3.fc45",
+      "name": "dnf5daemon-server",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "glibc-gconv-extra",
-      "from": "2.44-2.fc45",
-      "to": "2.44-3.fc45",
+      "name": "dnf5daemon-server-polkit",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libldb",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "gnome-remote-desktop",
+      "from": "51.0-2.fc45",
+      "to": "51.1-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "liblerc",
-      "from": "4.3.0-1.fc45",
-      "to": "4.3.1-1.fc45",
+      "name": "gutenprint",
+      "from": "5.3.5-9.fc45",
+      "to": "5.3.5-10.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libsmbclient",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "gutenprint-cups",
+      "from": "5.3.5-9.fc45",
+      "to": "5.3.5-10.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libtevent",
-      "from": "0.17.4-2.fc45",
-      "to": "0.17.4-3.fc45",
+      "name": "gutenprint-libs",
+      "from": "5.3.5-9.fc45",
+      "to": "5.3.5-10.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libtextstyle",
-      "from": "1.0-5.fc45",
-      "to": "1.0-6.fc45",
+      "name": "kernel",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libwbclient",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "kernel-core",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-devel",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-modules",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-modules-core",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-modules-extra",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-tools",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "kernel-tools-libs",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdnf5",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdnf5-cli",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdnf5-plugin-appstream",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdnf5-plugin-expired-pgp-keys",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libdnf5-plugin-systemd-inhibit",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-dri-drivers",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-filesystem",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-libEGL",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-libGL",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-libgbm",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-vulkan-drivers",
+      "from": "26.2.8-1.fc45",
+      "to": "26.3.2-2.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.8-1",
-      "to": "2026.12.9-1",
+      "from": "2026.12.9-1",
+      "to": "2026.12.10-1",
       "direction": "upgraded"
     },
     {
-      "name": "samba-client",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "ndctl-libs",
+      "from": "85-2.fc45",
+      "to": "86-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "samba-client-libs",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "perf",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "samba-common",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "perl-libnet",
+      "from": "3.17-1.fc45",
+      "to": "3.18-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "samba-core-libs",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "python3-libdnf5",
+      "from": "5.4.9.0-1.fc45",
+      "to": "5.4.10.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "samba-ndr-libs",
-      "from": "2:4.25.2-2.fc45",
-      "to": "2:4.25.3-1.fc45",
+      "name": "python3-perf",
+      "from": "7.3.8-300.fc45",
+      "to": "7.3.9-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "sdl2-compat",
-      "from": "2.32.74-1.fc45",
-      "to": "2.32.76-1.fc45",
+      "name": "which",
+      "from": "2.25-2.fc45",
+      "to": "2.26-1.fc45",
       "direction": "upgraded"
     }
   ]
