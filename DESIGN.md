@@ -128,7 +128,7 @@ components:
 
 ## Overview
 
-Pulsar's site pairs the OS's own wallpaper shader, real desktop captures, and nightly build diffs with ARC UI (Arclight's Lit component library, v5.0.1). Pulsar passes its palette into ARC through ARC's two-color contract and its two typefaces through ARC's font roles. The glow vocabulary, spacing scale, and type contexts come from ARC and are not restated here. What is Pulsar's own is the ink ground, the live wallpaper shader, the theme switcher that re-dyes the entire site in any of the 24 OS themes, and the diff typography that makes version transitions readable at a glance.
+Pulsar's site pairs the OS's own wallpaper shader, real desktop captures, and nightly build diffs with ARC UI (Arclight's Lit component library, v5.0.2). Pulsar passes its palette into ARC through ARC's two-color contract and its two typefaces through ARC's font roles. The glow vocabulary, spacing scale, and type contexts come from ARC and are not restated here. What is Pulsar's own is the ink ground, the live wallpaper shader, the theme switcher that re-dyes the entire site in any of the 24 OS themes, and the diff typography that makes version transitions readable at a glance.
 
 The mood is dry and inspectable. The hero opens with the animated mark, the PULSAR wordmark, the locked tagline and subline, one primary Download Pulsar button, an interactive swatch strip of all 24 themes, and the active theme's desktop screenshot peeking up from the bottom edge. Proof across the site is shown as code blocks rendering real commands and outputs, real desktop and app captures, and ruled monospace lists. Emphasis uses light and hue rather than heavy weight: the moving part of a version number glows in the accent, the answer row in the gamescale table lifts to primary and then to accent, and shared or secondary text dims toward ghost.
 
@@ -234,7 +234,7 @@ Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairli
 
 ## Components
 
-40 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
+39 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
 
 ### Buttons
 - **Shape:** ARC's (`--radius-md`).
@@ -254,7 +254,7 @@ Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairli
 - **Description lists:** `<arc-description-list>` for pairing metadata (`agents.astro`) and verifiable endpoints (`docs/provenance.astro`).
 
 ### Navigation
-- **Top bar (`SiteTopBar.astro`):** `<arc-top-bar fixed contained="lg" mobile-menu="nav">`, 28px animated mark + `PULSAR` wordmark, `<arc-link variant="nav">` desktop links (and `<arc-navigation-menu>` in the mobile drawer), command-palette search trigger (`<arc-command-palette>` + `<arc-kbd>`), theme toggle, GitHub icon button, and `Install` primary button. Transparent on `/` until scrolled, and follows the active light or dark theme everywhere.
+- **Top bar (`SiteTopBar.astro`):** `<arc-top-bar fixed contained="lg" mobile-menu="nav" mobile-center="hidden">`, 28px animated mark + `PULSAR` wordmark on the left, `<arc-navigation-menu>` (`variant="muted"` pills) in the center powering both desktop links and the mobile slide-down panel, and search pill (`<arc-command-palette>` + `<arc-kbd>`), theme toggle, GitHub icon button, and `Install` primary button on the right. Transparent on `/` until scrolled, and follows the active light or dark theme everywhere.
 - **Docs sidebar (`Docs.astro`):** `<arc-sidebar>` + `<arc-sidebar-section>` + `<arc-sidebar-link>` (anchor-adoption form) on desktop, paired with `<arc-scroll-spy>` on the right and `<arc-collapsible>` on phones.
 - **Footer (`SiteFooter.astro`):** `<arc-footer contained="lg" no-border>` inside a `theme-fixed-dark` wrapper under the 2px spectrum line, with three label-titled link columns, the Arclight badge, license line, and the pulsing mark over the nebula sky.
 - **Skip link** and **scroll-to-top** (threshold 900) come from ARC.

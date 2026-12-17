@@ -1,6 +1,7 @@
 ---
-// The one site bar: the lockup; three destinations and a search field in the
-// middle; the theme toggle, the source and Install on the right.
+// The one site bar: the lockup on the left; primary destinations in a single
+// <arc-navigation-menu> in the center (which also drives the <= 900px mobile
+// panel); search, theme toggle, source, and Install in the actions cluster.
 //
 // It follows the page's light or dark mode everywhere. On the home page it is
 // immersive -- transparent over the hero until scrolled -- so it never sits
@@ -37,20 +38,34 @@ const NAV = [
 const groups = await searchIndex();
 ---
 
-<arc-top-bar fixed contained="lg" immersive={immersive || undefined} home-href="/" class="bar" mobile-menu="nav" menu-position="right" mobile-center="end">
+{/* home-href="" lets our own light-DOM <a slot="logo"> be the single brand link
+    instead of nesting an anchor inside arc-top-bar's shadow anchor. */}
+<arc-top-bar
+  fixed
+  contained="lg"
+  immersive={immersive || undefined}
+  home-href=""
+  class="bar"
+  mobile-menu="nav"
+  menu-position="right"
+  mobile-center="hidden"
+>
   <a slot="logo" class="lockup" href="/" aria-label="Pulsar home">
     <Mark kind="bar" size={28} class="bar-mark" />
     <span class="word">PULSAR</span>
   </a>
 
-  <div slot="center" class="center">
-    <nav class="links" aria-label="Site">
-      {NAV.map((l) => (
-        <arc-link variant="nav" active={l.on || undefined}>
-          <a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a>
-        </arc-link>
-      ))}
-    </nav>
+  <arc-navigation-menu slot="center" label="Site">
+    {
+      NAV.map((l) => (
+        <arc-nav-item variant="muted" active={l.on || undefined}>
+          <a href={l.href}>{l.label}</a>
+        </arc-nav-item>
+      ))
+    }
+  </arc-navigation-menu>
+
+  <div slot="actions" class="actions">
     <button
       type="button"
       class="find"
@@ -58,35 +73,22 @@ const groups = await searchIndex();
       aria-label="Search docs, blog, themes, and commands"
       aria-keyshortcuts="Control+K Meta+K /"
     >
-      <arc-icon name="magnifying-glass" size="sm"></arc-icon>
-      <span class="find-text">Search docs, blog, themes, commands…</span>
+      <arc-icon name="magnifying-glass" size="sm" aria-hidden="true"></arc-icon>
+      <span class="find-text">Search</span>
       <arc-kbd class="find-key" data-search-key>Ctrl K</arc-kbd>
     </button>
-  </div>
-
-  <div slot="actions" class="actions">
-    {/* shown only once the center links fold away, so Docs is never lost */}
-    <arc-link class="docs-compact" variant="nav" active={onDocs || undefined}>
-      <a href="/docs" aria-current={onDocs ? 'page' : undefined}>Docs</a>
-    </arc-link>
     <arc-theme-toggle icon-only size="md"></arc-theme-toggle>
-    <arc-icon-button href={REPO} name="github-logo" label="Source on GitHub" variant="ghost" size="md"></arc-icon-button>
-    <arc-button href="/#install" variant="primary" size="sm">Install</arc-button>
+    <arc-icon-button
+      class="gh-btn"
+      href={REPO}
+      name="github-logo"
+      label="Source on GitHub"
+      variant="ghost"
+      size="md"
+    ></arc-icon-button>
+    <arc-button class="install-btn" href="/#install" variant="primary" size="sm">Install</arc-button>
   </div>
 </arc-top-bar>
-
-{/* The phone menu: ARC's navigation menu opens its own slide-down panel (in
-    a portal on body) when the bar's menu button fires arc-mobile-menu-toggle.
-    It lives beside the bar only so its desktop pills never show beside the
-    site's own links: in a zero-size box they fold away (ARC hides them in a
-    narrow container), and only the phone panel is left. */}
-<div class="phone-nav">
-  <arc-navigation-menu>
-    {NAV.map((l) => <arc-nav-item href={l.href} active={l.on || undefined}>{l.label}</arc-nav-item>)}
-    <arc-nav-item href="/#install" variant="primary">Install</arc-nav-item>
-    <arc-nav-item href={REPO} variant="muted">Source on GitHub</arc-nav-item>
-  </arc-navigation-menu>
-</div>
 
 {/* The index rides as data and becomes the palette's items in the browser.
     As markup it was 166 links on every page, which a reader without script
@@ -163,8 +165,9 @@ const groups = await searchIndex();
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
-    color: inherit;
+    color: var(--text-primary);
     text-decoration: none;
+    border-radius: var(--radius-sm);
   }
   .lockup :global(.bar-mark) {
     display: block;
@@ -178,142 +181,123 @@ const groups = await searchIndex();
     line-height: var(--glyph-lh);
   }
 
-  .center {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-  }
-  .links {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-  }
-
-  /* A button that reads as a field: it opens the palette, it takes no text. */
-  .find {
-    display: flex;
-    align-items: center;
-    gap: 0.625rem;
-    width: clamp(14rem, 23vw, 22rem);
-    height: 2.5rem;
-    padding: 0 0.5rem 0 0.875rem;
-    border-radius: var(--radius-md);
-    border: 1px solid color-mix(in oklab, var(--text-primary) 12%, transparent);
-    background: color-mix(in oklab, var(--bg-base) 55%, transparent);
-    backdrop-filter: blur(12px);
-    color: var(--text-muted);
-    font: inherit;
-    font-size: var(--text-sm);
-    cursor: pointer;
-    transition:
-      border-color 0.2s var(--ease-out),
-      color 0.2s var(--ease-out);
-  }
-  .find:hover {
-    border-color: color-mix(in oklab, var(--accent-primary) 45%, transparent);
-    color: var(--text-secondary);
-  }
-  .find:focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 2px;
-  }
-  .find-text {
-    flex: 1;
-    text-align: left;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  /* small and quiet: a hint, not a second button */
-  .find-key {
-    flex: none;
-    font-size: var(--text-xs);
-  }
-
   .actions {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
   }
-  /* the two icons, then a step, then Install */
-  .actions arc-button {
-    display: inline-block;
-    margin-left: var(--space-md);
+
+  /* A pill search button sized to match the 36px icon buttons and sm Install
+     button beside it. Opens the command palette on click or Ctrl K / '/'. */
+  .find {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    height: 2.25rem;
+    padding: 0 0.375rem 0 0.75rem;
+    margin-right: var(--space-xs);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--border-default);
+    background: color-mix(in oklab, var(--bg-surface) 68%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--text-muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease-out),
+      background 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out),
+      transform 120ms var(--ease-out);
   }
+  .find:hover {
+    border-color: var(--border-bright);
+    background: color-mix(in oklab, var(--text-primary) 7%, var(--bg-surface));
+    color: var(--text-primary);
+    box-shadow: var(--glow-sm);
+  }
+  .find:active {
+    transform: scale(0.97);
+  }
+  .find:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+    box-shadow: var(--focus-glow);
+  }
+  .find-text {
+    padding-right: 0.25rem;
+  }
+  .find-key {
+    flex: none;
+  }
+  .find-key::part(kbd) {
+    font-size: 0.6875rem;
+    padding: 2px 7px;
+    border-radius: var(--radius-full);
+    border-color: var(--border-subtle);
+    border-bottom-width: 1px;
+    background: color-mix(in oklab, var(--text-primary) 6%, transparent);
+    color: var(--text-muted);
+  }
+
+  .install-btn {
+    display: inline-flex;
+    margin-left: var(--space-sm);
+  }
+
   /* A single-mode theme pins the page's mode (scripts/sitetheme.ts), so
      the toggle has nothing to offer. Hidden, not removed: it keeps its slot. */
   :global(:root[data-mode-pinned]) .actions arc-theme-toggle {
     visibility: hidden;
   }
 
-  .docs-compact {
-    display: none;
-    margin-right: var(--space-sm);
-  }
-  /* narrower: the links fold into a single Docs link on the right (the
-     docs sidebar and the footer carry the rest), the field shrinks */
-  @media (max-width: 64rem) {
-    .links {
-      display: none;
-    }
-    .docs-compact {
-      display: inline;
-    }
+  /* Below 1184px, fold Search into a 36px circular ghost icon button matching
+     the theme toggle and GitHub button, so all five centered nav pills stay
+     above arc-navigation-menu's 480px container threshold down to 901px. */
+  @media (max-width: 74rem) {
     .find {
-      width: 15rem;
-    }
-  }
-  /* then to its icon alone */
-  @media (max-width: 48rem) {
-    .find {
-      width: 2.5rem;
+      width: 2.25rem;
+      height: 2.25rem;
       padding: 0;
+      margin-right: 0;
       justify-content: center;
+      border-color: transparent;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .find:hover {
+      border-color: transparent;
+      background: color-mix(in oklab, var(--text-primary) 8%, transparent);
+      color: var(--text-primary);
+      box-shadow: var(--glow-sm);
+    }
+    .find:active {
+      transform: scale(0.93);
     }
     .find-text,
     .find-key {
       display: none;
     }
   }
-  .phone-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-  }
-  /* where ARC shows the menu button (900px), Docs lives in the menu */
-  @media (max-width: 900px) {
-    .docs-compact {
-      display: none !important;
-    }
-  }
-  /* A phone: the mark and word on the left; search and the menu on the
-     right (mobile-center="end" puts the center slot beside the menu
-     button). Install, Docs and the source link are in the menu, light/dark
-     in the theme picker. */
+
+  /* On phones, keep the mark, Search, Install, and the menu button; theme
+     switching is in the ThemePicker button and source is in the footer. */
   @media (max-width: 30rem) {
-    .actions arc-icon-button,
     .actions arc-theme-toggle,
-    .actions arc-button {
+    .actions .gh-btn {
       display: none;
     }
-    /* everything in it is hidden, so the box goes too: ARC only learns it is
-       empty by measuring after hydration, and without script it kept the
-       row's gap and pushed the search button 16px left */
-    .bar::part(actions) {
-      display: none;
-    }
-    .find {
-      width: 2.25rem;
-      height: 2.25rem;
-      border-color: transparent;
-      background: transparent;
-      backdrop-filter: none;
-      color: var(--text-secondary);
+    .install-btn {
+      margin-left: var(--space-xs);
     }
   }
-  /* the narrowest phones: the mark alone, so the row still fits */
+
+  /* The narrowest phones: the mark alone so Search, Install, and menu fit. */
   @media (max-width: 24rem) {
     .word {
       display: none;

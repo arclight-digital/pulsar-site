@@ -49,7 +49,7 @@ body {
   color: var(--bg-deep);
 }
 
-a {
+a:not(arc-link > a):not(arc-button > a):not(arc-icon-button > a) {
   color: var(--accent-primary);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
