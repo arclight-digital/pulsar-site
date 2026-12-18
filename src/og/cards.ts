@@ -88,6 +88,14 @@ export const CARDS: Card[] = [
   {
     slug: 'privacy',
     path: '/privacy',
+    headline: 'getpulsar.dev privacy policy',
+    sub: 'No analytics, cookies, or third-party scripts. Theme choices stay in your browser.',
+    alt: 'The Pulsar logo, the heading "getpulsar.dev privacy policy", and the command curl -I https://getpulsar.dev.',
+    visual: { kind: 'terminal', line: { cmd: 'curl -I https://getpulsar.dev', note: 'Static site, zero analytics' } },
+  },
+  {
+    slug: 'agents-privacy',
+    path: '/agents/privacy',
     headline: 'Pulsar Agents privacy policy',
     sub: 'No accounts, telemetry, or servers. SSH keys and settings stay on your device.',
     alt: 'The Pulsar logo, the heading "Pulsar Agents privacy policy", and the command pulsar machine pair.',

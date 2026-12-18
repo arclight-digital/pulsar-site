@@ -36,8 +36,15 @@ export async function searchIndex(): Promise<SearchGroup[]> {
       icon: 'device-mobile',
     },
     {
-      label: 'Pulsar Agents privacy policy',
+      label: 'Privacy policy (getpulsar.dev)',
       href: '/privacy',
+      description: 'Static site on Cloudflare with no analytics, cookies, or third-party scripts.',
+      keywords: 'privacy policy website getpulsar cloudflare cookies analytics localstorage',
+      icon: 'shield-check',
+    },
+    {
+      label: 'Pulsar Agents privacy policy',
+      href: '/agents/privacy',
       description: 'No data collection, telemetry, or servers. SSH keys stay on your device.',
       keywords: 'privacy policy mobile app ios ipados android keychain keystore ssh permissions',
       icon: 'shield-check',

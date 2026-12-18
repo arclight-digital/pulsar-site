@@ -28,7 +28,7 @@ const onDocs = path === '/docs' || path.startsWith('/docs/');
 // sidebar does), so the bar never links to a page that is not there yet.
 const hasReleases = (await getCollection('docs')).some((d) => d.id === 'releases');
 const NAV = [
-  { label: 'Agents', href: '/agents', on: path === '/agents' },
+  { label: 'Agents', href: '/agents', on: path === '/agents' || path.startsWith('/agents/') },
   { label: 'Docs', href: '/docs', on: onDocs && path !== '/docs/themes' && path !== '/docs/releases' },
   { label: 'Themes', href: '/docs/themes', on: path === '/docs/themes' },
   ...(hasReleases ? [{ label: 'Releases', href: '/docs/releases', on: path === '/docs/releases' }] : []),

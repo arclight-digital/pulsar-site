@@ -1,12 +1,12 @@
 ---
-// /privacy: Privacy policy for the Pulsar Agents mobile companion app
-// (digital.arclight.pulsar.agents) on iOS, iPadOS, and Android.
+// /privacy: Privacy policy for the getpulsar.dev website (Arclight Digital LLC).
+// The Pulsar Agents mobile app has its own policy at /agents/privacy.
 import Base from '../layouts/Base.astro';
 import BlogSky from '../components/BlogSky.astro';
-import { APP_ID, ORG_ID, REPO } from '../data/site';
+import { APP_ID, BEACON, ORG_ID, REPO } from '../data/site';
 
 const DESCRIPTION =
-  'Privacy policy for the Pulsar Agents app on iOS, iPadOS, and Android: no data collection, no telemetry, no Arclight servers, and on-device SSH keys.';
+  'Privacy policy for getpulsar.dev: static site on Cloudflare with no analytics, no cookies, browser-local theme preferences, and no tracking.';
 
 const UPDATED = 'December 18, 2026';
 const SUPPORT_EMAIL = 'support@arclight.build';
@@ -14,7 +14,7 @@ const SUPPORT_EMAIL = 'support@arclight.build';
 const JSONLD = [
   {
     '@type': 'WebPage',
-    name: 'Pulsar Agents privacy policy',
+    name: 'getpulsar.dev privacy policy',
     description: DESCRIPTION,
     dateModified: '2026-12-18',
     about: { '@id': APP_ID },
@@ -25,8 +25,8 @@ const JSONLD = [
 ---
 
 <Base
-  title="Pulsar Agents privacy policy | Pulsar"
-  ogTitle="Pulsar Agents privacy policy"
+  title="getpulsar.dev privacy policy | Pulsar"
+  ogTitle="getpulsar.dev privacy policy"
   description={DESCRIPTION}
   path="/privacy"
   crumb="Privacy policy"
@@ -38,103 +38,105 @@ const JSONLD = [
       <div class="col">
         <header class="head">
           <p class="eyebrow">Privacy policy</p>
-          <h1>Pulsar Agents mobile app</h1>
+          <h1>getpulsar.dev</h1>
           <p class="lede">
-            Pulsar Agents for iOS, iPadOS, and Android connects straight to your own Pulsar
-            computers over SSH. Arclight Digital LLC collects no data from the app.
+            This policy covers the Pulsar website at <code>getpulsar.dev</code>. The site runs no
+            analytics, sets no cookies, and loads no third-party scripts. For the mobile companion
+            app, see the <a href="/agents/privacy">Pulsar Agents app privacy policy</a>.
           </p>
         </header>
 
         <arc-card padding="lg" class="summary">
           <arc-description-list layout="horizontal" class="facts">
-            <arc-description-item term="App">Pulsar Agents</arc-description-item>
-            <arc-description-item term="App ID"><span class="mono">digital.arclight.pulsar.agents</span></arc-description-item>
-            <arc-description-item term="Platforms">iOS, iPadOS, and Android</arc-description-item>
+            <arc-description-item term="Site"><span class="mono">getpulsar.dev</span></arc-description-item>
             <arc-description-item term="Publisher">Arclight Digital LLC</arc-description-item>
-            <arc-description-item term="Data collected">None</arc-description-item>
+            <arc-description-item term="Analytics &amp; cookies">None</arc-description-item>
+            <arc-description-item term="Third-party scripts">None</arc-description-item>
+            <arc-description-item term="Mobile app policy"><a href="/agents/privacy">/agents/privacy</a></arc-description-item>
             <arc-description-item term="Updated"><time datetime="2026-12-18">{UPDATED}</time></arc-description-item>
           </arc-description-list>
         </arc-card>
 
         <article class="prose">
           <section id="collection" aria-labelledby="collection-h">
-            <h2 id="collection-h">What the app collects</h2>
+            <h2 id="collection-h">What the site collects</h2>
             <p>
-              Pulsar Agents collects no personal information, usage analytics, telemetry, crash
-              reports, advertising identifiers, or diagnostics.
+              <code>getpulsar.dev</code> collects no personal information, usage analytics, or
+              behavioral telemetry. There are no user accounts, login forms, ad networks, or
+              tracking cookies.
             </p>
             <p>
-              The app requires no account, runs no third-party analytics, crash-reporting, or
-              advertising SDKs, and sends no data to Arclight Digital LLC or any third party.
+              Fonts, icons, images, and scripts are served from <code>getpulsar.dev</code> itself.
+              The site's <code>Content-Security-Policy</code> header (inspectable with{' '}
+              <code>curl -I https://getpulsar.dev</code>) restricts scripts, fonts, and images to
+              the site's own origin.
             </p>
           </section>
 
           <section id="storage" aria-labelledby="storage-h">
-            <h2 id="storage-h">What stays on your device</h2>
+            <h2 id="storage-h">What stays in your browser</h2>
             <p>
-              When you pair a Pulsar machine, the app generates an Ed25519 SSH keypair on the
-              device. The private key stays on the device inside iOS Keychain (on iOS and iPadOS)
-              or Android Keystore (on Android) via <code>flutter_secure_storage</code> and is never
-              transmitted.
+              When you switch light or dark mode, preview one of the 24 OS themes, or pick a
+              wallpaper look, your browser stores those choices locally so they apply before first
+              paint on the next page:
             </p>
-            <p>
-              Paired machine entries (label, hostname, port, username, and pinned SSH host key) and
-              interface preferences (appearance, terminal font size, and sidebar or rail layout)
-              stay on the device in <code>UserDefaults</code> (on iOS and iPadOS) or{' '}
-              <code>SharedPreferences</code> (on Android).
-            </p>
-            <p>
-              Removing a paired machine deletes its local record and key entry. Uninstalling the
-              app deletes all locally stored data.
+            <arc-description-list layout="horizontal" class="perms">
+              <arc-description-item term="localStorage">
+                <code>arc-theme</code> (light, dark, or auto mode),{' '}
+                <code>pulsar-site-theme*</code> (active preview theme and generated CSS tokens),
+                and <code>pulsar-look</code> (selected hero shader look).
+              </arc-description-item>
+              <arc-description-item term="sessionStorage">
+                <code>pulsar-theme-told</code>, a single flag so the theme-preview toast shows once
+                per browser tab.
+              </arc-description-item>
+            </arc-description-list>
+            <p class="after-list">
+              None of these browser values is transmitted to a server. Clearing site data in your
+              browser removes all of them.
             </p>
           </section>
 
           <section id="network" aria-labelledby="network-h">
-            <h2 id="network-h">Network connections</h2>
+            <h2 id="network-h">Network requests and hosting</h2>
             <p>
-              Pulsar Agents opens direct SSH connections only to the Pulsar machines you explicitly
-              pair or enter, over your local network or Tailscale. No terminal output, diffs,
-              messages, keys, or connection metadata pass through Arclight Digital LLC servers or
-              any relay service.
+              Pages that display nightly build status send one read-only request to{' '}
+              <code>{BEACON}/v1/status</code> (operated by Arclight Digital LLC) to check whether
+              last night's build completed. That request sends no cookies or user identifiers.
+            </p>
+            <p>
+              <code>getpulsar.dev</code> is served as static files by Cloudflare Workers. Weekly
+              ISO downloads are served from Cloudflare R2 at{' '}
+              <code>lighthouse.arclight.digital</code>, and OS container images are hosted on
+              GitHub Container Registry (<code>ghcr.io</code>). Those infrastructure providers
+              process standard HTTP request metadata (such as IP address, requested URL, and user
+              agent) to deliver files and protect against abuse.
             </p>
           </section>
 
-          <section id="permissions" aria-labelledby="permissions-h">
-            <h2 id="permissions-h">Device permissions</h2>
-            <arc-description-list layout="horizontal" class="perms">
-              <arc-description-item term="Camera">
-                Used locally via <code>mobile_scanner</code> only to scan{' '}
-                <code>pulsar-pair://v1</code> QR codes shown by <code>pulsar machine pair</code> or
-                the desktop Agents app. No photos or video are saved or transmitted.
-              </arc-description-item>
-              <arc-description-item term="Local network">
-                Requested on iOS and iPadOS only so the app can reach your paired Pulsar machines
-                over SSH on your local network.
-              </arc-description-item>
-            </arc-description-list>
-          </section>
-
-          <section id="children" aria-labelledby="children-h">
-            <h2 id="children-h">Children's privacy</h2>
+          <section id="mobile-app" aria-labelledby="mobile-app-h">
+            <h2 id="mobile-app-h">Pulsar Agents mobile app</h2>
             <p>
-              Because Pulsar Agents collects no personal data from anyone, it does not knowingly
-              collect personal information from children.
+              The Pulsar Agents mobile companion app for iOS, iPadOS, and Android{' '}
+              (<code>digital.arclight.pulsar.agents</code>) has a dedicated privacy policy covering
+              on-device SSH keys, local preferences, direct SSH connections, and camera and local
+              network permissions:{' '}
+              <a href="/agents/privacy">Pulsar Agents mobile app privacy policy</a>.
             </p>
           </section>
 
           <section id="changes" aria-labelledby="changes-h">
             <h2 id="changes-h">Changes to this policy</h2>
             <p>
-              If a future release of Pulsar Agents changes how data is handled, this page will be
-              updated before that release ships and the date at the top will change.
+              If <code>getpulsar.dev</code> changes how visitor data is handled, this page will be
+              updated with the new date shown at the top.
             </p>
           </section>
 
           <section id="contact" aria-labelledby="contact-h">
             <h2 id="contact-h">Contact</h2>
             <p>
-              For privacy questions or support regarding Pulsar Agents{' '}
-              (<code>digital.arclight.pulsar.agents</code>), email{' '}
+              For privacy questions about <code>getpulsar.dev</code>, email{' '}
               <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> or{' '}
               <a href={`${REPO}/issues`}>open an issue on GitHub</a>.
             </p>
@@ -142,8 +144,9 @@ const JSONLD = [
         </article>
 
         <p class="end-links">
+          <a href="/agents/privacy">Pulsar Agents app privacy policy</a> ·{' '}
           <a href="/agents">Pulsar Agents</a> ·{' '}
-          <a href="/docs/agents">Coding agents docs</a> ·{' '}
+          <a href="/docs">Docs</a> ·{' '}
           <a href={`${REPO}/issues`}>GitHub issues</a>
         </p>
       </div>
@@ -207,6 +210,9 @@ const JSONLD = [
   }
   .prose p {
     color: var(--text-secondary);
+  }
+  .prose .after-list {
+    margin-top: var(--space-md);
   }
   .prose p:last-child {
     margin-bottom: 0;
