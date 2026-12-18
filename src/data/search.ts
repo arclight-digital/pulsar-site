@@ -49,6 +49,13 @@ export async function searchIndex(): Promise<SearchGroup[]> {
       keywords: 'privacy policy mobile app ios ipados android keychain keystore ssh permissions',
       icon: 'shield-check',
     },
+    {
+      label: 'Pulsar Agents terms of service',
+      href: '/agents/terms',
+      description: 'Free, MIT-licensed, direct SSH to your own machines, provided as is.',
+      keywords: 'terms of service legal tos license mit mobile app ios ipados android',
+      icon: 'file-text',
+    },
   ];
   const sections: SearchItem[] = [];
   for (const group of DOCS_NAV) {

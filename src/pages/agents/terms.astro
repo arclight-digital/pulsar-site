@@ -1,0 +1,250 @@
+---
+// /agents/terms: Terms of service for the Pulsar Agents mobile companion app
+// (digital.arclight.pulsar.agents) on iOS, iPadOS, and Android.
+import Base from '../../layouts/Base.astro';
+import BlogSky from '../../components/BlogSky.astro';
+import { APP_ID, ORG_ID, REPO } from '../../data/site';
+
+const DESCRIPTION =
+  'Terms of service for the Pulsar Agents app on iOS, iPadOS, and Android: free, MIT-licensed, direct SSH to your own machines, provided as is.';
+
+const UPDATED = 'December 18, 2026';
+const SUPPORT_EMAIL = 'support@arclight.build';
+
+const JSONLD = [
+  {
+    '@type': 'WebPage',
+    name: 'Pulsar Agents terms of service',
+    description: DESCRIPTION,
+    dateModified: '2026-12-18',
+    about: { '@id': APP_ID },
+    publisher: { '@id': ORG_ID },
+    url: new URL('/agents/terms', Astro.site).href,
+  },
+];
+---
+
+<Base
+  title="Pulsar Agents terms of service | Pulsar"
+  ogTitle="Pulsar Agents terms of service"
+  description={DESCRIPTION}
+  path="/agents/terms"
+  crumb="Pulsar Agents terms of service"
+  jsonLd={JSONLD}
+>
+  <main id="main" class="terms-page">
+    <BlogSky />
+    <arc-container size="lg">
+      <div class="col">
+        <header class="head">
+          <p class="eyebrow">Terms of service</p>
+          <h1>Pulsar Agents mobile app</h1>
+          <p class="lede">
+            These terms cover your use of the Pulsar Agents app for iOS, iPadOS, and Android,
+            published by Arclight Digital LLC. For how data is handled, see the{' '}
+            <a href="/agents/privacy">Pulsar Agents app privacy policy</a>.
+          </p>
+        </header>
+
+        <arc-card padding="lg" class="summary">
+          <arc-description-list layout="horizontal" class="facts">
+            <arc-description-item term="App">Pulsar Agents</arc-description-item>
+            <arc-description-item term="App ID"><span class="mono">digital.arclight.pulsar.agents</span></arc-description-item>
+            <arc-description-item term="Platforms">iOS, iPadOS, and Android</arc-description-item>
+            <arc-description-item term="Publisher">Arclight Digital LLC</arc-description-item>
+            <arc-description-item term="License"><a href={`${REPO}/blob/main/LICENSE`}>MIT License</a></arc-description-item>
+            <arc-description-item term="Updated"><time datetime="2026-12-18">{UPDATED}</time></arc-description-item>
+          </arc-description-list>
+        </arc-card>
+
+        <article class="prose">
+          <section id="agreement" aria-labelledby="agreement-h">
+            <h2 id="agreement-h">Agreement</h2>
+            <p>
+              By downloading or using Pulsar Agents (<code>digital.arclight.pulsar.agents</code>),
+              you agree to these terms. If you do not agree, do not use the app.
+            </p>
+          </section>
+
+          <section id="license" aria-labelledby="license-h">
+            <h2 id="license-h">Free software and license</h2>
+            <p>
+              Pulsar Agents is free to download and use. There are no Arclight accounts,
+              subscriptions, in-app purchases, or ads.
+            </p>
+            <p>
+              Pulsar and Pulsar Agents are open source under the{' '}
+              <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a>. Source code obtained from the
+              repository is governed by the MIT License.
+            </p>
+          </section>
+
+          <section id="responsibility" aria-labelledby="responsibility-h">
+            <h2 id="responsibility-h">Your machines and responsibility</h2>
+            <p>
+              Pulsar Agents connects directly over SSH to Pulsar Linux machines that you explicitly
+              pair or enter, and includes an offline Demo mode. Arclight Digital LLC operates no
+              backend servers or relay services for the app.
+            </p>
+            <p>
+              You are solely responsible for the computers you connect to, your SSH keys and
+              credentials, your network configuration, and every command, file edit, git operation,
+              or coding-agent action run on your hosts. Keep backups of your files.
+            </p>
+          </section>
+
+          <section id="stores" aria-labelledby="stores-h">
+            <h2 id="stores-h">App stores</h2>
+            <p>
+              Pulsar Agents is distributed through the Apple App Store and Google Play. The
+              applicable store terms of Apple Inc. or Google LLC also apply to copies downloaded
+              from those stores.
+            </p>
+            <p>
+              Apple and Google have no obligation to provide maintenance, support, or warranty
+              services for Pulsar Agents. Support questions and claims belong to Arclight Digital
+              LLC.
+            </p>
+          </section>
+
+          <section id="privacy" aria-labelledby="privacy-h">
+            <h2 id="privacy-h">Privacy</h2>
+            <p>
+              Pulsar Agents collects no personal data, usage analytics, or telemetry. See the{' '}
+              <a href="/agents/privacy">Pulsar Agents app privacy policy</a> for details on
+              on-device key storage, local preferences, and device permissions.
+            </p>
+          </section>
+
+          <section id="warranty" aria-labelledby="warranty-h">
+            <h2 id="warranty-h">No warranty</h2>
+            <p>
+              Consistent with the MIT License, Pulsar Agents is provided "as is", without warranty
+              of any kind, express or implied, including implied warranties of merchantability,
+              fitness for a particular purpose, and noninfringement.
+            </p>
+          </section>
+
+          <section id="liability" aria-labelledby="liability-h">
+            <h2 id="liability-h">Limitation of liability</h2>
+            <p>
+              To the maximum extent permitted by applicable law and consistent with the MIT
+              License, Arclight Digital LLC is not liable for any claim, damages, data loss, or
+              other liability arising from your use of Pulsar Agents, including commands or
+              coding-agent actions executed over SSH on your machines.
+            </p>
+          </section>
+
+          <section id="changes" aria-labelledby="changes-h">
+            <h2 id="changes-h">Changes to these terms</h2>
+            <p>
+              Arclight Digital LLC may update these terms as the app changes. Updates appear on
+              this page with the new date at the top. Continuing to use the app after an update
+              means you accept the updated terms.
+            </p>
+          </section>
+
+          <section id="contact" aria-labelledby="contact-h">
+            <h2 id="contact-h">Contact</h2>
+            <p>
+              For legal or support questions regarding Pulsar Agents{' '}
+              (<code>digital.arclight.pulsar.agents</code>), email{' '}
+              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> or{' '}
+              <a href={`${REPO}/issues`}>open an issue on GitHub</a>.
+            </p>
+          </section>
+        </article>
+
+        <p class="end-links">
+          <a href="/agents">Pulsar Agents</a> ·{' '}
+          <a href="/agents/privacy">App privacy policy</a> ·{' '}
+          <a href="/privacy">Website privacy policy</a> ·{' '}
+          <a href={`${REPO}/blob/main/LICENSE`}>MIT License</a> ·{' '}
+          <a href={`${REPO}/issues`}>GitHub issues</a>
+        </p>
+      </div>
+    </arc-container>
+  </main>
+</Base>
+
+<style>
+  .terms-page {
+    position: relative;
+    padding-top: var(--space-4xl);
+  }
+  .terms-page > arc-container {
+    position: relative;
+  }
+  .col {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .head {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+  .eyebrow {
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-label);
+    font-weight: var(--label-weight);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-spacing);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .head h1 {
+    font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--space-md);
+  }
+  .head .lede {
+    margin: 0;
+  }
+
+  .summary {
+    display: block;
+    margin-bottom: var(--space-2xl);
+  }
+  .facts arc-description-item {
+    padding: var(--space-xs) 0;
+  }
+
+  .prose section + section {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .prose h2 {
+    font-size: var(--text-xl);
+    margin: 0 0 var(--space-md);
+  }
+  .prose p {
+    color: var(--text-secondary);
+  }
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .end-links {
+    margin: var(--space-2xl) 0 0;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .end-links a {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .end-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 40rem) {
+    .head {
+      padding-top: var(--space-lg);
+    }
+  }
+</style>

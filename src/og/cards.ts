@@ -102,6 +102,14 @@ export const CARDS: Card[] = [
     visual: { kind: 'terminal', line: { cmd: 'pulsar machine pair', note: 'Direct SSH over LAN or Tailscale' } },
   },
   {
+    slug: 'agents-terms',
+    path: '/agents/terms',
+    headline: 'Pulsar Agents terms of service',
+    sub: 'Free, MIT-licensed, direct SSH to your own machines, provided as is.',
+    alt: 'The Pulsar logo, the heading "Pulsar Agents terms of service", and the command pulsar machine pair.',
+    visual: { kind: 'terminal', line: { cmd: 'pulsar machine pair', note: 'MIT-licensed · Arclight Digital LLC' } },
+  },
+  {
     slug: 'install',
     path: '/docs/install',
     headline: 'Install Pulsar',
