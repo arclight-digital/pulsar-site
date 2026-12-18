@@ -86,6 +86,14 @@ export const CARDS: Card[] = [
     visual: { kind: 'shot', file: 'agents-app.webp', width: 1800, height: 1133 },
   },
   {
+    slug: 'privacy',
+    path: '/privacy',
+    headline: 'Pulsar Agents privacy policy',
+    sub: 'No accounts, telemetry, or servers. SSH keys and settings stay on your device.',
+    alt: 'The Pulsar logo, the heading "Pulsar Agents privacy policy", and the command pulsar machine pair.',
+    visual: { kind: 'terminal', line: { cmd: 'pulsar machine pair', note: 'Direct SSH over LAN or Tailscale' } },
+  },
+  {
     slug: 'install',
     path: '/docs/install',
     headline: 'Install Pulsar',

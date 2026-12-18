@@ -1,0 +1,235 @@
+---
+// /privacy: Privacy policy for the Pulsar Agents mobile companion app
+// (digital.arclight.pulsar.agents) on iOS, iPadOS, and Android.
+import Base from '../layouts/Base.astro';
+import BlogSky from '../components/BlogSky.astro';
+import { APP_ID, ORG_ID, REPO } from '../data/site';
+
+const DESCRIPTION =
+  'Privacy policy for the Pulsar Agents app on iOS, iPadOS, and Android: no data collection, no telemetry, no Arclight servers, and on-device SSH keys.';
+
+const UPDATED = 'December 18, 2026';
+const SUPPORT_EMAIL = 'support@arclight.build';
+
+const JSONLD = [
+  {
+    '@type': 'WebPage',
+    name: 'Pulsar Agents privacy policy',
+    description: DESCRIPTION,
+    dateModified: '2026-12-18',
+    about: { '@id': APP_ID },
+    publisher: { '@id': ORG_ID },
+    url: new URL('/privacy', Astro.site).href,
+  },
+];
+---
+
+<Base
+  title="Pulsar Agents privacy policy | Pulsar"
+  ogTitle="Pulsar Agents privacy policy"
+  description={DESCRIPTION}
+  path="/privacy"
+  crumb="Privacy policy"
+  jsonLd={JSONLD}
+>
+  <main id="main" class="privacy-page">
+    <BlogSky />
+    <arc-container size="lg">
+      <div class="col">
+        <header class="head">
+          <p class="eyebrow">Privacy policy</p>
+          <h1>Pulsar Agents mobile app</h1>
+          <p class="lede">
+            Pulsar Agents for iOS, iPadOS, and Android connects straight to your own Pulsar
+            computers over SSH. Arclight Digital LLC collects no data from the app.
+          </p>
+        </header>
+
+        <arc-card padding="lg" class="summary">
+          <arc-description-list layout="horizontal" class="facts">
+            <arc-description-item term="App">Pulsar Agents</arc-description-item>
+            <arc-description-item term="App ID"><span class="mono">digital.arclight.pulsar.agents</span></arc-description-item>
+            <arc-description-item term="Platforms">iOS, iPadOS, and Android</arc-description-item>
+            <arc-description-item term="Publisher">Arclight Digital LLC</arc-description-item>
+            <arc-description-item term="Data collected">None</arc-description-item>
+            <arc-description-item term="Updated"><time datetime="2026-12-18">{UPDATED}</time></arc-description-item>
+          </arc-description-list>
+        </arc-card>
+
+        <article class="prose">
+          <section id="collection" aria-labelledby="collection-h">
+            <h2 id="collection-h">What the app collects</h2>
+            <p>
+              Pulsar Agents collects no personal information, usage analytics, telemetry, crash
+              reports, advertising identifiers, or diagnostics.
+            </p>
+            <p>
+              The app requires no account, runs no third-party analytics, crash-reporting, or
+              advertising SDKs, and sends no data to Arclight Digital LLC or any third party.
+            </p>
+          </section>
+
+          <section id="storage" aria-labelledby="storage-h">
+            <h2 id="storage-h">What stays on your device</h2>
+            <p>
+              When you pair a Pulsar machine, the app generates an Ed25519 SSH keypair on the
+              device. The private key stays on the device inside iOS Keychain (on iOS and iPadOS)
+              or Android Keystore (on Android) via <code>flutter_secure_storage</code> and is never
+              transmitted.
+            </p>
+            <p>
+              Paired machine entries (label, hostname, port, username, and pinned SSH host key) and
+              interface preferences (appearance, terminal font size, and sidebar or rail layout)
+              stay on the device in <code>UserDefaults</code> (on iOS and iPadOS) or{' '}
+              <code>SharedPreferences</code> (on Android).
+            </p>
+            <p>
+              Removing a paired machine deletes its local record and key entry. Uninstalling the
+              app deletes all locally stored data.
+            </p>
+          </section>
+
+          <section id="network" aria-labelledby="network-h">
+            <h2 id="network-h">Network connections</h2>
+            <p>
+              Pulsar Agents opens direct SSH connections only to the Pulsar machines you explicitly
+              pair or enter, over your local network or Tailscale. No terminal output, diffs,
+              messages, keys, or connection metadata pass through Arclight Digital LLC servers or
+              any relay service.
+            </p>
+          </section>
+
+          <section id="permissions" aria-labelledby="permissions-h">
+            <h2 id="permissions-h">Device permissions</h2>
+            <arc-description-list layout="horizontal" class="perms">
+              <arc-description-item term="Camera">
+                Used locally via <code>mobile_scanner</code> only to scan{' '}
+                <code>pulsar-pair://v1</code> QR codes shown by <code>pulsar machine pair</code> or
+                the desktop Agents app. No photos or video are saved or transmitted.
+              </arc-description-item>
+              <arc-description-item term="Local network">
+                Requested on iOS and iPadOS only so the app can reach your paired Pulsar machines
+                over SSH on your local network.
+              </arc-description-item>
+            </arc-description-list>
+          </section>
+
+          <section id="children" aria-labelledby="children-h">
+            <h2 id="children-h">Children's privacy</h2>
+            <p>
+              Because Pulsar Agents collects no personal data from anyone, it does not knowingly
+              collect personal information from children.
+            </p>
+          </section>
+
+          <section id="changes" aria-labelledby="changes-h">
+            <h2 id="changes-h">Changes to this policy</h2>
+            <p>
+              If a future release of Pulsar Agents changes how data is handled, this page will be
+              updated before that release ships and the date at the top will change.
+            </p>
+          </section>
+
+          <section id="contact" aria-labelledby="contact-h">
+            <h2 id="contact-h">Contact</h2>
+            <p>
+              For privacy questions or support regarding Pulsar Agents{' '}
+              (<code>digital.arclight.pulsar.agents</code>), email{' '}
+              <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> or{' '}
+              <a href={`${REPO}/issues`}>open an issue on GitHub</a>.
+            </p>
+          </section>
+        </article>
+
+        <p class="end-links">
+          <a href="/agents">Pulsar Agents</a> ·{' '}
+          <a href="/docs/agents">Coding agents docs</a> ·{' '}
+          <a href={`${REPO}/issues`}>GitHub issues</a>
+        </p>
+      </div>
+    </arc-container>
+  </main>
+</Base>
+
+<style>
+  .privacy-page {
+    position: relative;
+    padding-top: var(--space-4xl);
+  }
+  .privacy-page > arc-container {
+    position: relative;
+  }
+  .col {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-bottom: var(--space-3xl);
+  }
+
+  .head {
+    padding: var(--space-2xl) 0 var(--space-xl);
+  }
+  .eyebrow {
+    margin: 0 0 var(--space-sm);
+    font-family: var(--font-label);
+    font-weight: var(--label-weight);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-spacing);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .head h1 {
+    font-size: clamp(2.1rem, 4.8vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    margin: 0 0 var(--space-md);
+  }
+  .head .lede {
+    margin: 0;
+  }
+
+  .summary {
+    display: block;
+    margin-bottom: var(--space-2xl);
+  }
+  .facts arc-description-item,
+  .perms arc-description-item {
+    padding: var(--space-xs) 0;
+  }
+
+  .prose section + section {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .prose h2 {
+    font-size: var(--text-xl);
+    margin: 0 0 var(--space-md);
+  }
+  .prose p {
+    color: var(--text-secondary);
+  }
+  .prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .end-links {
+    margin: var(--space-2xl) 0 0;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .end-links a {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .end-links a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 40rem) {
+    .head {
+      padding-top: var(--space-lg);
+    }
+  }
+</style>

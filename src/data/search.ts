@@ -35,6 +35,13 @@ export async function searchIndex(): Promise<SearchGroup[]> {
       keywords: 'mobile app flutter ios android app store google play phone qr ssh coming soon',
       icon: 'device-mobile',
     },
+    {
+      label: 'Pulsar Agents privacy policy',
+      href: '/privacy',
+      description: 'No data collection, telemetry, or servers. SSH keys stay on your device.',
+      keywords: 'privacy policy mobile app ios ipados android keychain keystore ssh permissions',
+      icon: 'shield-check',
+    },
   ];
   const sections: SearchItem[] = [];
   for (const group of DOCS_NAV) {
