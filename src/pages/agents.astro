@@ -1,58 +1,75 @@
 ---
-// /agents: what Pulsar ships at the OS level for coding agents — a thin layer
-// over tmux, git refs, built-in MCP, inter-agent Inbox, and direct SSH to
-// other Pulsar machines and phones.
+// /agents: visual showcase of Pulsar Agents across desktop (GTK 4), tablet,
+// and phone (Flutter over direct SSH), built on plain tmux, git refs, local
+// MCP, and an inter-agent Inbox.
 import Base from '../layouts/Base.astro';
 import BlogSky from '../components/BlogSky.astro';
 import MobileStoreButtons from '../components/MobileStoreButtons.astro';
 import { APP_ID, ORG_ID, REPO } from '../data/site';
 
 const DESCRIPTION =
-  'Built-in MCP server, git-backed session undo, an Inbox between sessions, a GTK 4 app, and SSH phone pairing on Pulsar, all over plain tmux.';
+  'Built-in MCP, git snapshots, an inter-agent Inbox, a GTK 4 desktop app, and a Flutter phone and tablet app over plain tmux.';
 
 const STATES = [
-  { ui: 'Working', cli: 'running', tone: 'accent', desc: 'Agent is active' },
-  { ui: 'Your turn', cli: 'waiting', tone: 'success', desc: 'Turn finished, ready for input' },
-  { ui: 'Needs you', cli: 'waiting', tone: 'warning', desc: 'Waiting on approval or question' },
-  { ui: 'Stopped', cli: 'ended', tone: 'muted', desc: 'Exited, ready to Continue' },
+  { ui: 'Working', cli: 'running', tone: 'accent', desc: 'Agent active' },
+  { ui: 'Your turn', cli: 'waiting', tone: 'success', desc: 'Ready for input' },
+  { ui: 'Needs you', cli: 'waiting', tone: 'warning', desc: 'Approval or question' },
+  { ui: 'Stopped', cli: 'ended', tone: 'muted', desc: 'Ready to Continue' },
 ];
 
-const CLIENTS = [
-  { icon: 'app-window', name: 'Agents app', how: 'pulsar open agents', note: 'GTK 4 window' },
-  { icon: 'terminal-window', name: 'Any terminal', how: 'pulsar agent attach', note: 'Plain tmux' },
-  { icon: 'desktop', name: 'Other Pulsar PCs', how: 'pulsar machine', note: 'Direct SSH' },
-  { icon: 'device-mobile', name: 'iOS & Android', how: 'pulsar machine pair', note: 'Flutter · Direct SSH' },
+const PHONE_SHOTS = [
+  {
+    src: '/assets/agents/phone-sessions.webp',
+    title: 'Sessions',
+    note: 'Projects, triage pills, QR pair',
+    alt: 'Pulsar Agents phone app showing the Sessions list grouped by project, Demo machine and Pair buttons, triage pills, and Inbox count.',
+  },
+  {
+    src: '/assets/agents/phone-terminal.webp',
+    title: 'Terminal',
+    note: 'Live tmux and touch keys',
+    alt: 'Pulsar Agents phone app attached to a live Claude Opus 4 tmux session with a status bar and touch modifier keys.',
+  },
+  {
+    src: '/assets/agents/phone-changes.webp',
+    title: 'Changes',
+    note: 'Tap a line to comment or revert',
+    alt: 'Pulsar Agents phone app showing unified diffs in Changes with per-file revert icons and tap-a-line commenting.',
+  },
+  {
+    src: '/assets/agents/phone-inbox.webp',
+    title: 'Inbox',
+    note: 'Paste into prompt or reply',
+    alt: 'Pulsar Agents phone app showing inter-agent Inbox messages with Paste into prompt and Reply buttons.',
+  },
 ];
 
-const LAYER_PRIMS = [
+const PRIMS = [
   { cmd: 'tmux -L pulsar-agents', role: 'Dedicated session server' },
-  { cmd: 'refs/pulsar/*', role: 'Git start & turn snapshots' },
+  { cmd: 'refs/pulsar/*', role: 'Git start and turn snapshots' },
   { cmd: 'pulsar mcp', role: '22 local JSON OS tools' },
-  { cmd: 'messages.log', role: 'Session Inbox & rate cap' },
+  { cmd: 'pulsar machine', role: 'Direct SSH to hosts and phones' },
 ];
-
-const AGENT_RUNTIMES = ['Claude Code', 'Codex CLI', 'Antigravity CLI', 'opencode'];
 
 const MCP_READ: [string, string][] = [
-  ['doctor', 'Run all 17 health checks or one named check'],
-  ['status', 'List deployments, pins, and layered packages'],
-  ['manifest', 'Read image version, variant, kernel, and hardware'],
-  ['report', 'Build a redacted diagnosis report (or crash report)'],
-  ['crashes', 'List your crashes from this boot'],
-  ['update_check', 'Check whether a newer image is published'],
-  ['agent_status', 'Read guide path, installed agents, sandbox, and guard'],
-  ['theme_list, theme_current', 'List themes and read the active desktop theme'],
-  ['sessions, session_read', 'List sessions and read another terminal screen'],
-  ['inbox', 'List messages to and from a session'],
-  ['jobs, job_log', 'List background jobs and read job output'],
-  ['machines', 'List your other configured Pulsar machines'],
+  ['doctor', '17 health checks or one named check'],
+  ['status', 'Deployments, pins, and layered packages'],
+  ['manifest', 'Image version, variant, kernel, and hardware'],
+  ['report, crashes', 'Redacted diagnosis or this boot\'s crashes'],
+  ['update_check', 'Check whether a newer image is out'],
+  ['agent_status', 'Guide path, installed agents, sandbox, guard'],
+  ['theme_list, theme_current', 'Installed themes and active desktop theme'],
+  ['sessions, session_read', 'List sessions and read another terminal'],
+  ['inbox', 'Messages to and from a session'],
+  ['jobs, job_log', 'Background jobs and saved output'],
+  ['machines', 'Other configured Pulsar machines'],
 ];
 
 const MCP_WRITE: [string, string][] = [
   ['theme_set', 'Switch desktop theme (pulsar theme revert undoes it)'],
   ['session_message', 'Send a message or reply to another session'],
-  ['job_start, job_stop', 'Start or stop a long command in its own tmux'],
-  ['machine_run, machine_job', 'Start an agent or GPU job on another machine'],
+  ['job_start, job_stop', 'Start or stop a command in its own tmux'],
+  ['machine_run, machine_job', 'Start an agent or GPU job on another host'],
   ['machine_fetch', 'Fetch a remote session branch back locally'],
 ];
 
@@ -63,27 +80,10 @@ const WIRING: [string, string, string][] = [
   ['opencode', '~/.config/opencode/AGENTS.md', '~/.config/opencode/opencode.json'],
 ];
 
-const STATUS_OUT = [
-  '$ pulsar agent',
-  'guide    /usr/share/pulsar/AGENTS.md  (pulsar agent guide)',
-  'agent    claude    native',
-  'sandbox  off here (default)  (pulsar agent sandbox)',
-  'guard    off: layering and system Flatpak installs do not prompt',
-].join('\n');
-
-const LIST_OUT = [
-  '$ pulsar agent list',
-  'NAME      COMMAND   INSTALL                        STATE',
-  'claude    claude    npm @anthropic-ai/claude-code  -',
-  'codex     codex     npm @openai/codex              -',
-  'agy       agy       download antigravity.google    -',
-  'opencode  opencode  npm @opencode/cli              -',
-].join('\n');
-
-const ASK_CMDS = [
-  'pulsar agent add claude',
-  'pulsar agent ask --crash latest',
-  'pulsar agent ask why does the fan never stop',
+const PAIR_CMDS = [
+  'pulsar machine pair',
+  'pulsar machine pair --list',
+  'pulsar machine pair --revoke phone',
 ].join('\n');
 
 const DIFF_ORIGINAL = [
@@ -115,77 +115,24 @@ const SESSION_CMDS = [
   'pulsar agent undo work --redo',
 ].join('\n');
 
-const BOUNDARIES = [
-  {
-    icon: 'cube',
-    name: 'Sandbox',
-    state: 'Off by default',
-    body: 'Runs the agent in a rootless container limited to the project folder and $PULSAR_SCRATCH. Git config, hooks, and project agent configs stay read-only, and pushes go through a host gate that blocks force-pushes, deletes, and tags.',
-    note: 'Network stays open.',
-    cmd: 'pulsar agent sandbox on --here',
-  },
-  {
-    icon: 'shield-check',
-    name: 'Guard',
-    state: 'Off by default',
-    body: 'Makes package layering, deployment rollbacks, cleanup, and system Flatpak installs or removals prompt for your admin password. Regular OS updates stay ungated.',
-    note: 'Restorable with guard off.',
-    cmd: 'sudo pulsar agent guard on',
-  },
-  {
-    icon: 'cpu',
-    name: 'Local model',
-    state: 'Optional',
-    body: 'Starts llama.cpp in rootless Podman for opencode on 127.0.0.1:8080/v1 behind a local key. Uses CUDA on the NVIDIA image, Vulkan on /dev/dri, otherwise CPU.',
-    note: 'No cloud account needed.',
-    cmd: 'pulsar agent model on',
-  },
-];
-
 const MESSAGE_CMDS = [
   'pulsar agent send web "schema updated, re-run tests"',
   'pulsar agent inbox web',
   'pulsar job run --name check --notify api -- make check',
 ].join('\n');
 
-const MOBILE_FEATURES = [
-  {
-    icon: 'terminal-window',
-    text: 'Attach to the same tmux -L pulsar-agents sessions running on every paired Pulsar machine.',
-  },
-  {
-    icon: 'git-diff',
-    text: 'Inspect Changes diffs, revert a single file, or tap a line to send a path:line: comment.',
-  },
-  {
-    icon: 'tray',
-    text: 'Read inter-agent Inbox messages and paste them into an agent prompt away from your desk.',
-  },
-  {
-    icon: 'lock-key',
-    text: 'Connect directly over LAN, .local, or Tailscale with an SSH keypair created on the phone.',
-  },
-];
+const STATUS_OUT = [
+  '$ pulsar agent',
+  'guide    /usr/share/pulsar/AGENTS.md  (pulsar agent guide)',
+  'agent    claude    native',
+  'sandbox  off here (default)  (pulsar agent sandbox)',
+  'guard    off: layering and system Flatpak installs do not prompt',
+].join('\n');
 
-const PAIR_STEPS = [
-  {
-    title: 'Show a one-time QR code',
-    body: 'Run pulsar machine pair (or Agents > Preferences > Phones > Pair a Phone). The code lasts 10 minutes and carries a throwaway pairing key plus your LAN IP, .local hostname, and Tailscale address.',
-  },
-  {
-    title: 'Verify host key and register',
-    body: 'The phone checks your SSH host key, generates its own keypair whose private key stays on the device, and adds its public key over SSH.',
-  },
-  {
-    title: 'Work directly over SSH',
-    body: 'See the same sessions, live terminal, Changes diffs (tap a line to leave a comment), and Inbox at home or over Tailscale with no relay server.',
-  },
-];
-
-const PAIR_CMDS = [
-  'pulsar machine pair',
-  'pulsar machine pair --list',
-  'pulsar machine pair --revoke phone',
+const ASK_CMDS = [
+  'pulsar agent add claude',
+  'pulsar agent ask --crash latest',
+  'pulsar agent ask why does the fan never stop',
 ].join('\n');
 
 const MACHINE_CMDS = [
@@ -193,6 +140,30 @@ const MACHINE_CMDS = [
   'pulsar machine job desktop --notify work -- python train.py',
   'pulsar machine fetch desktop train',
 ].join('\n');
+
+const BOUNDARIES = [
+  {
+    icon: 'cube',
+    name: 'Sandbox',
+    state: 'Off by default',
+    body: 'Rootless container limited to the project folder and $PULSAR_SCRATCH. A host git gate blocks force-pushes, deletes, and tags.',
+    cmd: 'pulsar agent sandbox on --here',
+  },
+  {
+    icon: 'shield-check',
+    name: 'Guard',
+    state: 'Off by default',
+    body: 'Prompts for your admin password before package layering, deployment rollbacks, cleanup, or system Flatpak changes.',
+    cmd: 'sudo pulsar agent guard on',
+  },
+  {
+    icon: 'cpu',
+    name: 'Local model',
+    state: 'Optional',
+    body: 'Starts llama.cpp in rootless Podman on 127.0.0.1:8080/v1 for opencode (CUDA, Vulkan, otherwise CPU).',
+    cmd: 'pulsar agent model on',
+  },
+];
 
 const JSONLD = [
   {
@@ -222,31 +193,32 @@ const JSONLD = [
           A thin layer <span class="lift">over tmux.</span>
         </h1>
         <p class="lede">
-          Pulsar ships a small set of OS tools for coding agents: an MCP server for the machine,
-          git-backed session undo, an Inbox between sessions, a GTK 4 app over it all, and direct
-          SSH pairing for your phone. Close the app and the tmux sessions keep going.
+          Built-in MCP, git snapshots, an Inbox between sessions, a GTK 4 desktop app, and direct
+          SSH from your phone or tablet. Close any window and the tmux sessions keep going.
         </p>
         <div class="hero-actions">
           <arc-button href="/#install" variant="primary" size="lg">Download Pulsar</arc-button>
-          <a class="more" href="#mobile">Mobile app&nbsp;<span aria-hidden="true">→</span></a>
-          <a class="more" href="/docs/agents">CLI reference&nbsp;<span aria-hidden="true">→</span></a>
+          <a class="more" href="#mobile">Phone &amp; tablet&nbsp;<span aria-hidden="true">→</span></a>
+          <a class="more" href="/docs/agents">CLI docs&nbsp;<span aria-hidden="true">→</span></a>
         </div>
-        <figure class="app">
-          <a href="/assets/agents-app.webp">
+
+        <figure class="desktop-hero">
+          <a class="shot-link" href="/assets/agents-app.webp">
             <img
               src="/assets/agents-app.webp"
-              alt="The Pulsar Agents app: sessions grouped by project on the left, a Claude Code session in the middle fixing a flaky login test, and Changes on the right showing the diff of src/auth/login.py with a Revert File button."
+              alt="The GTK 4 Pulsar Agents desktop app: sessions grouped by project on the left, a Claude Code session in the middle fixing a flaky login test, and Changes on the right showing the diff of src/auth/login.py with a Revert File button."
               width="1800"
               height="1133"
               decoding="async"
             />
           </a>
           <figcaption>
-            <code>pulsar open agents</code>: <strong>Inbox</strong> and projects on the left, the
-            agent's terminal in the middle, and <strong>Changes</strong> and{' '}
-            <strong>History</strong> on the right.
+            <code>pulsar open agents</code>: <strong>Inbox</strong> and projects on the left, live
+            tmux terminal in the middle, <strong>Changes</strong> and <strong>History</strong> on
+            the right.
           </figcaption>
         </figure>
+
         <ul class="state-strip" aria-label="Session states">
           {
             STATES.map((s) => (
@@ -263,148 +235,156 @@ const JSONLD = [
         </ul>
       </header>
 
-      <section class="chapter" id="underneath" aria-labelledby="underneath-h">
-        <h2 id="underneath-h">One session server, four ways in</h2>
-        <p class="lede">
-          Every session runs on its own tmux server (<code>tmux -L pulsar-agents</code>), backed by
-          git refs and plain files on disk, so every surface sees the same state.
-        </p>
-
-        <div class="arch" role="region" aria-label="Pulsar Agents architecture">
-          <p class="arch-k">Interfaces</p>
-          <div class="arch-clients">
-            {
-              CLIENTS.map((c) => (
-                <arc-card padding="sm" class="arch-node">
-                  <div class="node-head">
-                    <arc-icon name={c.icon} size="sm" aria-hidden="true"></arc-icon>
-                    <strong>{c.name}</strong>
-                  </div>
-                  <code class="node-cmd">{c.how}</code>
-                  <span class="node-note">{c.note}</span>
-                </arc-card>
-              ))
-            }
-          </div>
-
-          <div class="arch-join" aria-hidden="true">
-            <span class="stem" />
-            <span class="stem" />
-            <span class="stem" />
-            <span class="stem" />
-          </div>
-
-          <div class="arch-hub">
-            <div class="hub-head">
-              <span class="arch-k">Thin OS layer</span>
-              <span class="hub-sub">No daemon, custom runtime, or cloud relay</span>
+      <section class="chapter" id="mobile" aria-labelledby="mobile-h">
+        <div class="mobile-head">
+          <div class="mobile-id">
+            <img
+              class="app-icon"
+              src="/assets/agents/app-icon.webp"
+              alt="Pulsar Agents app icon"
+              width="256"
+              height="256"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="mobile-title">
+              <div class="mobile-eyebrow">
+                <span class="kicker">iOS · iPadOS · Android</span>
+                <arc-badge size="sm">v0.2.0 in review</arc-badge>
+              </div>
+              <h2 id="mobile-h">Phone and tablet over direct SSH</h2>
+              <p class="lede">
+                One Flutter app for iOS, iPadOS, and Android. Attach to the same sessions on LAN or
+                Tailscale with no relay server, or try offline Demo mode without a host.
+              </p>
+              <div class="mobile-stores">
+                <MobileStoreButtons />
+              </div>
             </div>
-            <div class="hub-grid">
-              {
-                LAYER_PRIMS.map((p) => (
-                  <div class="hub-item">
-                    <code class="hub-cmd">{p.cmd}</code>
-                    <span>{p.role}</span>
-                  </div>
-                ))
-              }
-            </div>
-          </div>
-
-          <div class="arch-join" aria-hidden="true">
-            <span class="stem" />
-            <span class="stem" />
-            <span class="stem" />
-            <span class="stem" />
-          </div>
-
-          <p class="arch-k">Agents you choose to install</p>
-          <div class="arch-agents">
-            {
-              AGENT_RUNTIMES.map((name) => (
-                <div class="agent-pill">
-                  <arc-icon name="terminal" size="xs" aria-hidden="true"></arc-icon>
-                  <span>{name}</span>
-                </div>
-              ))
-            }
           </div>
         </div>
-        <p class="hint">
-          None is installed by default. <code>pulsar agent add</code> installs into one shared
-          toolbox without layering packages onto the host.
-        </p>
-      </section>
 
-      <section class="chapter" id="mcp" aria-labelledby="mcp-h">
-        <div class="mcp-grid">
-          <div class="mcp-left">
-            <h2 id="mcp-h">Built-in MCP and machine guide</h2>
-            <p class="lede">
-              Adding an agent links <code>/usr/share/pulsar/AGENTS.md</code> into its rules and
-              registers <code>pulsar mcp</code> (22 local JSON tools). Crash notifications also have
-              an <strong>Ask</strong> button that sends a redacted stack trace and logs, never the
-              core file.
-            </p>
-            <arc-code-group class="theme-fixed-dark" label="Agent setup and status">
-              <arc-code-block class="theme-fixed-dark" label="pulsar agent" code={STATUS_OUT}></arc-code-block>
-              <arc-code-block class="theme-fixed-dark" label="pulsar agent list" code={LIST_OUT}></arc-code-block>
-              <arc-code-block class="theme-fixed-dark" language="bash" label="Add & crash ask" code={ASK_CMDS}></arc-code-block>
-            </arc-code-group>
+        <div class="tablet-stage">
+          <arc-tabs label="Tablet workspace screenshots">
+            <arc-tab label="Changes rail">
+              <figure class="tablet-frame">
+                <a class="shot-link" href="/assets/agents/tablet-workspace-dark.webp">
+                  <img
+                    src="/assets/agents/tablet-workspace-dark.webp"
+                    alt="Pulsar Agents tablet workspace in dark mode showing the sessions sidebar, live Claude Opus 4 terminal, touch accessory bar, and docked Changes diff rail."
+                    width="1800"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  Three-pane tablet workspace: sessions sidebar, live tmux terminal, and docked{' '}
+                  <strong>Changes</strong> rail with tap-a-line comments.
+                </figcaption>
+              </figure>
+            </arc-tab>
+            <arc-tab label="Shell & Inbox">
+              <figure class="tablet-frame">
+                <a class="shot-link" href="/assets/agents/tablet-shell-inbox-dark.webp">
+                  <img
+                    src="/assets/agents/tablet-shell-inbox-dark.webp"
+                    alt="Pulsar Agents tablet workspace showing a split bottom shell in the project folder and the docked Inbox rail with Paste into prompt and Reply buttons."
+                    width="1800"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  Split bottom shell in the session's project folder beside the docked{' '}
+                  <strong>Inbox</strong> rail.
+                </figcaption>
+              </figure>
+            </arc-tab>
+            <arc-tab label="Light mode">
+              <figure class="tablet-frame">
+                <a class="shot-link" href="/assets/agents/tablet-workspace-light.webp">
+                  <img
+                    src="/assets/agents/tablet-workspace-light.webp"
+                    alt="Pulsar Agents tablet workspace in light mode with violet accents, sessions sidebar, dark center terminal, and light Changes diff rail."
+                    width="1800"
+                    height="1350"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  Light mode keeps the terminal dark while the sidebar and <strong>Changes</strong>{' '}
+                  rail switch to light surfaces.
+                </figcaption>
+              </figure>
+            </arc-tab>
+          </arc-tabs>
+        </div>
+
+        <div class="phone-grid" aria-label="Phone screenshots">
+          {
+            PHONE_SHOTS.map((shot) => (
+              <figure class="phone-item">
+                <a class="phone-link" href={shot.src}>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    width="720"
+                    height="1561"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+                <figcaption>
+                  <strong>{shot.title}</strong>
+                  <span>{shot.note}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+
+        <div class="pair-band">
+          <div class="pair-left">
+            <arc-code-block
+              class="theme-fixed-dark"
+              language="bash"
+              label="Pair with a 10-minute QR code"
+              code={PAIR_CMDS}
+            ></arc-code-block>
             <p class="hint">
-              Agents you installed yourself (<code>native</code>) still get the guide and MCP
-              wiring. Sandboxed sessions don't get <code>pulsar mcp</code>.
+              Your phone generates an Ed25519 key in Keychain or Keystore, pins the SSH host key,
+              and registers its public key over SSH.
             </p>
           </div>
 
-          <arc-card padding="md" class="mcp-card">
-            <arc-tabs label="Built-in MCP tools and wiring">
-              <arc-tab label="Read-only (15)">
-                <ul class="tool-list">
-                  {
-                    MCP_READ.map(([name, desc]) => (
-                      <li>
-                        <code class="tool-name">{name}</code>
-                        <span class="tool-desc">{desc}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </arc-tab>
-              <arc-tab label="Asks first (7)">
-                <p class="tab-note">Marked as writes in MCP, so the agent asks before running them.</p>
-                <ul class="tool-list">
-                  {
-                    MCP_WRITE.map(([name, desc]) => (
-                      <li>
-                        <code class="tool-name is-write">{name}</code>
-                        <span class="tool-desc">{desc}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </arc-tab>
-              <arc-tab label="Agent wiring">
-                <p class="tab-note">Paths linked automatically by <code>pulsar agent add</code>.</p>
-                <ul class="wiring-list">
-                  {
-                    WIRING.map(([agent, guide, mcp]) => (
-                      <li>
-                        <strong>{agent}</strong>
-                        <span class="mono"><span>Guide</span> {guide}</span>
-                        <span class="mono"><span>MCP</span> {mcp}</span>
-                      </li>
-                    ))
-                  }
-                </ul>
-              </arc-tab>
-            </arc-tabs>
+          <arc-card padding="md" class="pair-card">
+            <div class="pair-top">
+              <div class="pair-qr">
+                <arc-qr-code
+                  value="https://getpulsar.dev/docs/agents#machines"
+                  size="112"
+                  contrast
+                  label="Sample QR code opening the Pulsar phone pairing documentation"
+                ></arc-qr-code>
+              </div>
+              <arc-description-list layout="horizontal" class="pair-facts">
+                <arc-description-item term="Key">On-device Ed25519</arc-description-item>
+                <arc-description-item term="Routes">LAN · .local · Tailscale</arc-description-item>
+                <arc-description-item term="Account">None · MIT-licensed</arc-description-item>
+                <arc-description-item term="Legal">
+                  <a href="/agents/privacy">Privacy</a> · <a href="/agents/terms">Terms</a>
+                </arc-description-item>
+              </arc-description-list>
+            </div>
           </arc-card>
         </div>
       </section>
 
       <section class="chapter" id="changes" aria-labelledby="changes-h">
-        <div class="changes-grid">
+        <div class="split split--diff">
           <arc-card padding="md" class="diff-card">
             <div class="diff-head">
               <span class="diff-file mono">src/auth/login.py</span>
@@ -426,40 +406,166 @@ const JSONLD = [
             </div>
           </arc-card>
 
-          <div class="changes-copy">
-            <h2 id="changes-h">Changes, snapshots, and undo</h2>
+          <div class="split-copy">
+            <h2 id="changes-h">Snapshots and per-file undo</h2>
             <p class="lede">
-              In any git repo, Pulsar snapshots your files at session start and after each of the
-              last three turns under <code>refs/pulsar/*</code>.
-            </p>
-            <p class="body-p">
-              Open <strong>Changes</strong> (<arc-kbd>Ctrl+Shift+D</arc-kbd>) to review diffs,
-              revert a single file while the agent still runs, or press Enter on any line to drop a{' '}
-              <code>path:line:</code> comment into its prompt. Add <code>--worktree</code> for an
-              isolated branch and <code>$PULSAR_SCRATCH</code> folder deleted with the session; the
-              app footer tracks free space on <code>/var</code>.
+              Pulsar snapshots any git repo at session start and after each of the last three turns
+              under <code>refs/pulsar/*</code>. Revert one file while the agent still runs, or press
+              Enter on a diff line (<arc-kbd>Ctrl+Shift+D</arc-kbd>) to drop a{' '}
+              <code>path:line:</code> comment into its prompt.
             </p>
             <arc-code-block
               class="theme-fixed-dark"
               language="bash"
-              label="Sessions and undo"
+              label="Sessions, worktrees, and undo"
               code={SESSION_CMDS}
             ></arc-code-block>
           </div>
         </div>
       </section>
 
+      <section class="chapter" id="messaging" aria-labelledby="messaging-h">
+        <div class="split split--inbox">
+          <div class="split-copy">
+            <h2 id="messaging-h">Inter-agent Inbox</h2>
+            <p class="lede">
+              One session can read another screen (<code>pulsar agent read</code>) and queue a
+              message (<code>pulsar agent send</code>). Under <strong>Human-Driven</strong>{' '}
+              delivery, messages wait in <strong>Inbox</strong> until you click{' '}
+              <strong>Paste into Agent Prompt</strong>.
+            </p>
+            <arc-code-block
+              class="theme-fixed-dark"
+              language="bash"
+              label="Messaging and background jobs"
+              code={MESSAGE_CMDS}
+            ></arc-code-block>
+            <p class="hint">
+              Logged to <code>messages.log</code>, capped at 10 per 10 min per pair. Background jobs
+              started with <code>pulsar job run --notify</code> post exit status to the same queue.
+            </p>
+          </div>
+
+          <figure class="inbox-shot">
+            <a class="shot-link shot-dark" href="/assets/agents/desktop-inbox-dark.webp">
+              <img
+                src="/assets/agents/desktop-inbox-dark.webp"
+                alt="The GTK 4 Agents app Inbox in dark mode showing two messages waiting for Fix the flaky login test, a cyan Paste into Agent Prompt button, and keyboard shortcuts along the bottom."
+                width="1440"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <a class="shot-link shot-light" href="/assets/agents/desktop-inbox-light.webp">
+              <img
+                src="/assets/agents/desktop-inbox-light.webp"
+                alt="The GTK 4 Agents app Inbox in light mode showing two messages waiting for Fix the flaky login test, a violet Paste into Agent Prompt button, and keyboard shortcuts along the bottom."
+                width="1440"
+                height="960"
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              Desktop <strong>Inbox</strong> (<arc-kbd>Ctrl+Shift+I</arc-kbd>):{' '}
+              <code>j</code>/<code>k</code> to move, <code>p</code> to paste into the prompt.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="chapter" id="mcp" aria-labelledby="mcp-h">
+        <ul class="prim-strip" aria-label="Underlying OS primitives">
+          {
+            PRIMS.map((p) => (
+              <li class="prim-cell">
+                <code>{p.cmd}</code>
+                <span>{p.role}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="split split--mcp">
+          <div class="split-copy">
+            <h2 id="mcp-h">22 OS tools over local MCP</h2>
+            <p class="lede">
+              <code>pulsar agent add</code> links <code>/usr/share/pulsar/AGENTS.md</code> and
+              registers <code>pulsar mcp</code> for Claude Code, Codex CLI, Antigravity CLI, or
+              opencode. None is installed by default.
+            </p>
+            <arc-code-group class="theme-fixed-dark" label="Agent setup and other machines">
+              <arc-code-block class="theme-fixed-dark" label="pulsar agent" code={STATUS_OUT}></arc-code-block>
+              <arc-code-block class="theme-fixed-dark" language="bash" label="Add & crash ask" code={ASK_CMDS}></arc-code-block>
+              <arc-code-block class="theme-fixed-dark" language="bash" label="Other machines" code={MACHINE_CMDS}></arc-code-block>
+            </arc-code-group>
+            <p class="hint">
+              Crash notifications include an <strong>Ask</strong> button that sends a redacted stack
+              trace and logs, never the core dump. Sandboxed sessions don't get{' '}
+              <code>pulsar mcp</code>.
+            </p>
+          </div>
+
+          <arc-card padding="md" class="mcp-card">
+            <arc-tabs label="Built-in MCP tools and wiring">
+              <arc-tab label="Read-only (15)">
+                <ul class="tool-list">
+                  {
+                    MCP_READ.map(([name, desc]) => (
+                      <li>
+                        <code class="tool-name">{name}</code>
+                        <span class="tool-desc">{desc}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </arc-tab>
+              <arc-tab label="Asks first (7)">
+                <p class="tab-note">Marked as writes in MCP so the agent asks first.</p>
+                <ul class="tool-list">
+                  {
+                    MCP_WRITE.map(([name, desc]) => (
+                      <li>
+                        <code class="tool-name is-write">{name}</code>
+                        <span class="tool-desc">{desc}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </arc-tab>
+              <arc-tab label="Wiring">
+                <p class="tab-note">Linked automatically by <code>pulsar agent add</code>.</p>
+                <ul class="wiring-list">
+                  {
+                    WIRING.map(([agent, guide, mcp]) => (
+                      <li>
+                        <strong>{agent}</strong>
+                        <span class="mono"><span>Guide</span> {guide}</span>
+                        <span class="mono"><span>MCP</span> {mcp}</span>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </arc-tab>
+            </arc-tabs>
+          </arc-card>
+        </div>
+      </section>
+
       <section class="chapter" id="boundaries" aria-labelledby="boundaries-h">
-        <h2 id="boundaries-h">Boundaries when you want them</h2>
-        <p class="lede">
-          Both the sandbox and the guard start off on a fresh install. Turn either on per project or
-          for the whole machine.
-        </p>
+        <div class="bounds-head">
+          <h2 id="boundaries-h">Boundaries when you want them</h2>
+          <p class="lede">
+            Sandbox and guard both start off on a fresh install. Turn either on per project or for
+            the whole machine.
+          </p>
+        </div>
         <div class="bounds-grid">
           {
             BOUNDARIES.map((b) => (
               <arc-card padding="md" class="bound-card">
-                <div class="bound-head">
+                <div class="bound-top">
                   <span class="bound-title">
                     <arc-icon name={b.icon} size="md" aria-hidden="true"></arc-icon>
                     <h3>{b.name}</h3>
@@ -467,7 +573,6 @@ const JSONLD = [
                   <arc-badge size="sm">{b.state}</arc-badge>
                 </div>
                 <p class="bound-body">{b.body}</p>
-                <p class="bound-note">{b.note}</p>
                 <div slot="footer" class="bound-foot">
                   <code class="bound-cmd">{b.cmd}</code>
                 </div>
@@ -479,263 +584,6 @@ const JSONLD = [
           OS rollback covers the image only, never your home folder.{' '}
           <a href="/docs/agents-safety">What an agent can access&nbsp;<span aria-hidden="true">→</span></a>
         </p>
-      </section>
-
-      <section class="chapter" id="messaging" aria-labelledby="messaging-h">
-        <div class="msg-grid">
-          <div class="msg-copy">
-            <h2 id="messaging-h">Sessions talking to each other</h2>
-            <p class="lede">
-              One session can read another's terminal screen with <code>pulsar agent read</code> and
-              stage a message with <code>pulsar agent send</code>.
-            </p>
-            <p class="body-p">
-              By default (<strong>Human-Driven</strong>), messages wait in the app's{' '}
-              <strong>Inbox</strong> until you click <strong>Paste into Agent Prompt</strong>.
-              Switch to <strong>Automatic</strong> to deliver at turn end (sandboxed sessions still
-              wait for you). Long builds or training runs can run under{' '}
-              <code>pulsar job run --notify</code> and post their exit status to a session's Inbox.
-            </p>
-            <arc-code-block
-              class="theme-fixed-dark"
-              language="bash"
-              label="Messaging and jobs"
-              code={MESSAGE_CMDS}
-            ></arc-code-block>
-          </div>
-
-          <arc-card padding="md" class="inbox-card">
-            <div class="inbox-head">
-              <span class="inbox-title">
-                <arc-icon name="tray" size="sm" aria-hidden="true"></arc-icon>
-                <strong>Inbox</strong>
-                <arc-kbd>Ctrl+Shift+I</arc-kbd>
-              </span>
-              <arc-badge size="sm" variant="primary">Human-Driven</arc-badge>
-            </div>
-            <ul class="inbox-rows">
-              <li class="inbox-row">
-                <div class="inbox-route mono">
-                  <span class="route-from">api</span>
-                  <span aria-hidden="true">→</span>
-                  <span>web</span>
-                  <span class="route-time">just now</span>
-                </div>
-                <p class="inbox-text">"schema updated, re-run tests"</p>
-                <div class="inbox-meta">
-                  <span class="inbox-chip">Waiting for Paste into Agent Prompt</span>
-                </div>
-              </li>
-              <li class="inbox-row">
-                <div class="inbox-route mono">
-                  <span class="route-from">job:check</span>
-                  <span aria-hidden="true">→</span>
-                  <span>api</span>
-                  <span class="route-time">2m ago</span>
-                </div>
-                <p class="inbox-text">make check exited 0 (42s) · pulsar job log check</p>
-              </li>
-            </ul>
-            <div slot="footer" class="inbox-foot">
-              <span>Logged to <code>messages.log</code> · max 10 in 10 min per pair</span>
-            </div>
-          </arc-card>
-        </div>
-        <p class="hint">
-          Text read from another session is untrusted data, sender names are self-reported, and
-          sandboxed agents can't start jobs.
-        </p>
-      </section>
-
-      <section class="chapter" id="mobile" aria-labelledby="mobile-h">
-        <div class="mobile-hero">
-          <div class="mobile-copy">
-            <div class="mobile-eyebrow">
-              <span class="arch-k">Mobile app</span>
-              <arc-badge size="sm">Coming soon</arc-badge>
-              <span class="mobile-stack mono">Flutter · iOS &amp; Android</span>
-            </div>
-            <h2 id="mobile-h">Pulsar Agents on your phone</h2>
-            <p class="lede">
-              One Flutter app for iOS and Android, so both platforms work the same way. Pair a
-              phone over SSH and control your Pulsar sessions on LAN or Tailscale with no relay
-              server or cloud account.
-            </p>
-            <MobileStoreButtons />
-            <ul class="mobile-features">
-              {
-                MOBILE_FEATURES.map((f) => (
-                  <li>
-                    <arc-icon name={f.icon} size="sm" aria-hidden="true"></arc-icon>
-                    <span>{f.text}</span>
-                  </li>
-                ))
-              }
-            </ul>
-          </div>
-
-          <figure class="mobile-stage">
-            <div class="phone-shell theme-fixed-dark" aria-hidden="true">
-              <div class="phone-screen">
-                <div class="phone-status mono">
-                  <span>11:11</span>
-                  <span class="phone-notch" />
-                  <span>SSH · LAN</span>
-                </div>
-
-                <div class="phone-bar">
-                  <strong>Agents</strong>
-                  <span class="phone-inbox-pill">
-                    <arc-icon name="tray" size="xs"></arc-icon>
-                    <span>Inbox</span>
-                    <span class="phone-count mono">2</span>
-                  </span>
-                </div>
-
-                <div class="phone-body">
-                  <div class="phone-group mono">
-                    <span>webapp</span>
-                    <span>magnetar</span>
-                  </div>
-
-                  <div class="phone-card is-active">
-                    <div class="phone-row-top">
-                      <i class="dot dot--accent" />
-                      <strong>Fix the flaky login test</strong>
-                      <span class="phone-ctx mono">32%</span>
-                    </div>
-                    <div class="phone-term mono">
-                      <div>200 runs after the fix: 0 failures</div>
-                      <div class="phone-prompt">&gt; commit it</div>
-                    </div>
-                    <div class="phone-diff-bar mono">
-                      <span class="phone-diff-file">src/auth/login.py</span>
-                      <span class="phone-diff-stat">
-                        <span class="stat-add">+2</span>
-                        <span class="stat-del">-4</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  <div class="phone-card">
-                    <div class="phone-row-top">
-                      <i class="dot dot--accent" />
-                      <span>Speed up the search index</span>
-                      <span class="phone-meta mono">Codex</span>
-                    </div>
-                  </div>
-
-                  <div class="phone-group mono">
-                    <span>vision · magnetar</span>
-                    <span>sandbox</span>
-                  </div>
-
-                  <div class="phone-card">
-                    <div class="phone-row-top">
-                      <i class="dot dot--success" />
-                      <span>Train the defect classifier</span>
-                      <span class="phone-meta mono">Your turn</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="phone-nav">
-                  <span class="is-on">
-                    <arc-icon name="devices" size="xs"></arc-icon>
-                    <span>Sessions</span>
-                  </span>
-                  <span>
-                    <arc-icon name="terminal-window" size="xs"></arc-icon>
-                    <span>Terminal</span>
-                  </span>
-                  <span>
-                    <arc-icon name="git-diff" size="xs"></arc-icon>
-                    <span>Changes</span>
-                  </span>
-                  <span>
-                    <arc-icon name="tray" size="xs"></arc-icon>
-                    <span>Inbox</span>
-                  </span>
-                </div>
-              </div>
-            </div>
-            <figcaption>
-              Preview of the Flutter app attached to the same session shown above.
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="pair-band">
-          <div class="remote-left">
-            <arc-timeline heading-level="3" label="How phone pairing works" class="pair-steps">
-              {
-                PAIR_STEPS.map((s) => (
-                  <arc-timeline-item heading={s.title}>{s.body}</arc-timeline-item>
-                ))
-              }
-            </arc-timeline>
-            <arc-code-block
-              class="theme-fixed-dark"
-              language="bash"
-              label="Pair a phone"
-              code={PAIR_CMDS}
-            ></arc-code-block>
-          </div>
-
-          <arc-card padding="lg" class="pair-card">
-            <div class="pair-top">
-              <div class="pair-qr">
-                <arc-qr-code
-                  value="https://getpulsar.dev/docs/agents#machines"
-                  size="144"
-                  contrast
-                  label="Sample QR code opening the Pulsar phone pairing documentation"
-                ></arc-qr-code>
-              </div>
-              <div class="pair-info">
-                <p class="arch-k">pulsar machine pair</p>
-                <p class="pair-title">Direct SSH pairing</p>
-                <arc-description-list layout="horizontal" class="pair-facts">
-                  <arc-description-item term="Valid">10 min</arc-description-item>
-                  <arc-description-item term="Routes">LAN · .local · Tailscale</arc-description-item>
-                  <arc-description-item term="Key">Created on phone</arc-description-item>
-                  <arc-description-item term="App">Flutter (iOS &amp; Android)</arc-description-item>
-                  <arc-description-item term="Stores">Coming soon</arc-description-item>
-                  <arc-description-item term="Legal">
-                    <a href="/agents/privacy">Privacy</a> · <a href="/agents/terms">Terms</a>
-                  </arc-description-item>
-                </arc-description-list>
-              </div>
-            </div>
-            <div slot="footer" class="pair-foot">
-              <span>Example QR above opens the pairing docs. Real codes come from your machine.</span>
-            </div>
-          </arc-card>
-        </div>
-      </section>
-
-      <section class="chapter" id="machines" aria-labelledby="machines-h">
-        <div class="machines-grid">
-          <div class="machines-copy">
-            <h2 id="machines-h">Other Pulsar machines</h2>
-            <p class="lede">
-              <code>pulsar machine</code> sends branches and GPU jobs to your other Pulsar computers
-              over SSH. Start an agent on a desktop from your laptop, notify a local session when a
-              job finishes, and fetch the resulting branch back.
-            </p>
-            <p class="hint">
-              Turn on <strong>Announce This Machine</strong> (<code>pulsar machine announce on</code>)
-              to list computers on your local network in Preferences and{' '}
-              <code>pulsar machine discover</code>.
-            </p>
-          </div>
-          <arc-code-block
-            class="theme-fixed-dark"
-            language="bash"
-            label="Other machines"
-            code={MACHINE_CMDS}
-          ></arc-code-block>
-        </div>
 
         <p class="end-links">
           <a href="/#install">Download Pulsar</a> ·{' '}
@@ -782,6 +630,51 @@ const JSONLD = [
     position: relative;
   }
 
+  /* ---- shared helpers --------------------------------------------------- */
+  .kicker {
+    font-family: var(--font-label);
+    font-weight: var(--label-weight);
+    font-size: var(--label-inline-size);
+    letter-spacing: var(--label-spacing);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .shot-link {
+    display: block;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    background: var(--bg-deep);
+    box-shadow: 0 28px 64px -32px rgb(0 0 0 / 0.65);
+    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .shot-link:hover {
+    border-color: var(--border-bright);
+  }
+  .shot-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shot-light {
+    display: none;
+  }
+  :global([data-theme='light']) .shot-dark {
+    display: none;
+  }
+  :global([data-theme='light']) .shot-light {
+    display: block;
+  }
+  @media (prefers-color-scheme: light) {
+    :global([data-theme='auto']) .shot-dark {
+      display: none;
+    }
+    :global([data-theme='auto']) .shot-light {
+      display: block;
+    }
+  }
+
   /* ---- masthead --------------------------------------------------------- */
   .masthead {
     padding: var(--space-2xl) 0 var(--space-2xl);
@@ -790,61 +683,55 @@ const JSONLD = [
     font-size: clamp(2.4rem, 5.4vw, 4.25rem);
     line-height: 1;
     letter-spacing: -0.035em;
-    margin: 0 0 var(--space-lg);
+    margin: 0 0 var(--space-md);
   }
   .lift {
     display: block;
     color: var(--accent-primary);
   }
   .masthead .lede {
-    max-width: 58ch;
+    max-width: 56ch;
+    margin: 0;
   }
   .hero-actions {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--space-lg);
-    margin: var(--space-xl) 0 var(--space-2xl);
+    margin-top: var(--space-xl);
   }
   .more {
-    font-size: var(--text-sm);
+    font-size: var(--text-md);
+    font-weight: var(--font-display-weight);
     text-decoration: none;
   }
   .more:hover {
     text-decoration: underline;
+    text-underline-offset: 0.22em;
   }
 
-  .app {
-    margin: 0;
+  .desktop-hero {
+    margin: var(--space-2xl) 0 0;
   }
-  .app img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
-  }
-  .app figcaption {
-    margin-top: var(--space-md);
+  .desktop-hero figcaption {
+    margin-top: var(--space-sm);
     font-size: var(--text-sm);
     color: var(--text-muted);
-    max-width: 64ch;
   }
 
   .state-strip {
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-md);
+    gap: var(--space-sm) var(--space-lg);
     margin: var(--space-xl) 0 0;
-    padding: var(--space-md) 0 0;
+    padding: var(--space-md) 0;
     border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
   }
   .state-cell {
     display: grid;
     gap: 2px;
-    align-content: start;
   }
   .state-top {
     display: flex;
@@ -852,10 +739,25 @@ const JSONLD = [
     gap: var(--space-xs);
     font-size: var(--text-sm);
   }
+  .state-top strong {
+    color: var(--text-primary);
+    font-weight: var(--font-display-weight);
+  }
+  .state-cli {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--text-ghost);
+  }
+  .state-desc {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    padding-left: calc(8px + var(--space-xs));
+  }
   .dot {
     width: 8px;
     height: 8px;
-    border-radius: 50%;
+    border-radius: var(--radius-full);
     flex: none;
   }
   .dot--accent {
@@ -871,213 +773,176 @@ const JSONLD = [
   .dot--muted {
     background: var(--text-ghost);
   }
-  .state-cli {
-    margin-left: auto;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
+
+  /* ---- chapters --------------------------------------------------------- */
+  .chapter {
+    padding-block: var(--space-3xl) var(--space-2xl);
+    border-top: 1px solid var(--border-subtle);
   }
-  .state-desc {
-    font-size: var(--text-xs);
+  .chapter h2 {
+    margin: 0 0 var(--space-sm);
+  }
+  .chapter .lede {
+    margin: 0;
+  }
+  .chapter .hint {
+    margin: var(--space-md) 0 0;
+    font-size: var(--text-sm);
     color: var(--text-muted);
+    max-width: 62ch;
   }
 
-  /* ---- architecture schematic ------------------------------------------- */
-  .arch {
-    margin-top: var(--space-xl);
-    display: grid;
-    gap: var(--space-sm);
+  /* ---- mobile & tablet showcase ----------------------------------------- */
+  .mobile-head {
+    max-width: 52rem;
   }
-  .arch-k {
-    margin: 0;
-    font-family: var(--font-label);
-    font-weight: var(--label-weight);
-    font-size: var(--label-inline-size);
-    letter-spacing: var(--label-spacing);
-    text-transform: uppercase;
-    color: var(--text-muted);
+  .mobile-id {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-lg);
+    min-width: 0;
   }
-  .arch-clients {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-md);
+  .app-icon {
+    flex: none;
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border-default);
+    box-shadow: 0 12px 28px -12px rgb(0 0 0 / 0.55);
   }
-  .node-head {
+  .mobile-title {
+    min-width: 0;
+  }
+  .mobile-eyebrow {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
-    margin-bottom: var(--space-xs);
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-  }
-  .node-head arc-icon {
-    color: var(--accent-primary);
-    flex: none;
-  }
-  .node-cmd {
-    display: block;
-    font-size: var(--text-xs);
-    color: var(--accent-primary);
-  }
-  .node-note {
-    display: block;
-    margin-top: 2px;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  .arch-join {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-md);
-    height: 1.5rem;
-  }
-  .stem {
-    justify-self: center;
-    width: 1px;
-    height: 100%;
-    background: var(--border-default);
-  }
-
-  .arch-hub {
-    padding: var(--space-lg);
-    border: 1px solid var(--border-bright);
-    border-radius: var(--radius-lg);
-    background: color-mix(in oklab, var(--accent-primary) 5%, var(--bg-card));
-  }
-  .hub-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
     flex-wrap: wrap;
     gap: var(--space-sm);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-xs);
   }
-  .hub-sub {
-    font-size: var(--text-xs);
+  .mobile-title .lede {
+    max-width: 58ch;
+  }
+  .mobile-stores {
+    margin-top: var(--space-lg);
+  }
+
+  .tablet-stage {
+    margin-top: var(--space-2xl);
+  }
+  .tablet-frame {
+    margin: var(--space-md) 0 0;
+  }
+  .tablet-frame figcaption {
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
     color: var(--text-muted);
   }
-  .hub-grid {
+
+  .phone-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-md);
+    gap: var(--space-lg);
+    margin-top: var(--space-2xl);
   }
-  .hub-item {
+  .phone-item {
+    margin: 0;
+    display: grid;
+    gap: var(--space-sm);
+    align-content: start;
+  }
+  .phone-link {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-default);
+    background: var(--bg-deep);
+    box-shadow: 0 22px 48px -26px rgb(0 0 0 / 0.65);
+    transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
+  }
+  .phone-link:hover {
+    border-color: var(--border-bright);
+    box-shadow: var(--glow-hover);
+  }
+  .phone-link img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .phone-item figcaption {
     display: grid;
     gap: 2px;
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
+    padding-inline: 2px;
   }
-  .hub-cmd {
+  .phone-item figcaption strong {
     font-size: var(--text-sm);
-    color: var(--accent-primary);
-    text-shadow: var(--glow-xs);
-  }
-
-  .arch-agents {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-md);
-  }
-  .agent-pill {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-md);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    background: var(--bg-surface);
-    font-size: var(--text-sm);
+    font-weight: var(--font-display-weight);
     color: var(--text-primary);
   }
-  .agent-pill arc-icon {
+  .phone-item figcaption span {
+    font-size: var(--text-xs);
     color: var(--text-muted);
+    line-height: 1.4;
   }
 
-  /* ---- MCP split -------------------------------------------------------- */
-  .mcp-grid {
+  .pair-band {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-xl);
+    align-items: start;
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .pair-left .hint {
+    margin-top: var(--space-sm);
+  }
+  .pair-card {
+    display: block;
+  }
+  .pair-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+  .pair-qr {
+    flex: none;
+  }
+  .pair-facts {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .pair-facts arc-description-item {
+    padding: 3px 0;
+  }
+
+  /* ---- split chapters (changes, inbox, mcp) ----------------------------- */
+  .split {
+    display: grid;
     gap: var(--space-2xl);
     align-items: start;
   }
-  .mcp-left {
+  .split--diff {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .split--inbox {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .split--mcp {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    margin-top: var(--space-2xl);
+  }
+  .split-copy {
     display: grid;
-    gap: var(--space-md);
-    min-width: 0;
+    gap: var(--space-lg);
+    align-content: start;
   }
-  .mcp-left .lede,
-  .mcp-left .hint {
-    margin: 0;
-  }
-  .mcp-card {
-    min-width: 0;
-  }
-  .tab-note {
-    margin: 0 0 var(--space-md);
-    font-size: var(--text-sm);
-    color: var(--text-muted);
-  }
-  .tool-list,
-  .wiring-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .tool-list li {
-    display: grid;
-    grid-template-columns: minmax(0, 12.5rem) minmax(0, 1fr);
-    gap: var(--space-sm) var(--space-md);
-    padding: var(--space-xs) 0;
-    border-top: 1px solid var(--border-subtle);
-    font-size: var(--text-sm);
-  }
-  .tool-list li:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-  .tool-name {
-    font-size: var(--text-xs);
-    color: var(--text-primary);
-  }
-  .tool-name.is-write {
-    color: var(--accent-primary);
-  }
-  .tool-desc {
-    color: var(--text-secondary);
-    font-size: var(--text-xs);
-  }
-  .wiring-list li {
-    display: grid;
-    gap: 2px;
-    padding: var(--space-sm) 0;
-    border-top: 1px solid var(--border-subtle);
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-  .wiring-list li:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-  .wiring-list strong {
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-  }
-  .wiring-list li span > span {
-    color: var(--text-muted);
-    display: inline-block;
-    min-width: 3.5rem;
+  .split-copy .hint {
+    margin-top: 0;
   }
 
-  /* ---- Changes & interactive diff --------------------------------------- */
-  .changes-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: var(--space-2xl);
-    align-items: center;
-  }
   .diff-card {
-    min-width: 0;
+    display: block;
   }
   .diff-head {
     display: flex;
@@ -1094,453 +959,167 @@ const JSONLD = [
   .diff-meta {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
   }
   .diff-comment {
     display: flex;
     align-items: center;
-    gap: var(--space-sm);
+    gap: var(--space-xs);
     margin-top: var(--space-sm);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-sm);
-    background: color-mix(in oklab, var(--accent-primary) 8%, transparent);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-subtle);
+    color: var(--accent-primary);
+    font-size: var(--text-xs);
+    min-width: 0;
+  }
+  .diff-comment code {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+
+  .inbox-shot {
+    margin: 0;
+  }
+  .inbox-shot figcaption {
+    margin-top: var(--space-sm);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  /* ---- primitives strip & MCP ------------------------------------------- */
+  .prim-strip {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-md) var(--space-lg);
+    margin: 0;
+    padding: 0 0 var(--space-xl);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .prim-cell {
+    display: grid;
+    gap: 2px;
+  }
+  .prim-cell code {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--accent-primary);
+  }
+  .prim-cell span {
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+
+  .mcp-card {
+    display: block;
+  }
+  .tab-note {
+    margin: 0 0 var(--space-sm);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+  }
+  .tool-list,
+  .wiring-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tool-list li {
+    display: grid;
+    grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr);
+    gap: var(--space-sm);
+    padding: 7px 0;
+    border-top: 1px solid var(--border-subtle);
+    align-items: baseline;
+  }
+  .tool-list li:first-child,
+  .wiring-list li:first-child {
+    border-top: 0;
+    padding-top: 2px;
+  }
+  .tool-name {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--text-primary);
   }
-  .diff-comment arc-icon {
+  .tool-name.is-write {
     color: var(--accent-primary);
-    flex: none;
   }
-  .changes-copy {
-    display: grid;
-    gap: var(--space-md);
-    min-width: 0;
-  }
-  .changes-copy .lede {
-    margin: 0;
-  }
-  .body-p {
-    margin: 0;
+  .tool-desc {
+    font-size: var(--text-xs);
     color: var(--text-secondary);
   }
+  .wiring-list li {
+    display: grid;
+    gap: 3px;
+    padding: var(--space-sm) 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .wiring-list strong {
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+  }
+  .wiring-list .mono {
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+  }
+  .wiring-list .mono span {
+    display: inline-block;
+    min-width: 3.6rem;
+    color: var(--text-muted);
+  }
 
-  /* ---- Boundaries 3-up cards -------------------------------------------- */
+  /* ---- boundaries & footer links ---------------------------------------- */
+  .bounds-head {
+    max-width: 58ch;
+  }
   .bounds-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-lg);
-    margin-top: var(--space-lg);
+    margin-top: var(--space-xl);
   }
   .bound-card {
-    height: 100%;
+    display: block;
   }
-  .bound-head {
+  .bound-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-sm);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-sm);
   }
   .bound-title {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-sm);
-  }
-  .bound-title arc-icon {
+    gap: var(--space-xs);
     color: var(--accent-primary);
   }
   .bound-title h3 {
     margin: 0;
+    font-size: var(--text-lg);
+    color: var(--text-primary);
   }
   .bound-body {
-    margin: 0 0 var(--space-sm);
+    margin: 0;
     font-size: var(--text-sm);
     color: var(--text-secondary);
-  }
-  .bound-note {
-    margin: 0;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
   }
   .bound-foot {
-    font-size: var(--text-xs);
+    padding-top: 2px;
   }
   .bound-cmd {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
     color: var(--accent-primary);
-  }
-
-  /* ---- Inbox & messaging ------------------------------------------------ */
-  .msg-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: var(--space-2xl);
-    align-items: center;
-  }
-  .msg-copy {
-    display: grid;
-    gap: var(--space-md);
-    min-width: 0;
-  }
-  .msg-copy .lede {
-    margin: 0;
-  }
-  .inbox-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-bottom: var(--space-sm);
-    margin-bottom: var(--space-sm);
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .inbox-title {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: var(--text-sm);
-  }
-  .inbox-title arc-icon {
-    color: var(--accent-primary);
-  }
-  .inbox-rows {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .inbox-row {
-    padding: var(--space-sm) 0;
-  }
-  .inbox-row + .inbox-row {
-    border-top: 1px solid var(--border-subtle);
-  }
-  .inbox-route {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-    margin-bottom: var(--space-xs);
-  }
-  .route-from {
-    color: var(--accent-primary);
-  }
-  .route-time {
-    margin-left: auto;
-  }
-  .inbox-text {
-    margin: 0;
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-  }
-  .inbox-meta {
-    margin-top: var(--space-xs);
-  }
-  .inbox-chip {
-    display: inline-block;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-  .inbox-foot {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  /* ---- Mobile app showcase & phone pairing ------------------------------ */
-  .mobile-hero {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--space-2xl);
-    align-items: center;
-  }
-  .mobile-copy {
-    display: grid;
-    gap: var(--space-lg);
-    min-width: 0;
-  }
-  .mobile-copy h2,
-  .mobile-copy .lede {
-    margin: 0;
-  }
-  .mobile-eyebrow {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-  .mobile-stack {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-  .mobile-features {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .mobile-features li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-sm);
-    padding: var(--space-sm) 0;
-    border-top: 1px solid var(--border-subtle);
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-  }
-  .mobile-features li:last-child {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-  .mobile-features arc-icon {
-    flex: none;
-    margin-top: 2px;
-    color: var(--accent-primary);
-  }
-
-  .mobile-stage {
-    margin: 0;
-    display: grid;
-    justify-items: center;
-    gap: var(--space-md);
-  }
-  .mobile-stage figcaption {
-    max-width: 34ch;
-    text-align: center;
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-  .phone-shell {
-    width: 100%;
-    max-width: 21rem;
-    padding: 10px;
-    border-radius: 2rem;
-    border: 1px solid var(--border-bright);
-    background: var(--bg-deep);
-    color: var(--text-primary);
-    box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
-  }
-  .phone-screen {
-    display: grid;
-    border-radius: 1.45rem;
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-surface);
-    overflow: hidden;
-  }
-  .phone-status {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-xs) var(--space-md);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-  .phone-notch {
-    width: 4.25rem;
-    height: 0.65rem;
-    border-radius: var(--radius-full);
-    background: var(--bg-deep);
-    border: 1px solid var(--border-subtle);
-  }
-  .phone-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: var(--space-xs) var(--space-md) var(--space-sm);
-    border-bottom: 1px solid var(--border-subtle);
-    font-size: var(--text-sm);
-  }
-  .phone-inbox-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px var(--space-sm);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--border-default);
-    background: var(--bg-card);
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-  .phone-inbox-pill arc-icon {
-    color: var(--accent-primary);
-  }
-  .phone-count {
-    padding: 0 5px;
-    border-radius: var(--radius-full);
-    background: color-mix(in oklab, var(--accent-primary) 20%, transparent);
-    color: var(--accent-primary);
-  }
-  .phone-body {
-    display: grid;
-    gap: var(--space-xs);
-    padding: var(--space-sm) var(--space-md) var(--space-md);
-  }
-  .phone-group {
-    display: flex;
-    justify-content: space-between;
-    margin-top: var(--space-xs);
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-  .phone-group:first-child {
-    margin-top: 0;
-  }
-  .phone-card {
-    display: grid;
-    gap: var(--space-xs);
-    padding: var(--space-sm);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
-    background: var(--bg-card);
-    font-size: var(--text-xs);
-    color: var(--text-secondary);
-  }
-  .phone-card.is-active {
-    border-color: var(--border-bright);
-    background: color-mix(in oklab, var(--accent-primary) 6%, var(--bg-card));
-    color: var(--text-primary);
-  }
-  .phone-row-top {
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-width: 0;
-  }
-  .phone-row-top strong,
-  .phone-row-top > span:nth-child(2) {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .phone-ctx,
-  .phone-meta {
-    margin-left: auto;
-    flex: none;
-    color: var(--text-muted);
-  }
-  .phone-term {
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-sm);
-    background: var(--bg-deep);
-    border: 1px solid var(--border-subtle);
-    font-size: 0.72rem;
-    line-height: 1.5;
-    color: var(--text-secondary);
-  }
-  .phone-prompt {
-    color: var(--accent-primary);
-  }
-  .phone-diff-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding-top: 2px;
-    font-size: 0.72rem;
-  }
-  .phone-diff-file {
-    color: var(--text-secondary);
-  }
-  .phone-diff-stat {
-    display: inline-flex;
-    gap: var(--space-xs);
-  }
-  .stat-add {
-    color: var(--color-success);
-  }
-  .stat-del {
-    color: var(--color-error);
-  }
-  .phone-nav {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--border-subtle);
-    background: var(--bg-deep);
-    padding: var(--space-xs) 0;
-  }
-  .phone-nav > span {
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-    font-size: 0.68rem;
-    color: var(--text-muted);
-  }
-  .phone-nav > span.is-on {
-    color: var(--accent-primary);
-  }
-
-  .pair-band {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: var(--space-2xl);
-    align-items: start;
-    margin-top: var(--space-2xl);
-    padding-top: var(--space-2xl);
-    border-top: 1px solid var(--border-subtle);
-  }
-  .remote-left {
-    display: grid;
-    gap: var(--space-xl);
-    min-width: 0;
-  }
-  .pair-steps::part(title) {
-    font-family: var(--font-display);
-    font-weight: var(--font-display-weight);
-    font-size: var(--text-lg);
-    letter-spacing: -0.01em;
-    text-transform: none;
-    line-height: var(--heading-lh);
-  }
-  .pair-steps::part(description) {
-    margin-top: var(--space-xs);
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-  }
-  .pair-card {
-    min-width: 0;
-  }
-  .pair-top {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-xl);
-  }
-  .pair-qr {
-    flex: none;
-  }
-  .pair-info {
-    flex: 1;
-    min-width: 0;
-  }
-  .pair-title {
-    margin: var(--space-xs) 0 var(--space-sm);
-    font-family: var(--font-display);
-    font-weight: var(--font-display-weight);
-    font-size: var(--text-xl);
-    color: var(--text-primary);
-  }
-  .pair-facts arc-description-item {
-    padding: var(--space-xs) 0;
-  }
-  .pair-foot {
-    font-size: var(--text-xs);
-    color: var(--text-muted);
-  }
-
-  /* ---- Other Pulsar machines -------------------------------------------- */
-  .machines-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-    gap: var(--space-2xl);
-    align-items: center;
-  }
-  .machines-copy {
-    display: grid;
-    gap: var(--space-md);
-    min-width: 0;
-  }
-  .machines-copy .lede,
-  .machines-copy .hint {
-    margin: 0;
   }
 
   .end-links {
     margin: var(--space-2xl) 0 0;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-subtle);
     font-size: var(--text-sm);
     color: var(--text-muted);
   }
@@ -1552,43 +1131,46 @@ const JSONLD = [
     text-decoration: underline;
   }
 
+  /* ---- responsive ------------------------------------------------------- */
   @media (max-width: 64rem) {
     .state-strip,
-    .arch-clients,
-    .hub-grid,
-    .arch-agents {
+    .prim-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .arch-join {
+    .phone-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg) var(--space-md);
     }
-    .arch-join .stem:nth-child(n + 3) {
-      display: none;
+    .pair-band,
+    .split--diff,
+    .split--inbox,
+    .split--mcp {
+      grid-template-columns: minmax(0, 1fr);
     }
     .bounds-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
-  @media (max-width: 56rem) {
-    .mcp-grid,
-    .changes-grid,
-    .msg-grid,
-    .mobile-hero,
-    .pair-band,
-    .machines-grid {
-      grid-template-columns: 1fr;
+
+  @media (max-width: 40rem) {
+    .masthead {
+      padding-top: var(--space-lg);
+    }
+    .state-strip,
+    .prim-strip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mobile-id {
+      flex-direction: column;
+      gap: var(--space-md);
     }
     .pair-top {
       flex-direction: column;
+      align-items: flex-start;
     }
-  }
-  @media (max-width: 36rem) {
-    .state-strip,
-    .arch-clients,
-    .hub-grid,
-    .arch-agents,
     .tool-list li {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
     }
   }
 </style>

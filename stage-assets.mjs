@@ -149,6 +149,11 @@ await cp(join(SITE, 'assets-static', 'authors'), join(OUT, 'authors'), { recursi
   throw new Error(`cannot stage assets-static/authors: ${cause.message}`, { cause });
 });
 
+// Real desktop, tablet, and phone captures for /agents.
+await cp(join(SITE, 'assets-static', 'agents'), join(OUT, 'agents'), { recursive: true }).catch((cause) => {
+  throw new Error(`cannot stage assets-static/agents: ${cause.message}`, { cause });
+});
+
 // The two faces the page sets itself in, as WOFF2: the OS ships TrueType,
 // which is ~2.7x the bytes over the wire, and every page preloads all three.
 // (src/og/render.ts reads the TrueType files straight from upstream/: Satori
