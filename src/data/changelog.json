@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-19T04:19:01Z",
+  "generated": "2026-12-21T04:02:36Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:ac20e7712fadb6edfceb53dbd2f51899f277ab776f794154200174090a1e1d18",
-    "digest": "sha256:ac20e7712fadb6edfceb53dbd2f51899f277ab776f794154200174090a1e1d18"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:c5f56a6ed7b41a94d31511fb67c85d49f24cd174271e033aeefa1a4842277a73",
     "digest": "sha256:c5f56a6ed7b41a94d31511fb67c85d49f24cd174271e033aeefa1a4842277a73"
+  },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:7b6af492fc1b171cc086d2e81a122411f6ba37d79fa036f821039211375ed725",
+    "digest": "sha256:7b6af492fc1b171cc086d2e81a122411f6ba37d79fa036f821039211375ed725"
   },
   "summary": {
     "added": 0,
     "removed": 0,
-    "upgraded": 27,
+    "upgraded": 19,
     "downgraded": 0,
     "changed": 0
   },
@@ -19,165 +19,117 @@
   "removed": [],
   "changed": [
     {
-      "name": "gst-editing-services",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager-adsl",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugin-libav",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager-bluetooth",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-bad-free",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager-config-connectivity-fedora",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-bad-free-libs",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager-libnm",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-base",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "NetworkManager-ppp",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-good",
-      "from": "1.28.9-2.fc45",
-      "to": "1.28.10-2.fc45",
+      "name": "NetworkManager-wifi",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-good-qt6",
-      "from": "1.28.9-2.fc45",
-      "to": "1.28.10-2.fc45",
+      "name": "NetworkManager-wwan",
+      "from": "1:1.58.1-3.fc45",
+      "to": "1:1.58.1-4.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "gstreamer1-plugins-ugly-free",
-      "from": "1.28.9-1.fc45",
-      "to": "1.28.10-1.fc45",
+      "name": "antiword",
+      "from": "0.38.1-3.fc45",
+      "to": "0.38.2-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "javascriptcoregtk4.1",
-      "from": "2.54.3-2.fc45",
-      "to": "2.54.5-1.fc45",
+      "name": "cups",
+      "from": "1:2.4.21-2.fc45",
+      "to": "1:2.4.21-3.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "javascriptcoregtk6.0",
-      "from": "2.54.3-2.fc45",
-      "to": "2.54.5-1.fc45",
+      "name": "cups-client",
+      "from": "1:2.4.21-2.fc45",
+      "to": "1:2.4.21-3.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libinput",
-      "from": "1.32.0-1.fc45",
-      "to": "1.33.1-1.fc45",
+      "name": "cups-filesystem",
+      "from": "1:2.4.21-2.fc45",
+      "to": "1:2.4.21-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "cups-ipptool",
+      "from": "1:2.4.21-2.fc45",
+      "to": "1:2.4.21-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "cups-libs",
+      "from": "1:2.4.21-2.fc45",
+      "to": "1:2.4.21-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "device-mapper-persistent-data",
+      "from": "1.3.4-1.fc45",
+      "to": "1.3.5-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "librados2",
+      "from": "2:21.2.0-1.fc45",
+      "to": "2:21.2.0-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "librbd1",
+      "from": "2:21.2.0-1.fc45",
+      "to": "2:21.2.0-3.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.11-1",
-      "to": "2026.12.12-1",
+      "from": "2026.12.12-1",
+      "to": "2026.12.14-1",
       "direction": "upgraded"
     },
     {
-      "name": "pcsc-lite",
-      "from": "2.5.2-1.fc45",
-      "to": "2.5.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "pcsc-lite-libs",
-      "from": "2.5.2-1.fc45",
-      "to": "2.5.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "perl-File-Path",
-      "from": "2.18-527.fc45",
-      "to": "2.23-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "publicsuffix-list-dafsa",
-      "from": "20260624-2.fc45",
-      "to": "20261213-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "python3-urllib3",
-      "from": "2.8.0-3.fc45",
-      "to": "2.8.1-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "python3-urllib3+socks",
-      "from": "2.8.0-3.fc45",
-      "to": "2.8.1-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "rpmfusion-free-release",
-      "from": "45-2",
-      "to": "45-4",
-      "direction": "upgraded"
-    },
-    {
-      "name": "rpmfusion-nonfree-release",
-      "from": "45-2",
-      "to": "45-4",
-      "direction": "upgraded"
-    },
-    {
-      "name": "shadow-utils",
-      "from": "2:4.20.0-2.fc45",
-      "to": "2:4.20.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "shadow-utils-subid",
-      "from": "2:4.20.0-2.fc45",
-      "to": "2:4.20.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sudo",
-      "from": "1.9.17-18.p2.fc45",
-      "to": "1.9.17-19.p2.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "webkit2gtk4.1",
-      "from": "2.54.3-2.fc45",
-      "to": "2.54.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "webkitgtk6.0",
-      "from": "2.54.3-2.fc45",
-      "to": "2.54.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "xdg-desktop-portal",
-      "from": "1.22.1-2.fc45",
-      "to": "1.22.2-1.fc45",
+      "name": "splix",
+      "from": "2.0.1-8.fc45",
+      "to": "2.0.1-10.fc45",
       "direction": "upgraded"
     }
   ]
