@@ -57,11 +57,11 @@ function asset(...parts: string[]): Buffer {
 
 const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toString('base64')}`;
 
-const HG = join(REPO, 'assets', 'fonts', 'Host_Grotesk', 'static');
+const IS = join(REPO, 'assets', 'fonts', 'Isophase_Sans', 'static');
 const JB = join(REPO, 'assets', 'fonts', 'JetBrains_Mono', 'static');
 const FONTS = [
-  { name: 'Host Grotesk', data: asset(HG, 'HostGrotesk-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
-  { name: 'Host Grotesk', data: asset(HG, 'HostGrotesk-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
+  { name: 'Isophase Sans', data: asset(IS, 'IsophaseSans-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
+  { name: 'Isophase Sans', data: asset(IS, 'IsophaseSans-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
   { name: 'JetBrains Mono', data: asset(JB, 'JetBrainsMono-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
   { name: 'JetBrains Mono', data: asset(JB, 'JetBrainsMono-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
 ];
@@ -116,7 +116,7 @@ const PAD = 64;
 function ground(...children: Child[]): Node {
   return h(
     'div',
-    { width: W, height: H, display: 'flex', position: 'relative', backgroundColor: INK, fontFamily: 'Host Grotesk' },
+    { width: W, height: H, display: 'flex', position: 'relative', backgroundColor: INK, fontFamily: 'Isophase Sans' },
     ...children,
   );
 }
@@ -135,11 +135,11 @@ const TERTIARY = '#9EA1AC';
 // shows the one real command the page is about under a hairline. One weight of
 // headline, one color: nothing lit, nothing glowing.
 
-// Host Grotesk Bold averages under 0.55em a character; JetBrains Mono's
+// Isophase Sans Bold averages about 0.50em a character, under 0.55em; JetBrains Mono's
 // advance is exactly 0.6em. Satori clips nothing and reports nothing, so the
 // layout is measured here from the same numbers it is drawn with, and a card
 // that would not fit fails the build instead of shipping cut off.
-const GROTESK = 0.55;
+const SANS = 0.55;
 const MONO = 0.6;
 const LEAD = 0.98;
 
@@ -154,7 +154,7 @@ function wrap(text: string, size: number, width: number): number {
     the next sits nearly empty. Headlines are a handful of words, so trying
     every break is cheap. */
 function balance(words: string[], size: number, width: number): string[] {
-  const perLine = Math.floor(width / (size * GROTESK));
+  const perLine = Math.floor(width / (size * SANS));
   const len = (ws: string[]) => ws.join(' ').length;
   if (!words.length) return [];
   let fewest = 1;
@@ -398,7 +398,7 @@ async function home(card: Card): Promise<Node> {
 
   return h(
     'div',
-    { width: W, height: H, display: 'flex', position: 'relative', backgroundColor: INK, fontFamily: 'Host Grotesk' },
+    { width: W, height: H, display: 'flex', position: 'relative', backgroundColor: INK, fontFamily: 'Isophase Sans' },
     h(
       'div',
       { position: 'absolute', top: TOP, left: PAD, display: 'flex', borderRadius: 12, overflow: 'hidden', border: HAIRLINE },

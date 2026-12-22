@@ -51,7 +51,7 @@ Guardrails:
 ## Brand Commitments
 
 - Name: Pulsar, by Arclight.
-- The Pulsar mark and its animated cuts, Host Grotesk and JetBrains Mono, and the nebula wallpaper shader (`pulsar.frag`, `theme.frag`, and the 8 looks) are core brand assets (confirmed 2026-11-20).
+- The Pulsar mark and its animated cuts, Isophase Sans and JetBrains Mono, and the nebula wallpaper shader (`pulsar.frag`, `theme.frag`, and the 8 looks) are core brand assets (confirmed 2026-11-20).
 - Voice: dry, technical, confident, honest about limits, and aligned with Nick's writing in `docs/voice.md`.
 
 ## Evidence on Hand

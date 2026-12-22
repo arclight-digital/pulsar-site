@@ -18,9 +18,9 @@ assets/brand/png/favicon-48.png
 assets/brand/png/pulsar-lockup-horizontal.png
 assets/brand/png/pulsar-mark-1024.png
 assets/fonts/JetBrains_Mono/static/JetBrainsMono-Bold.ttf
-assets/fonts/Host_Grotesk/static/HostGrotesk-Regular.ttf
-assets/fonts/Host_Grotesk/static/HostGrotesk-Bold.ttf
-assets/fonts/Host_Grotesk/OFL.txt
+assets/fonts/Isophase_Sans/static/IsophaseSans-Regular.ttf
+assets/fonts/Isophase_Sans/static/IsophaseSans-Bold.ttf
+assets/fonts/Isophase_Sans/OFL.txt
 assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf
 assets/fonts/JetBrains_Mono/OFL.txt
 assets/shaders/pulsar.frag

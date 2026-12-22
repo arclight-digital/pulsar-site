@@ -12,7 +12,7 @@
 //   stylesheet reaches into their chrome with ::part().
 // - Stacked two-line display headers stay balanced (The Balanced-Stack Rule):
 //   the shorter line is at least 75% as wide as the longer line in
-//   Host Grotesk Bold, and display-sized stacks stay at or under 6.5em per line.
+//   Isophase Sans Bold, and display-sized stacks stay at or under 6.5em per line.
 //
 // It reads src/ rather than dist/, so a failure names the file and line it
 // came from. Comments are skipped, so a rule quoted in one isn't flagged.
@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const DISPLAY_FONT = fileURLToPath(
-  new URL('../upstream/assets/fonts/Host_Grotesk/static/HostGrotesk-Bold.ttf', import.meta.url),
+  new URL('../upstream/assets/fonts/Isophase_Sans/static/IsophaseSans-Bold.ttf', import.meta.url),
 );
 const TOKENS = 'styles/tokens.css';
 const SOURCES = /\.(astro|css|ts|mjs|js)$/;
@@ -45,7 +45,7 @@ const uncomment = (text) =>
     .replace(/\/\*[\s\S]*?\*\//g, blank)
     .replace(/^([ \t]*)\/\/.*$/gm, (_, indent) => indent);
 
-/** Glyph advance width loader for Host Grotesk Bold (cmap format 4 + hmtx). */
+/** Glyph advance width loader for Isophase Sans Bold (cmap format 4 + hmtx). */
 let displayAdvance;
 function loadDisplayFont() {
   if (displayAdvance) return displayAdvance;

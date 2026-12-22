@@ -56,12 +56,12 @@
   --border-default-rgb: 143, 168, 255;
   --border-bright: rgba(143, 168, 255, 0.3);
 
-  /* the faces. Pulsar ships Host Grotesk at 400 and 700 and JetBrains Mono at
+  /* the faces. The site stages Isophase Sans at 400 and 700 and JetBrains Mono at
      400; the roles are set to weights that exist. ARC's default label face
-     (Tomorrow) is not in this brand -- labels are Host Grotesk Bold, tracked. */
-  --font-body-family: 'Host Grotesk';
+     (Tomorrow) is not in this brand -- labels are Isophase Sans Bold, tracked. */
+  --font-body-family: 'Isophase Sans';
   --font-body-weight: 400;
-  --font-label-family: 'Host Grotesk';
+  --font-label-family: 'Isophase Sans';
   --font-label-fallback: system-ui, sans-serif;
   --font-label-weight: 700;
   --font-display-weight: 700;
@@ -131,14 +131,14 @@
 /* Staged from assets/fonts by stage-assets.mjs; OFL.txt travels beside each,
    which the license requires. */
 @font-face {
-  font-family: 'Host Grotesk';
-  src: url('/assets/HostGrotesk-Regular.woff2') format('woff2');
+  font-family: 'Isophase Sans';
+  src: url('/assets/IsophaseSans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Host Grotesk';
-  src: url('/assets/HostGrotesk-Bold.woff2') format('woff2');
+  font-family: 'Isophase Sans';
+  src: url('/assets/IsophaseSans-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }

@@ -20,7 +20,7 @@ The getpulsar.dev home page (`src/pages/index.astro` -> `src/components/Home.ast
 
 THESIS: You try Pulsar on the page before you install it. Instead of a static logo hero over equal-weight feature blocks, the page puts the theme engine in the visitor's hand in the first viewport and lets real captures carry every section.
 
-OWN-WORLD: The live nebula sky and the Pulsar mark sit on ARC UI's tokens. All color comes from the active theme's two-color contract, so the page re-dyes with each pick. Real desktop and app captures appear large, with a 1px subtle border and a soft grounding shadow. Host Grotesk is used for display and prose, and JetBrains Mono is used for commands and build IDs.
+OWN-WORLD: The live nebula sky and the Pulsar mark sit on ARC UI's tokens. All color comes from the active theme's two-color contract, so the page re-dyes with each pick. Real desktop and app captures appear large, with a 1px subtle border and a soft grounding shadow. Isophase Sans is used for display and prose, and JetBrains Mono is used for commands and build IDs.
 
 STORY: The visitor sees the desktop, tries themes while the whole page follows, sees what comes set up and how rollback works, sees the Agents app and what agents can and cannot access, sees gamescale's arithmetic, and ends at Download Pulsar.
 

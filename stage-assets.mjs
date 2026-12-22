@@ -52,7 +52,7 @@ const FILES = [
 
   // both licenses travel with their fonts -- the OFL requires it, and the two
   // files have the same name at the source, so they are renamed apart here
-  ['assets/fonts/Host_Grotesk/OFL.txt', 'OFL-host-grotesk.txt'],
+  ['assets/fonts/Isophase_Sans/OFL.txt', 'OFL-isophase-sans.txt'],
   ['assets/fonts/JetBrains_Mono/OFL.txt', 'OFL-jetbrains-mono.txt'],
 
   // Committed stills: the no-WebGL and still-loading hero ground, plus the
@@ -159,8 +159,8 @@ await cp(join(SITE, 'assets-static', 'agents'), join(OUT, 'agents'), { recursive
 // (src/og/render.ts reads the TrueType files straight from upstream/: Satori
 // cannot read WOFF2.)
 const FONTS = [
-  ['assets/fonts/Host_Grotesk/static/HostGrotesk-Regular.ttf', 'HostGrotesk-Regular.woff2'],
-  ['assets/fonts/Host_Grotesk/static/HostGrotesk-Bold.ttf', 'HostGrotesk-Bold.woff2'],
+  ['assets/fonts/Isophase_Sans/static/IsophaseSans-Regular.ttf', 'IsophaseSans-Regular.woff2'],
+  ['assets/fonts/Isophase_Sans/static/IsophaseSans-Bold.ttf', 'IsophaseSans-Bold.woff2'],
   ['assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf', 'JetBrainsMono-Regular.woff2'],
 ];
 for (const [from, name] of FONTS) {

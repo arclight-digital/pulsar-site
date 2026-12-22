@@ -1,6 +1,6 @@
 ---
 name: Pulsar
-description: Ink ground, live wallpaper shader, 24 interactive desktop themes, and ruled build ledgers set in Host Grotesk and JetBrains Mono on ARC UI.
+description: Ink ground, live wallpaper shader, 24 interactive desktop themes, and ruled build ledgers set in Isophase Sans and JetBrains Mono on ARC UI.
 colors:
   ink: "#0b0e1a"
   deep: "#241f3d"
@@ -30,50 +30,50 @@ colors:
   chip-line: "rgba(143, 168, 255, 0.14)"
 typography:
   display:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "clamp(2.4rem, 6.5vw, 4.25rem)"
     fontWeight: 700
     lineHeight: 0.98
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "clamp(28px, 3vw, 36px)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   title:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "clamp(18px, 1.5vw, 20px)"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   lede:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "clamp(18px, 1.5vw, 20px)"
     fontWeight: 400
     lineHeight: 1.7
   body:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 400
     lineHeight: 1.7
   hint:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.7
   label:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 700
     letterSpacing: "2px"
   label-inline:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "10px"
     fontWeight: 700
     letterSpacing: "2px"
   wordmark:
-    fontFamily: "Host Grotesk, system-ui, sans-serif"
+    fontFamily: "Isophase Sans, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 700
     lineHeight: 1
@@ -138,11 +138,11 @@ Hard constraints carried from ARC and `PRODUCT.md`:
 - No colored left borders or side bars for state.
 - No literal font families outside `styles/tokens.css`, and no `--shadow-*` drop-shadow tokens.
 - No motion without a state change to explain it.
-- Stacked two-line display headers stay punchy and visually even (shorter line at least 75% of the longer line in Host Grotesk Bold, max 6.5em per line so neither line wraps onto a third).
+- Stacked two-line display headers stay punchy and visually even (shorter line at least 75% of the longer line in Isophase Sans Bold, max 6.5em per line so neither line wraps onto a third).
 
 **Key Characteristics:**
 - Ink-blue-black ground with cyan and periwinkle accents on dark. Violet is the single accent on light, chosen for contrast.
-- One display face at two weights (Host Grotesk 400/700) and one mono face (JetBrains Mono 400). Labels are Host Grotesk Bold tracked, overriding ARC's default Tomorrow.
+- One display face at two weights (Isophase Sans 400/700) and one mono face (JetBrains Mono 400). Labels are Isophase Sans Bold tracked, overriding ARC's default Tomorrow.
 - The wallpaper shader and its pre-rendered stills supply the hero and footer sky. The other rasters are OS outputs: theme renders, desktop screenshots, and the Agents app capture.
 - Code blocks (`arc-code-block`, `arc-code-group`) and the footer are pinned dark in both themes (`theme-fixed-dark`). The top bar follows the page's light or dark theme everywhere.
 - Hover and emphasis rely on `--glow-xs`, `--glow-sm`, and `--glow-hover` on the accent color rather than thicker borders.
@@ -177,11 +177,11 @@ Six named brand colors map per theme onto ARC's accent, surface, text, and borde
 
 ## Typography
 
-**Display Font:** Host Grotesk 700 (fallback `system-ui, sans-serif`)
-**Body Font:** Host Grotesk 400 (same fallback)
-**Label / Mono Font:** JetBrains Mono 400 (fallback `ui-monospace, monospace`). Labels use Host Grotesk 700, uppercase, tracked.
+**Display Font:** Isophase Sans 700 (fallback `system-ui, sans-serif`)
+**Body Font:** Isophase Sans 400 (same fallback)
+**Label / Mono Font:** JetBrains Mono 400 (fallback `ui-monospace, monospace`). Labels use Isophase Sans 700, uppercase, tracked.
 
-**Character:** One grotesk at two weights handles prose and headings. Everything a machine produced (package names, versions, digests, filenames, commands, timeline stage names) uses monospace. Display headlines sit tight with negative tracking. Labels are small, bold, and widely tracked. The wordmark stretches that label treatment to `0.3em`.
+**Character:** One sans at two weights handles prose and headings. Everything a machine produced (package names, versions, digests, filenames, commands, timeline stage names) uses monospace. Display headlines sit tight with negative tracking. Labels are small, bold, and widely tracked. The wordmark stretches that label treatment to `0.3em`.
 
 ### Hierarchy
 - **Display** (700, `clamp(2.4rem, 6.5vw, 4.25rem)`, 0.98, -0.03em): hero wordmark, stacked home statements (`.statement` with a block `.lift` accent line at `clamp(2.4rem, 5.2vw, 4.25rem)`), and display stats on the home page and changelog. Balanced wrap with `overflow-wrap: anywhere` for long package names.
@@ -197,13 +197,13 @@ Six named brand colors map per theme onto ARC's accent, surface, text, and borde
 - **Mono caption** (400, `--text-xs`, 0.02em, `--text-muted`): captions above or below code blocks (such as `"Verify the checksum manifest and ISO:"`).
 
 ### Named Rules
-**The Machine-Wrote-It Rule.** Anything a build, shell, or package manager produced is set in `--font-mono`: package names, versions, digests, filenames, commands, and timeline stage names. Prose about it uses Host Grotesk.
+**The Machine-Wrote-It Rule.** Anything a build, shell, or package manager produced is set in `--font-mono`: package names, versions, digests, filenames, commands, and timeline stage names. Prose about it uses Isophase Sans.
 
 **The Type-Context Rule.** Text uses an ARC context (`--label-*`, `--label-inline-*`, `--heading-lh`, `--glyph-lh`, `--body-*`) or a `--text-*` step. Do not write typeface names outside `src/styles/tokens.css` (enforced by `integrations/design-rules.mjs`).
 
 **The Whole-Version Rule.** A version transition prints both versions in full. Shared head and tail parts dim to ghost, and the moving part of the target lifts to accent. Never factor out shared parts.
 
-**The Balanced-Stack Rule.** A stacked two-line display headline (such as `.statement` with a block `.lift` accent line) stays punchy and visually even: the shorter line is at least 75% as wide as the longer line in Host Grotesk Bold, and neither line exceeds 6.5em so it never wraps onto a third line in a split column (enforced by `integrations/design-rules.mjs`).
+**The Balanced-Stack Rule.** A stacked two-line display headline (such as `.statement` with a block `.lift` accent line) stays punchy and visually even: the shorter line is at least 75% as wide as the longer line in Isophase Sans Bold, and neither line exceeds 6.5em so it never wraps onto a third line in a split column (enforced by `integrations/design-rules.mjs`).
 
 ## Layout
 
@@ -279,7 +279,7 @@ Every authored transition uses `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`). D
 - **Do** open chapters with `h2` -> `.lede` (62ch) -> content -> `.hint` or `.more` inside `<section class="chapter">`.
 - **Do** declare light-theme overrides twice, under `[data-theme='light']` and `@media (prefers-color-scheme: light) [data-theme='auto']`, mirroring ARC's structure.
 - **Do** guard motion with `prefers-reduced-motion` and use `--ease-out` for every transition.
-- **Do** keep marketing display headers punchy and balance stacked two-line display headers so both lines sit within 75% of each other's rendered width in Host Grotesk Bold (max 6.5em per line).
+- **Do** keep marketing display headers punchy and balance stacked two-line display headers so both lines sit within 75% of each other's rendered width in Isophase Sans Bold (max 6.5em per line).
 
 ### Don't
 - **Don't** mark state with a colored left border, an active-edge bar, or a side stripe on an alert (`integrations/design-rules.mjs` fails the build).
