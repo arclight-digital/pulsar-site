@@ -22,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 
 const SRC = fileURLToPath(new URL('../src/', import.meta.url));
 const DISPLAY_FONT = fileURLToPath(
-  new URL('../upstream/assets/fonts/Isophase_Sans/static/IsophaseSans-Bold.ttf', import.meta.url),
+  new URL('../assets-static/fonts/isophase-sans/IsophaseSans-Bold.ttf', import.meta.url),
 );
 const TOKENS = 'styles/tokens.css';
 const SOURCES = /\.(astro|css|ts|mjs|js)$/;

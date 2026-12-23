@@ -47,7 +47,7 @@ const CACHE = [
   // content-hashed names: Vite's bundles, arc-dsd's stylesheets
   ['/_astro/*', YEAR],
   ['/_arc/*', YEAR],
-  // brand marks, favicons, fonts, the hero's stills: fixed names the CSS and
+  // brand marks, favicons, the hero's stills: fixed names the CSS and
   // the preloads must agree on, so they are not versioned
   ['/assets/*', DAY],
   // the theme showcase's pictures, ~20 MB: every URL carries ?v=<content

@@ -52,7 +52,7 @@ const FILES = [
 
   // both licenses travel with their fonts -- the OFL requires it, and the two
   // files have the same name at the source, so they are renamed apart here
-  ['assets/fonts/Isophase_Sans/OFL.txt', 'OFL-isophase-sans.txt'],
+  ['./assets-static/fonts/isophase-sans/OFL.txt', 'OFL-isophase-sans.txt'],
   ['assets/fonts/JetBrains_Mono/OFL.txt', 'OFL-jetbrains-mono.txt'],
 
   // Committed stills: the no-WebGL and still-loading hero ground, plus the
@@ -154,17 +154,23 @@ await cp(join(SITE, 'assets-static', 'agents'), join(OUT, 'agents'), { recursive
   throw new Error(`cannot stage assets-static/agents: ${cause.message}`, { cause });
 });
 
-// The two faces the page sets itself in, as WOFF2: the OS ships TrueType,
-// which is ~2.7x the bytes over the wire, and every page preloads all three.
-// (src/og/render.ts reads the TrueType files straight from upstream/: Satori
-// cannot read WOFF2.)
+// The faces the page sets itself in, as WOFF2: TrueType is ~2.7x the bytes
+// over the wire. They go to src/fonts/ (gitignored), not public/, so Vite
+// gives each a content-hashed /_astro/ URL from tokens.css and the preloads
+// in Base.astro: browsers keep them for a year, and a new cut is a new URL.
+// Isophase Sans is Arclight's own font, vendored in assets-static/ from its
+// release (pulsar-sans v1.300); JetBrains Mono comes from the OS repo.
+// (src/og/render.ts and integrations/design-rules.mjs read the TrueType files
+// directly: Satori cannot read WOFF2.)
 const FONTS = [
-  ['assets/fonts/Isophase_Sans/static/IsophaseSans-Regular.ttf', 'IsophaseSans-Regular.woff2'],
-  ['assets/fonts/Isophase_Sans/static/IsophaseSans-Bold.ttf', 'IsophaseSans-Bold.woff2'],
+  ['./assets-static/fonts/isophase-sans/IsophaseSans-Regular.ttf', 'IsophaseSans-Regular.woff2'],
+  ['./assets-static/fonts/isophase-sans/IsophaseSans-Bold.ttf', 'IsophaseSans-Bold.woff2'],
   ['assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf', 'JetBrainsMono-Regular.woff2'],
 ];
+const FONT_OUT = join(SITE, 'src', 'fonts');
+await mkdir(FONT_OUT, { recursive: true });
 for (const [from, name] of FONTS) {
-  await writeFile(join(OUT, name), await woff2(await readFile(join(REPO, from))));
+  await writeFile(join(FONT_OUT, name), await woff2(await readFile(from.startsWith('./') ? join(SITE, from) : join(REPO, from))));
 }
 
 // /favicon.ico: browsers and crawlers ask for it whatever the <link>s say, and
@@ -208,4 +214,4 @@ for (const f of (await files(join(OUT, 'themes'))).sort()) {
 }
 await writeFile(join(SITE, 'src', 'data', 'asset-versions.json'), JSON.stringify(versions, null, 1) + '\n');
 
-console.log(`staged ${FILES.length + FONTS.length + 1} assets, favicon.ico and the theme showcase (${Object.keys(versions).length} versioned) into public/assets`);
+console.log(`staged ${FILES.length + 1} assets, favicon.ico and the theme showcase (${Object.keys(versions).length} versioned) into public/assets, and ${FONTS.length} fonts into src/fonts`);

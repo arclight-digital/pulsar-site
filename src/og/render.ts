@@ -57,7 +57,7 @@ function asset(...parts: string[]): Buffer {
 
 const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toString('base64')}`;
 
-const IS = join(REPO, 'assets', 'fonts', 'Isophase_Sans', 'static');
+const IS = join(SITE, 'assets-static', 'fonts', 'isophase-sans');
 const JB = join(REPO, 'assets', 'fonts', 'JetBrains_Mono', 'static');
 const FONTS = [
   { name: 'Isophase Sans', data: asset(IS, 'IsophaseSans-Bold.ttf'), weight: 700 as const, style: 'normal' as const },

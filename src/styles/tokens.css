@@ -128,23 +128,23 @@
   }
 }
 
-/* Staged from assets/fonts by stage-assets.mjs; OFL.txt travels beside each,
-   which the license requires. */
+/* Staged into src/fonts by stage-assets.mjs, so Vite hashes their URLs.
+   Each font's OFL.txt ships in /assets, which the license requires. */
 @font-face {
   font-family: 'Isophase Sans';
-  src: url('/assets/IsophaseSans-Regular.woff2') format('woff2');
+  src: url('../fonts/IsophaseSans-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: 'Isophase Sans';
-  src: url('/assets/IsophaseSans-Bold.woff2') format('woff2');
+  src: url('../fonts/IsophaseSans-Bold.woff2') format('woff2');
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: 'JetBrains Mono';
-  src: url('/assets/JetBrainsMono-Regular.woff2') format('woff2');
+  src: url('../fonts/JetBrainsMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }

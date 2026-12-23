@@ -10,6 +10,7 @@ node_modules/
 public/assets/
 public/favicon.ico
 src/data/asset-versions.json
+src/fonts/
 
 # Editor state.
 .idea/
