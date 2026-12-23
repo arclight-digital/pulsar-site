@@ -17,9 +17,6 @@ assets/brand/png/favicon-48.png
 # the share cards (src/og/render.ts)
 assets/brand/png/pulsar-lockup-horizontal.png
 assets/brand/png/pulsar-mark-1024.png
-assets/fonts/JetBrains_Mono/static/JetBrainsMono-Bold.ttf
-assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf
-assets/fonts/JetBrains_Mono/OFL.txt
 assets/shaders/pulsar.frag
 # the live sky recolors this per theme, with the uniforms publish.sh writes
 # to upstream/theme-uniforms.json (scripts/render-theme-wallpapers.py --uniforms)

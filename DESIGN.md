@@ -1,6 +1,6 @@
 ---
 name: Pulsar
-description: Ink ground, live wallpaper shader, 24 interactive desktop themes, and ruled build ledgers set in Isophase Sans and JetBrains Mono on ARC UI.
+description: Ink ground, live wallpaper shader, 24 interactive desktop themes, and ruled build ledgers set in Isophase Sans and Isophase Mono on ARC UI.
 colors:
   ink: "#0b0e1a"
   deep: "#241f3d"
@@ -79,11 +79,11 @@ typography:
     lineHeight: 1
     letterSpacing: "0.3em"
   mono:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Isophase Mono, ui-monospace, monospace"
     fontSize: "16px"
     fontWeight: 400
   mono-caption:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Isophase Mono, ui-monospace, monospace"
     fontSize: "12px"
     fontWeight: 400
     letterSpacing: "0.02em"
@@ -142,7 +142,7 @@ Hard constraints carried from ARC and `PRODUCT.md`:
 
 **Key Characteristics:**
 - Ink-blue-black ground with cyan and periwinkle accents on dark. Violet is the single accent on light, chosen for contrast.
-- One display face at two weights (Isophase Sans 400/700) and one mono face (JetBrains Mono 400). Labels are Isophase Sans Bold tracked, overriding ARC's default Tomorrow.
+- One display face at two weights (Isophase Sans 400/700) and one mono face (Isophase Mono 400). Labels are Isophase Sans Bold tracked, overriding ARC's default Tomorrow.
 - The wallpaper shader and its pre-rendered stills supply the hero and footer sky. The other rasters are OS outputs: theme renders, desktop screenshots, and the Agents app capture.
 - Code blocks (`arc-code-block`, `arc-code-group`) and the footer are pinned dark in both themes (`theme-fixed-dark`). The top bar follows the page's light or dark theme everywhere.
 - Hover and emphasis rely on `--glow-xs`, `--glow-sm`, and `--glow-hover` on the accent color rather than thicker borders.
@@ -179,7 +179,7 @@ Six named brand colors map per theme onto ARC's accent, surface, text, and borde
 
 **Display Font:** Isophase Sans 700 (fallback `system-ui, sans-serif`)
 **Body Font:** Isophase Sans 400 (same fallback)
-**Label / Mono Font:** JetBrains Mono 400 (fallback `ui-monospace, monospace`). Labels use Isophase Sans 700, uppercase, tracked.
+**Label / Mono Font:** Isophase Mono 400 (fallback `ui-monospace, monospace`). Labels use Isophase Sans 700, uppercase, tracked.
 
 **Character:** One sans at two weights handles prose and headings. Everything a machine produced (package names, versions, digests, filenames, commands, timeline stage names) uses monospace. Display headlines sit tight with negative tracking. Labels are small, bold, and widely tracked. The wordmark stretches that label treatment to `0.3em`.
 

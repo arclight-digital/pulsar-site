@@ -53,7 +53,7 @@ const FILES = [
   // both licenses travel with their fonts -- the OFL requires it, and the two
   // files have the same name at the source, so they are renamed apart here
   ['./assets-static/fonts/isophase-sans/OFL.txt', 'OFL-isophase-sans.txt'],
-  ['assets/fonts/JetBrains_Mono/OFL.txt', 'OFL-jetbrains-mono.txt'],
+  ['./assets-static/fonts/isophase-mono/OFL.txt', 'OFL-isophase-mono.txt'],
 
   // Committed stills: the no-WebGL and still-loading hero ground, plus the
   // gamescale icon. The one place rendered output lives in git -- nebula is
@@ -158,14 +158,14 @@ await cp(join(SITE, 'assets-static', 'agents'), join(OUT, 'agents'), { recursive
 // over the wire. They go to src/fonts/ (gitignored), not public/, so Vite
 // gives each a content-hashed /_astro/ URL from tokens.css and the preloads
 // in Base.astro: browsers keep them for a year, and a new cut is a new URL.
-// Isophase Sans is Arclight's own font, vendored in assets-static/ from its
-// release (pulsar-sans v1.300); JetBrains Mono comes from the OS repo.
+// Isophase Sans and Isophase Mono are Arclight's own fonts, vendored in
+// assets-static/ from their releases (pulsar-sans v1.301 and mono-v1.000).
 // (src/og/render.ts and integrations/design-rules.mjs read the TrueType files
 // directly: Satori cannot read WOFF2.)
 const FONTS = [
   ['./assets-static/fonts/isophase-sans/IsophaseSans-Regular.ttf', 'IsophaseSans-Regular.woff2'],
   ['./assets-static/fonts/isophase-sans/IsophaseSans-Bold.ttf', 'IsophaseSans-Bold.woff2'],
-  ['assets/fonts/JetBrains_Mono/static/JetBrainsMono-Regular.ttf', 'JetBrainsMono-Regular.woff2'],
+  ['./assets-static/fonts/isophase-mono/IsophaseMono-Regular.ttf', 'IsophaseMono-Regular.woff2'],
 ];
 const FONT_OUT = join(SITE, 'src', 'fonts');
 await mkdir(FONT_OUT, { recursive: true });

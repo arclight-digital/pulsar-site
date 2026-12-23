@@ -58,12 +58,12 @@ function asset(...parts: string[]): Buffer {
 const dataUri = (mime: string, buf: Buffer) => `data:${mime};base64,${buf.toString('base64')}`;
 
 const IS = join(SITE, 'assets-static', 'fonts', 'isophase-sans');
-const JB = join(REPO, 'assets', 'fonts', 'JetBrains_Mono', 'static');
+const IM = join(SITE, 'assets-static', 'fonts', 'isophase-mono');
 const FONTS = [
   { name: 'Isophase Sans', data: asset(IS, 'IsophaseSans-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
   { name: 'Isophase Sans', data: asset(IS, 'IsophaseSans-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
-  { name: 'JetBrains Mono', data: asset(JB, 'JetBrainsMono-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
-  { name: 'JetBrains Mono', data: asset(JB, 'JetBrainsMono-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
+  { name: 'Isophase Mono', data: asset(IM, 'IsophaseMono-Regular.ttf'), weight: 400 as const, style: 'normal' as const },
+  { name: 'Isophase Mono', data: asset(IM, 'IsophaseMono-Bold.ttf'), weight: 700 as const, style: 'normal' as const },
 ];
 
 // The authored horizontal lockup, drawn as-is: the card is a placement of
@@ -135,7 +135,7 @@ const TERTIARY = '#9EA1AC';
 // shows the one real command the page is about under a hairline. One weight of
 // headline, one color: nothing lit, nothing glowing.
 
-// Isophase Sans Bold averages about 0.50em a character, under 0.55em; JetBrains Mono's
+// Isophase Sans Bold averages about 0.50em a character, under 0.55em; Isophase Mono's
 // advance is exactly 0.6em. Satori clips nothing and reports nothing, so the
 // layout is measured here from the same numbers it is drawn with, and a card
 // that would not fit fails the build instead of shipping cut off.
@@ -241,7 +241,7 @@ function strip(line: Line, width: number, icon?: string): Node {
       width,
       paddingTop: 22,
       borderTop: HAIRLINE,
-      fontFamily: 'JetBrains Mono',
+      fontFamily: 'Isophase Mono',
       whiteSpace: 'pre',
     },
     icon ? img(GAMESCALE, STRIP_ICON, STRIP_ICON, { marginRight: 16 }) : null,
@@ -270,7 +270,7 @@ function buildStrip(width: number): Node {
       width,
       paddingTop: 22,
       borderTop: HAIRLINE,
-      fontFamily: 'JetBrains Mono',
+      fontFamily: 'Isophase Mono',
     },
     h('span', { color: STAR, fontSize: 30 }, version),
     h('span', { color: MUTED, fontSize: 28 }, `${tally} · ${buildDate}`),
@@ -284,7 +284,7 @@ function topRow(card: Card): Node {
     lockup(48),
     h(
       'div',
-      { display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 26, color: MUTED },
+      { display: 'flex', fontFamily: 'Isophase Mono', fontSize: 26, color: MUTED },
       `${SITE_HOST}${card.path === '/' ? '' : card.path}`,
     ),
   );
@@ -326,7 +326,7 @@ async function inner(card: Card): Promise<Node> {
   else if (v.kind === 'portrait') {
     visual = h(
       'div',
-      { display: 'flex', width, paddingTop: 22, borderTop: HAIRLINE, fontFamily: 'JetBrains Mono', fontSize: 30, color: MUTED },
+      { display: 'flex', width, paddingTop: 22, borderTop: HAIRLINE, fontFamily: 'Isophase Mono', fontSize: 30, color: MUTED },
       v.links.join('  ·  '),
     );
   } else throw new Error(`og: card "${card.slug}" has a visual only the home card draws`);
@@ -427,7 +427,7 @@ async function home(card: Card): Promise<Node> {
     // the address on the lockup's line, clear of the subline's width
     h(
       'div',
-      { position: 'absolute', top: 58, right: PAD, display: 'flex', fontFamily: 'JetBrains Mono', fontSize: 26, color: MUTED },
+      { position: 'absolute', top: 58, right: PAD, display: 'flex', fontFamily: 'Isophase Mono', fontSize: 26, color: MUTED },
       `${SITE_HOST}${card.path === '/' ? '' : card.path}`,
     ),
   );

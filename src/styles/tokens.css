@@ -56,7 +56,7 @@
   --border-default-rgb: 143, 168, 255;
   --border-bright: rgba(143, 168, 255, 0.3);
 
-  /* the faces. The site stages Isophase Sans at 400 and 700 and JetBrains Mono at
+  /* the faces. The site stages Isophase Sans at 400 and 700 and Isophase Mono at
      400; the roles are set to weights that exist. ARC's default label face
      (Tomorrow) is not in this brand -- labels are Isophase Sans Bold, tracked. */
   --font-body-family: 'Isophase Sans';
@@ -65,7 +65,7 @@
   --font-label-fallback: system-ui, sans-serif;
   --font-label-weight: 700;
   --font-display-weight: 700;
-  --font-mono-family: 'JetBrains Mono';
+  --font-mono-family: 'Isophase Mono';
 
   /* The terminal family is dark in both themes -- these are terminals, not
      cards. Text on that dark chip needs its own muted value, or it inherits
@@ -143,8 +143,8 @@
   font-display: swap;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../fonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-family: 'Isophase Mono';
+  src: url('../fonts/IsophaseMono-Regular.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }
