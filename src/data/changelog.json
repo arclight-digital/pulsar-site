@@ -1,99 +1,164 @@
 {
-  "generated": "2026-12-22T04:01:25Z",
+  "generated": "2026-12-23T08:17:07Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:7b6af492fc1b171cc086d2e81a122411f6ba37d79fa036f821039211375ed725",
-    "digest": "sha256:7b6af492fc1b171cc086d2e81a122411f6ba37d79fa036f821039211375ed725"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:9e1463c0eeb1affaaa891ec010a53f1b2e6cdc38a195cae802cd79f425cd0828",
     "digest": "sha256:9e1463c0eeb1affaaa891ec010a53f1b2e6cdc38a195cae802cd79f425cd0828"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:252b9edd4021bd93bf61c3bb6e4e2312efab86d088037a924ea4099d7bb49b13",
+    "digest": "sha256:252b9edd4021bd93bf61c3bb6e4e2312efab86d088037a924ea4099d7bb49b13"
+  },
   "summary": {
     "added": 0,
-    "removed": 0,
-    "upgraded": 13,
+    "removed": 1,
+    "upgraded": 23,
     "downgraded": 0,
     "changed": 0
   },
   "added": [],
-  "removed": [],
+  "removed": [
+    {
+      "name": "perl-AutoLoader",
+      "version": "0:5.74-527.fc45"
+    }
+  ],
   "changed": [
     {
-      "name": "grub2-common",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "crun",
+      "from": "1.31-1.fc45",
+      "to": "1.32-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-efi-ia32",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "ibus-typing-booster",
+      "from": "2.31.6-1.fc45",
+      "to": "2.31.7-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-efi-x64",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "kernel",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-pc",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "kernel-core",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-pc-modules",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "kernel-devel",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-tools",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "kernel-modules",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "grub2-tools-minimal",
-      "from": "1:2.12-83.fc45",
-      "to": "1:2.12-84.fc45",
+      "name": "kernel-modules-core",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "llvm-filesystem",
-      "from": "23.1.6-1.fc45",
-      "to": "23.1.8-2.fc45",
+      "name": "kernel-modules-extra",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "llvm-libs",
-      "from": "23.1.6-1.fc45",
-      "to": "23.1.8-2.fc45",
+      "name": "kernel-tools",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "mise",
-      "from": "2026.12.14-1",
-      "to": "2026.12.15-1",
+      "name": "kernel-tools-libs",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "selinux-policy",
-      "from": "45.33-1.fc45",
-      "to": "45.34-1.fc45",
+      "name": "libnbd",
+      "from": "1.25.9-1.fc45",
+      "to": "1.25.9-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "selinux-policy-targeted",
-      "from": "45.33-1.fc45",
-      "to": "45.34-1.fc45",
+      "name": "nbdkit",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "sos",
-      "from": "4.12.1-1.fc45",
-      "to": "4.12.2-1.fc45",
+      "name": "nbdkit-basic-filters",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nbdkit-basic-plugins",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nbdkit-curl-plugin",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nbdkit-selinux",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nbdkit-server",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nbdkit-ssh-plugin",
+      "from": "1.48.1-2.fc45",
+      "to": "1.48.1-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "perf",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "perl-Net-SSLeay",
+      "from": "1.96-5.fc45",
+      "to": "2.00-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-perf",
+      "from": "7.3.9-300.fc45",
+      "to": "7.3.10-300.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "xen-libs",
+      "from": "4.21.3-2.fc45",
+      "to": "4.21.3-3.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "xen-licenses",
+      "from": "4.21.3-2.fc45",
+      "to": "4.21.3-3.fc45",
       "direction": "upgraded"
     }
   ]
