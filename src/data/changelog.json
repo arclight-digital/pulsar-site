@@ -1,423 +1,156 @@
 {
-  "generated": "2026-12-24T04:02:32Z",
+  "generated": "2026-12-25T04:06:59Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:252b9edd4021bd93bf61c3bb6e4e2312efab86d088037a924ea4099d7bb49b13",
-    "digest": "sha256:252b9edd4021bd93bf61c3bb6e4e2312efab86d088037a924ea4099d7bb49b13"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:b68f0f435f25532bd9f91124b2655d162bf7d798be6a24a15583e04088ebdb1b",
     "digest": "sha256:b68f0f435f25532bd9f91124b2655d162bf7d798be6a24a15583e04088ebdb1b"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:a437eab60abdbf914b5f807412bfcb1ab0e2c68e70b364513cf1c5d99b632597",
+    "digest": "sha256:a437eab60abdbf914b5f807412bfcb1ab0e2c68e70b364513cf1c5d99b632597"
+  },
   "summary": {
-    "added": 0,
+    "added": 2,
     "removed": 0,
-    "upgraded": 67,
+    "upgraded": 21,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [],
+  "added": [
+    {
+      "name": "hwinfo-libs",
+      "version": "23.2-9.fc45"
+    },
+    {
+      "name": "libx86emu",
+      "version": "3.7-4.fc45"
+    }
+  ],
   "removed": [],
   "changed": [
     {
-      "name": "bootupd",
-      "from": "0.3.2-1.fc45",
-      "to": "0.4.1-1.fc45",
+      "name": "apr",
+      "from": "1.7.6-6.fc45",
+      "to": "1.7.6-8.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "brlapi",
-      "from": "0.8.8-9.fc45",
-      "to": "0.8.8-10.fc45",
+      "name": "git-core",
+      "from": "2.56.1-1.fc45",
+      "to": "2.98.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "brltty",
-      "from": "6.9.1-9.fc45",
-      "to": "6.9.1-10.fc45",
+      "name": "git-core-doc",
+      "from": "2.56.1-1.fc45",
+      "to": "2.98.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "firefox",
-      "from": "162.0-1.fc45",
-      "to": "162.0.2-1.fc45",
+      "name": "git-credential-libsecret",
+      "from": "2.56.1-1.fc45",
+      "to": "2.98.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "firefox-langpacks",
-      "from": "162.0-1.fc45",
-      "to": "162.0.2-1.fc45",
+      "name": "hplip",
+      "from": "3.26.6-3.fc45",
+      "to": "3.26.10-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libopenmpt",
-      "from": "0.8.10-1.fc45",
-      "to": "0.8.11-1.fc45",
+      "name": "hplip-common",
+      "from": "3.26.6-3.fc45",
+      "to": "3.26.10-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "librados2",
-      "from": "2:21.2.0-3.fc45",
-      "to": "2:21.2.1-1.fc45",
+      "name": "hplip-libs",
+      "from": "3.26.6-3.fc45",
+      "to": "3.26.10-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "librbd1",
-      "from": "2:21.2.0-3.fc45",
-      "to": "2:21.2.1-1.fc45",
+      "name": "jxrlib",
+      "from": "1.4.9-1.fc45",
+      "to": "1.4.10-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "lame-libs",
+      "from": "4.0-1.fc45",
+      "to": "4.1-2.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libsane-hpaio",
+      "from": "3.26.6-3.fc45",
+      "to": "3.26.10-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libsodium",
+      "from": "1.0.22-2.fc45",
+      "to": "1.0.23-2.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.15-1",
-      "to": "2026.12.16-1",
+      "from": "2026.12.16-1",
+      "to": "2026.12.17-1",
       "direction": "upgraded"
     },
     {
-      "name": "nbdkit",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
+      "name": "ntfs-3g",
+      "from": "2:2026.2.25-3.fc45",
+      "to": "2:2026.12.17-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nbdkit-basic-filters",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
+      "name": "ntfs-3g-libs",
+      "from": "2:2026.2.25-3.fc45",
+      "to": "2:2026.12.17-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nbdkit-basic-plugins",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
+      "name": "ntfs-3g-system-compression",
+      "from": "1.1-3.fc45",
+      "to": "1.1-7.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nbdkit-curl-plugin",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
+      "name": "ntfsprogs",
+      "from": "2:2026.2.25-3.fc45",
+      "to": "2:2026.12.17-2.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "nbdkit-selinux",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "nbdkit-server",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "nbdkit-ssh-plugin",
-      "from": "1.48.1-3.fc45",
-      "to": "1.48.2-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "perl-File-Path",
-      "from": "2.23-1.fc45",
-      "to": "2.24-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "python3-brlapi",
-      "from": "0.8.8-9.fc45",
-      "to": "0.8.8-10.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-audio-alsa",
+      "name": "qemu-guest-agent",
       "from": "2:11.1.3-1.fc45",
       "to": "2:11.1.4-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "qemu-audio-dbus",
+      "name": "qemu-user-static-aarch64",
       "from": "2:11.1.3-1.fc45",
       "to": "2:11.1.4-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "qemu-audio-jack",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
+      "name": "realmd",
+      "from": "0.17.1-21.fc45",
+      "to": "0.17.1-23.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "qemu-audio-oss",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
+      "name": "selinux-policy",
+      "from": "45.34-1.fc45",
+      "to": "45.35-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "qemu-audio-pa",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-audio-pipewire",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-audio-sdl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-audio-spice",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-blkio",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-curl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-dmg",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-iscsi",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-nfs",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-rbd",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-block-ssh",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-char-baum",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-char-spice",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-common",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-qxl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-vhost-user-gpu",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-ccw",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-gl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-pci",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-pci-gl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-pci-rutabaga",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-gpu-rutabaga",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-vga",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-vga-gl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-display-virtio-vga-rutabaga",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-uefi-vars",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-usb-host",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-usb-redirect",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-device-usb-smartcard",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-img",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-kvm",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-pr-helper",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-system-x86",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-system-x86-core",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-curses",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-egl-headless",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-gtk",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-opengl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-sdl",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-spice-app",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "qemu-ui-spice-core",
-      "from": "2:11.1.3-1.fc45",
-      "to": "2:11.1.4-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "tesseract",
-      "from": "5.5.5-1.fc45",
-      "to": "5.5.6-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "tesseract-common",
-      "from": "5.5.5-1.fc45",
-      "to": "5.5.6-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "tesseract-libs",
-      "from": "5.5.5-1.fc45",
-      "to": "5.5.6-1.fc45",
+      "name": "selinux-policy-targeted",
+      "from": "45.34-1.fc45",
+      "to": "45.35-1.fc45",
       "direction": "upgraded"
     }
   ]
