@@ -195,11 +195,11 @@ pngs.forEach((png, i) => {
 });
 await writeFile(join(SITE, 'public', 'favicon.ico'), Buffer.concat([head, ...pngs]));
 
-// A version for every theme picture, from its bytes. The showcase's 34
-// wallpapers and desktops (both sizes) are most of the site's weight, and are
-// replaced in place when a theme changes; src/data/themes.ts adds ?v=<this>
-// to each URL, so the headers can let browsers keep them for a year
-// (integrations/security-headers.mjs) and a changed picture is a new URL.
+// A version for every theme and Agents picture, from its bytes. They are
+// most of the site's weight and are replaced in place when they're retaken;
+// src/data/versioned.ts adds ?v=<this> to each URL, so the headers can let
+// browsers keep them for a year (integrations/security-headers.mjs) and a
+// changed picture is a new URL.
 async function files(dir) {
   const out = [];
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -209,9 +209,10 @@ async function files(dir) {
   return out;
 }
 const versions = {};
-for (const f of (await files(join(OUT, 'themes'))).sort()) {
+const PICTURES = [...(await files(join(OUT, 'themes'))), ...(await files(join(OUT, 'agents'))), join(OUT, 'agents-app.webp')];
+for (const f of PICTURES.sort()) {
   versions[`/${relative(join(SITE, 'public'), f)}`] = createHash('sha256').update(await readFile(f)).digest('hex').slice(0, 10);
 }
 await writeFile(join(SITE, 'src', 'data', 'asset-versions.json'), JSON.stringify(versions, null, 1) + '\n');
 
-console.log(`staged ${FILES.length + 1} assets, favicon.ico and the theme showcase (${Object.keys(versions).length} versioned) into public/assets, and ${FONTS.length} fonts into src/fonts`);
+console.log(`staged ${FILES.length + 1} assets, favicon.ico and the theme and Agents pictures (${Object.keys(versions).length} versioned) into public/assets, and ${FONTS.length} fonts into src/fonts`);

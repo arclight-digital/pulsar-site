@@ -15,3 +15,11 @@ export const versioned = (path: string) => {
   const p = unversioned(path);
   return V[p] ? `${p}?v=${V[p]}` : p;
 };
+
+// For a path written into a page: one stage-assets.mjs didn't version (a
+// typo, or a folder it doesn't hash) fails the build instead of shipping a
+// URL that the year-long cache would pin.
+export const pinned = (path: string) => {
+  if (!hasVersion(path)) throw new Error(`${path} has no content version (stage-assets.mjs hashes only the theme and Agents pictures)`);
+  return versioned(path);
+};

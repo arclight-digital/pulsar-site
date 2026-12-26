@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import BlogSky from '../components/BlogSky.astro';
 import MobileStoreButtons from '../components/MobileStoreButtons.astro';
 import { APP_ID, ORG_ID, REPO } from '../data/site';
+import { pinned } from '../data/versioned';
 
 const DESCRIPTION =
   'Built-in MCP, git snapshots, an inter-agent Inbox, a GTK 4 desktop app, and a Flutter phone and tablet app over plain tmux.';
@@ -19,25 +20,25 @@ const STATES = [
 
 const PHONE_SHOTS = [
   {
-    src: '/assets/agents/phone-sessions.webp',
+    src: pinned('/assets/agents/phone-sessions.webp'),
     title: 'Sessions',
     note: 'Projects, triage pills, QR pair',
     alt: 'Pulsar Agents phone app showing the Sessions list grouped by project, Demo machine and Pair buttons, triage pills, and Inbox count.',
   },
   {
-    src: '/assets/agents/phone-terminal.webp',
+    src: pinned('/assets/agents/phone-terminal.webp'),
     title: 'Terminal',
     note: 'Live tmux and touch keys',
     alt: 'Pulsar Agents phone app attached to a live Claude Opus 4 tmux session with a status bar and touch modifier keys.',
   },
   {
-    src: '/assets/agents/phone-changes.webp',
+    src: pinned('/assets/agents/phone-changes.webp'),
     title: 'Changes',
     note: 'Tap a line to comment or revert',
     alt: 'Pulsar Agents phone app showing unified diffs in Changes with per-file revert icons and tap-a-line commenting.',
   },
   {
-    src: '/assets/agents/phone-inbox.webp',
+    src: pinned('/assets/agents/phone-inbox.webp'),
     title: 'Inbox',
     note: 'Paste into prompt or reply',
     alt: 'Pulsar Agents phone app showing inter-agent Inbox messages with Paste into prompt and Reply buttons.',
@@ -203,9 +204,9 @@ const JSONLD = [
         </div>
 
         <figure class="desktop-hero">
-          <a class="shot-link" href="/assets/agents-app.webp">
+          <a class="shot-link" href={pinned('/assets/agents-app.webp')}>
             <img
-              src="/assets/agents-app.webp"
+              src={pinned('/assets/agents-app.webp')}
               alt="The GTK 4 Pulsar Agents desktop app: sessions grouped by project on the left, a Claude Code session in the middle fixing a flaky login test, and Changes on the right showing the diff of src/auth/login.py with a Revert File button."
               width="1800"
               height="1133"
@@ -240,7 +241,7 @@ const JSONLD = [
           <div class="mobile-id">
             <img
               class="app-icon"
-              src="/assets/agents/app-icon.webp"
+              src={pinned('/assets/agents/app-icon.webp')}
               alt="Pulsar Agents app icon"
               width="256"
               height="256"
@@ -268,9 +269,9 @@ const JSONLD = [
           <arc-tabs label="Tablet workspace screenshots">
             <arc-tab label="Changes rail">
               <figure class="tablet-frame">
-                <a class="shot-link" href="/assets/agents/tablet-workspace-dark.webp">
+                <a class="shot-link" href={pinned('/assets/agents/tablet-workspace-dark.webp')}>
                   <img
-                    src="/assets/agents/tablet-workspace-dark.webp"
+                    src={pinned('/assets/agents/tablet-workspace-dark.webp')}
                     alt="Pulsar Agents tablet workspace in dark mode showing the sessions sidebar, live Claude Opus 4 terminal, touch accessory bar, and docked Changes diff rail."
                     width="1800"
                     height="1350"
@@ -286,9 +287,9 @@ const JSONLD = [
             </arc-tab>
             <arc-tab label="Shell & Inbox">
               <figure class="tablet-frame">
-                <a class="shot-link" href="/assets/agents/tablet-shell-inbox-dark.webp">
+                <a class="shot-link" href={pinned('/assets/agents/tablet-shell-inbox-dark.webp')}>
                   <img
-                    src="/assets/agents/tablet-shell-inbox-dark.webp"
+                    src={pinned('/assets/agents/tablet-shell-inbox-dark.webp')}
                     alt="Pulsar Agents tablet workspace showing a split bottom shell in the project folder and the docked Inbox rail with Paste into prompt and Reply buttons."
                     width="1800"
                     height="1350"
@@ -304,9 +305,9 @@ const JSONLD = [
             </arc-tab>
             <arc-tab label="Light mode">
               <figure class="tablet-frame">
-                <a class="shot-link" href="/assets/agents/tablet-workspace-light.webp">
+                <a class="shot-link" href={pinned('/assets/agents/tablet-workspace-light.webp')}>
                   <img
-                    src="/assets/agents/tablet-workspace-light.webp"
+                    src={pinned('/assets/agents/tablet-workspace-light.webp')}
                     alt="Pulsar Agents tablet workspace in light mode with violet accents, sessions sidebar, dark center terminal, and light Changes diff rail."
                     width="1800"
                     height="1350"
@@ -447,9 +448,9 @@ const JSONLD = [
           </div>
 
           <figure class="inbox-shot">
-            <a class="shot-link shot-dark" href="/assets/agents/desktop-inbox-dark.webp">
+            <a class="shot-link shot-dark" href={pinned('/assets/agents/desktop-inbox-dark.webp')}>
               <img
-                src="/assets/agents/desktop-inbox-dark.webp"
+                src={pinned('/assets/agents/desktop-inbox-dark.webp')}
                 alt="The GTK 4 Agents app Inbox in dark mode showing two messages waiting for Fix the flaky login test, a cyan Paste into Agent Prompt button, and keyboard shortcuts along the bottom."
                 width="1440"
                 height="960"
@@ -457,9 +458,9 @@ const JSONLD = [
                 decoding="async"
               />
             </a>
-            <a class="shot-link shot-light" href="/assets/agents/desktop-inbox-light.webp">
+            <a class="shot-link shot-light" href={pinned('/assets/agents/desktop-inbox-light.webp')}>
               <img
-                src="/assets/agents/desktop-inbox-light.webp"
+                src={pinned('/assets/agents/desktop-inbox-light.webp')}
                 alt="The GTK 4 Agents app Inbox in light mode showing two messages waiting for Fix the flaky login test, a violet Paste into Agent Prompt button, and keyboard shortcuts along the bottom."
                 width="1440"
                 height="960"

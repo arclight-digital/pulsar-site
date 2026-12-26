@@ -53,6 +53,9 @@ const CACHE = [
   // the theme showcase's pictures, ~20 MB: every URL carries ?v=<content
   // hash> (src/data/versioned.ts), so a changed picture is a new URL
   ['/assets/themes/*', YEAR, true],
+  // the Agents pictures, the same way (pinned() in the pages that show them)
+  ['/assets/agents/*', YEAR, true],
+  ['/assets/agents-app.webp', YEAR, true],
   // share cards: re-rendered each build under the same absolute URL, which
   // outlives the deploy in every card that cites it
   ['/og/*', DAY],

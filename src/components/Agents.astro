@@ -5,6 +5,7 @@
 // that matters most (rollback covers the system, never the home folder) is in
 // the hint under them, linked.
 import MobileStoreButtons from './MobileStoreButtons.astro';
+import { pinned } from '../data/versioned';
 
 // All true on a fresh install, as you, with no password: the MCP server's
 // tools and theme_set, `flatpak install --user` and toolbox dnf (AGENTS.md
@@ -49,8 +50,8 @@ const CANT = [
   <figure class="app">
     {/* no data-zoom: the lightbox wants a theme shot's @2x twin, and this
         one is published at a single size, so it links to itself */}
-    <a href="/assets/agents-app.webp"><img
-      src="/assets/agents-app.webp"
+    <a href={pinned('/assets/agents-app.webp')}><img
+      src={pinned('/assets/agents-app.webp')}
       alt="The Agents app: sessions grouped by project on the left, a Claude Code session in the middle explaining its fix for a flaky login test, and Changes on the right with the diff."
       width="1800"
       height="1133"

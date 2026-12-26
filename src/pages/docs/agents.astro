@@ -8,6 +8,7 @@
 // this page links to rather than restates.
 import Docs from '../../layouts/Docs.astro';
 import { APP_ID, ORG_ID } from '../../data/site';
+import { pinned } from '../../data/versioned';
 
 const DESCRIPTION =
   'Install Claude Code, Codex CLI, Antigravity CLI, or opencode on Pulsar, use the Agents app and Inbox, pair a phone, run local models, and sandbox sessions.';
@@ -306,9 +307,9 @@ const TOC = [
   {/* assets-static/agents-app.webp, from the OS session's 1800x1133 capture
       (pulsar-agents-in-use.png), chosen by Nick on 2026-11-20. */}
   <figure class="shot">
-    <a href="/assets/agents-app.webp">
+    <a href={pinned('/assets/agents-app.webp')}>
       <img
-        src="/assets/agents-app.webp"
+        src={pinned('/assets/agents-app.webp')}
         alt="The Agents app: sessions grouped by project on the left, a Claude Code session in the middle explaining its fix for a flaky login test, and Changes on the right with the diff of src/auth/login.py."
         width="1800"
         height="1133"
