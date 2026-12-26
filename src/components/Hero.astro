@@ -226,6 +226,7 @@ const news = await bannerPost();
     padding: var(--space-xs) var(--space-md);
     border: 1px solid color-mix(in oklab, var(--accent-primary) 45%, transparent);
     border-radius: var(--radius-full);
+    corner-shape: round;
     background: color-mix(in oklab, var(--bg-deep) 70%, transparent);
     backdrop-filter: blur(8px);
     font-size: var(--text-sm);
@@ -255,6 +256,7 @@ const news = await bannerPost();
   @media (max-width: 40rem) {
     .news {
       border-radius: var(--radius-lg);
+      corner-shape: var(--corner-shape, round);
       text-align: left;
     }
   }

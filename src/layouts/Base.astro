@@ -143,10 +143,13 @@ const structuredData = {
 };
 // `<` escaped so no string in the graph can ever close the script element.
 const ldJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
+// <html data-corners="squircle" data-controls="round">: ARC UI's squircle
+// boxes with round pill controls, as arcui.dev. Pills and circles of the
+// site's own set corner-shape: round, or base.css would squircle them too.
 ---
 
 <!doctype html>
-<html lang="en" data-theme="auto">
+<html lang="en" data-theme="auto" data-corners="squircle" data-controls="round">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

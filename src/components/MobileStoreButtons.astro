@@ -47,14 +47,21 @@ const STORES = [
     flex-wrap: wrap;
     gap: var(--space-sm);
   }
+  /* Firefox has no corner-shape, so there both boxes take ARC's clip-path
+     squircle (base.css's --_sq-*) and draw their border as a ring in ::after:
+     a native border would show square corners under the clip. Elsewhere the
+     --_sq-* values are the plain radius and border. Only boxes nothing
+     focuses get this: the clip would cut off a focus outline. */
   .store-btn {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
     min-width: 14.25rem;
     padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-subtle);
+    border-radius: calc(var(--radius-md) * var(--_sq-br, 1));
+    clip-path: var(--_sq-clip-md, none);
+    border: 1px solid color-mix(in srgb, var(--border-subtle) calc(var(--_sq-br, 1) * 100%), transparent);
     background: var(--bg-surface);
     color: var(--text-muted);
     font-family: var(--font-body);
@@ -86,11 +93,27 @@ const STORES = [
     letter-spacing: -0.01em;
     color: var(--text-secondary);
   }
+  .store-btn::after,
+  .store-os::after {
+    content: '';
+    display: var(--_sq-ring-display, none);
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    pointer-events: none;
+    background: var(--border-subtle);
+    clip-path: var(--_sq-ring-md, none);
+  }
+  .store-os::after {
+    clip-path: var(--_sq-ring-sm, none);
+  }
   .store-os {
+    position: relative;
     margin-left: auto;
     padding: 2px 6px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-subtle);
+    border-radius: calc(var(--radius-sm) * var(--_sq-br, 1));
+    clip-path: var(--_sq-clip-sm, none);
+    border: 1px solid color-mix(in srgb, var(--border-subtle) calc(var(--_sq-br, 1) * 100%), transparent);
     font-size: var(--text-xs);
     color: var(--text-ghost);
   }

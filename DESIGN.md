@@ -88,11 +88,11 @@ typography:
     fontWeight: 400
     letterSpacing: "0.02em"
 rounded:
-  xs: "2px"
-  sm: "4px"
-  md: "10px"
-  lg: "14px"
-  xl: "20px"
+  xs: "3px"
+  sm: "5px"
+  md: "12px"
+  lg: "18px"
+  xl: "25px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -230,14 +230,14 @@ Depth comes from ARC's glow tokens on the accent color and tonal surface steps (
 
 ## Shapes
 
-Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairlines on each row top and list bottom, with no side borders and no fill. Floating controls and tags are pills (`--radius-full`): the theme picker FAB, fold summaries, badges, and swatch buttons. ARC's `--radius-md` (10px) is inherited by buttons and code blocks. The footer opens on a 2px spectrum line (`linear-gradient(90deg, cyan, peri, violet)`).
+Content lists are rectilinear and ruled: `1px solid var(--border-subtle)` hairlines on each row top and list bottom, with no side borders and no fill. Floating controls and tags are pills (`--radius-full`): the theme picker FAB, fold summaries, badges, and swatch buttons. Corners are ARC's squircles (`data-corners="squircle"` on `<html>`, `superellipse(1.55)`), with pill controls kept round (`data-controls="round"`). The site's own pills and circles set `corner-shape: round`. ARC's `--radius-md` (12px) is inherited by code blocks. Firefox has no `corner-shape`: ARC's components clip to the squircle there, and of the site's own boxes only the ones nothing focuses do, since the clip would cut off a focus outline. The rest stay circular in Firefox. The footer opens on a 2px spectrum line (`linear-gradient(90deg, cyan, peri, violet)`).
 
 ## Components
 
 39 ARC UI custom elements are registered in `src/layouts/Base.astro`, pre-rendered to declarative shadow DOM by `integrations/arc-dsd.mjs`, and hydrated by Lit. Their styling comes from ARC under Pulsar's tokens. The patterns below are the site's own light-DOM components.
 
 ### Buttons
-- **Shape:** ARC's (`--radius-md`).
+- **Shape:** ARC's round pill (`data-controls="round"`).
 - **Primary:** `<arc-button variant="primary">` for `Download Pulsar` in the hero and `Install` in the top bar.
 - **Secondary:** `<arc-button variant="secondary">` for `Read the docs` at the bottom of `#install`. The hero has no secondary button.
 - **Tertiary:** plain `<a>` links and `.more` links under chapters (accent color, underline on hover).

@@ -113,7 +113,10 @@ const JSONLD = [
   /* ---- the newest post -------------------------------------------------- */
   .lead {
     position: relative;
-    border-radius: calc(var(--radius-lg) - 1px);
+    /* the card's inside edge; in Firefox, which has no corner-shape, ARC's
+       clip-path squircle (base.css's --_sq-*) */
+    border-radius: calc((var(--radius-lg) - 1px) * var(--_sq-br, 1));
+    clip-path: var(--_sq-clip-lg-in, none);
     overflow: hidden;
   }
   .lead-text {
@@ -132,6 +135,7 @@ const JSONLD = [
     width: 3px;
     height: 3px;
     border-radius: 50%;
+    corner-shape: round;
     background: currentColor;
   }
   .lead h2 {
