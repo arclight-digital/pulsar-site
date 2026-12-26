@@ -159,7 +159,7 @@ await cp(join(SITE, 'assets-static', 'agents'), join(OUT, 'agents'), { recursive
 // gives each a content-hashed /_astro/ URL from tokens.css and the preloads
 // in Base.astro: browsers keep them for a year, and a new cut is a new URL.
 // Isophase Sans and Isophase Mono are Arclight's own fonts, vendored in
-// assets-static/ from their releases (pulsar-sans v1.303 and mono-v1.001).
+// assets-static/ from their releases (pulsar-sans v1.303 and mono-v1.002).
 // (src/og/render.ts and integrations/design-rules.mjs read the TrueType files
 // directly: Satori cannot read WOFF2.)
 const FONTS = [
