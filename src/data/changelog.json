@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-27T05:47:46Z",
+  "generated": "2026-12-27T17:40:56Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:9b6f09951e176f9d0e42ac49b2586a6c754e5ad2b95a4d04b6c93dd2f81bc441",
-    "digest": "sha256:9b6f09951e176f9d0e42ac49b2586a6c754e5ad2b95a4d04b6c93dd2f81bc441"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:ba6a4b11670591a521da61ea94e9bc1cc0c337f023d097de73fe2b690397cbc6",
     "digest": "sha256:ba6a4b11670591a521da61ea94e9bc1cc0c337f023d097de73fe2b690397cbc6"
+  },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:b30917023558bec19cda6ef55a0f10228c3b319b2f35eb6c4fe2acfaa7eb5d0f",
+    "digest": "sha256:b30917023558bec19cda6ef55a0f10228c3b319b2f35eb6c4fe2acfaa7eb5d0f"
   },
   "summary": {
     "added": 0,
     "removed": 0,
-    "upgraded": 12,
+    "upgraded": 1,
     "downgraded": 0,
     "changed": 0
   },
@@ -19,75 +19,9 @@
   "removed": [],
   "changed": [
     {
-      "name": "libsss_certmap",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libsss_idmap",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libsss_nss_idmap",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libsss_sudo",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
       "name": "mise",
-      "from": "2026.12.18-1",
-      "to": "2026.12.19-1",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ostree",
-      "from": "2026.4-1.fc45",
-      "to": "2026.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ostree-libs",
-      "from": "2026.4-1.fc45",
-      "to": "2026.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sssd-client",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sssd-common",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sssd-kcm",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sssd-krb5-common",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "sssd-nfs-idmap",
-      "from": "2.13.2-2.fc45",
-      "to": "2.13.3-1.fc45",
+      "from": "2026.12.19-1",
+      "to": "2026.12.20-1",
       "direction": "upgraded"
     }
   ]
