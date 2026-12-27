@@ -80,9 +80,9 @@ export const CARDS: Card[] = [
   {
     slug: 'agents-app',
     path: '/agents',
-    headline: 'A thin layer over tmux.',
-    sub: 'Built-in MCP, git undo, an Inbox between sessions, and SSH phone pairing.',
-    alt: 'The Pulsar logo, "A thin layer over tmux.", and a screenshot of the Pulsar Agents app showing project sessions, a Claude Code terminal, and the Changes diff pane.',
+    headline: 'Coding agents you can check on from your phone.',
+    sub: 'See which session needs you, review its changes, and put a file back.',
+    alt: 'The Pulsar logo, "Coding agents you can check on from your phone.", and a screenshot of the Pulsar Agents app showing project sessions, a Claude Code terminal, and the Changes diff pane.',
     visual: { kind: 'shot', file: 'agents-app.webp', width: 1800, height: 1133 },
   },
   {

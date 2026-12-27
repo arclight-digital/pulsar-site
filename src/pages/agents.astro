@@ -9,7 +9,7 @@ import { APP_ID, ORG_ID, REPO } from '../data/site';
 import { pinned } from '../data/versioned';
 
 const DESCRIPTION =
-  'Built-in MCP, git snapshots, an inter-agent Inbox, a GTK 4 desktop app, and a Flutter phone and tablet app over plain tmux.';
+  'Run Claude Code, Codex CLI, Antigravity CLI, and opencode on Pulsar, see which session needs you, and review its changes from your desk or phone.';
 
 const STATES = [
   { ui: 'Working', cli: 'running', tone: 'accent', desc: 'Agent active' },
@@ -179,8 +179,8 @@ const JSONLD = [
 ---
 
 <Base
-  title="Pulsar Agents | a thin layer over tmux"
-  ogTitle="Pulsar Agents | a thin layer over tmux"
+  title="Pulsar Agents | run coding agents, check in by phone"
+  ogTitle="Pulsar Agents | run coding agents, check in by phone"
   description={DESCRIPTION}
   path="/agents"
   crumb="Agents"
@@ -191,11 +191,13 @@ const JSONLD = [
     <arc-container size="lg">
       <header class="masthead">
         <h1 class="statement">
-          A thin layer <span class="lift">over tmux.</span>
+          Coding agents you can check on <span class="lift">from your phone.</span>
         </h1>
         <p class="lede">
-          Built-in MCP, git snapshots, an Inbox between sessions, a GTK 4 desktop app, and direct
-          SSH from your phone or tablet. Close any window and the tmux sessions keep going.
+          Pulsar Agents runs Claude Code, Codex CLI, Antigravity CLI, and opencode side by side, and
+          shows you which session is working and which one needs you. Read what an agent changed,
+          comment on a line, or put a file back. Each session runs in tmux on your machine, so it
+          keeps going when you close the window.
         </p>
         <div class="hero-actions">
           <arc-button href="/#install" variant="primary" size="lg">Download Pulsar</arc-button>
@@ -251,7 +253,7 @@ const JSONLD = [
             <div class="mobile-title">
               <div class="mobile-eyebrow">
                 <span class="kicker">iOS · iPadOS · Android</span>
-                <arc-badge size="sm">v0.2.0 in review</arc-badge>
+                <arc-badge size="sm">v0.7.0 in review</arc-badge>
               </div>
               <h2 id="mobile-h">Phone and tablet over direct SSH</h2>
               <p class="lede">
