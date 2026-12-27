@@ -1,17 +1,17 @@
 {
-  "generated": "2026-12-26T03:50:50Z",
+  "generated": "2026-12-27T05:47:46Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:a437eab60abdbf914b5f807412bfcb1ab0e2c68e70b364513cf1c5d99b632597",
-    "digest": "sha256:a437eab60abdbf914b5f807412bfcb1ab0e2c68e70b364513cf1c5d99b632597"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:9b6f09951e176f9d0e42ac49b2586a6c754e5ad2b95a4d04b6c93dd2f81bc441",
     "digest": "sha256:9b6f09951e176f9d0e42ac49b2586a6c754e5ad2b95a4d04b6c93dd2f81bc441"
+  },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:ba6a4b11670591a521da61ea94e9bc1cc0c337f023d097de73fe2b690397cbc6",
+    "digest": "sha256:ba6a4b11670591a521da61ea94e9bc1cc0c337f023d097de73fe2b690397cbc6"
   },
   "summary": {
     "added": 0,
     "removed": 0,
-    "upgraded": 11,
+    "upgraded": 12,
     "downgraded": 0,
     "changed": 0
   },
@@ -19,69 +19,75 @@
   "removed": [],
   "changed": [
     {
-      "name": "kernel",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "libsss_certmap",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-core",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "libsss_idmap",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-devel",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "libsss_nss_idmap",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "kernel-modules",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "kernel-modules-core",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "kernel-modules-extra",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "kernel-tools",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "kernel-tools-libs",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "libsss_sudo",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.17-1",
-      "to": "2026.12.18-1",
+      "from": "2026.12.18-1",
+      "to": "2026.12.19-1",
       "direction": "upgraded"
     },
     {
-      "name": "perf",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "ostree",
+      "from": "2026.4-1.fc45",
+      "to": "2026.8-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "python3-perf",
-      "from": "7.3.10-300.fc45",
-      "to": "7.3.11-300.fc45",
+      "name": "ostree-libs",
+      "from": "2026.4-1.fc45",
+      "to": "2026.8-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sssd-client",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sssd-common",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sssd-kcm",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sssd-krb5-common",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "sssd-nfs-idmap",
+      "from": "2.13.2-2.fc45",
+      "to": "2.13.3-1.fc45",
       "direction": "upgraded"
     }
   ]
