@@ -1,74 +1,98 @@
 {
-  "generated": "2026-12-30T04:01:38Z",
+  "generated": "2026-12-31T03:59:46Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:b2640f26933c145a4a5e8ba181ea2e026374045d96a72f1a8ae1c59b9d3ce844",
-    "digest": "sha256:b2640f26933c145a4a5e8ba181ea2e026374045d96a72f1a8ae1c59b9d3ce844"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:bcbee125cdad89ad06e5a77cc49e929350ae92988f400cd8b12969900327419c",
     "digest": "sha256:bcbee125cdad89ad06e5a77cc49e929350ae92988f400cd8b12969900327419c"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e",
+    "digest": "sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e"
+  },
   "summary": {
-    "added": 0,
-    "removed": 1,
-    "upgraded": 8,
+    "added": 1,
+    "removed": 0,
+    "upgraded": 12,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [],
-  "removed": [
+  "added": [
     {
       "name": "mesa-va-drivers-freeworld",
-      "version": "26.3.2-1.fc45"
+      "version": "26.3.3-1.fc45"
     }
   ],
+  "removed": [],
   "changed": [
     {
-      "name": "libnbd",
-      "from": "1.25.9-2.fc45",
-      "to": "1.25.10-1.fc45",
+      "name": "ImageMagick",
+      "from": "1:7.1.2.38-2.fc45",
+      "to": "1:7.1.2.39-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "librabbitmq",
-      "from": "0.18.1-1.fc45",
-      "to": "0.18.2-1.fc45",
+      "name": "ImageMagick-libs",
+      "from": "1:7.1.2.38-2.fc45",
+      "to": "1:7.1.2.39-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "passt",
-      "from": "0^20261204.ga39d958-1.fc45",
-      "to": "0^20261223.g4f22a85-1.fc45",
+      "name": "fips-provider",
+      "from": "1.5.3-2.fc45",
+      "to": "1.5.5-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "passt-selinux",
-      "from": "0^20261204.ga39d958-1.fc45",
-      "to": "0^20261223.g4f22a85-1.fc45",
+      "name": "ibus-typing-booster",
+      "from": "2.31.7-1.fc45",
+      "to": "2.31.8-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "python3-cryptography",
-      "from": "50.0.0-1.fc45",
-      "to": "51.0.1-1.fc45",
+      "name": "libvpl",
+      "from": "1:2.17.0-2.fc45",
+      "to": "1:2.18.0-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "zlib-ng",
-      "from": "2.3.3-6.fc45",
-      "to": "2.3.3-7.fc45",
+      "name": "mesa-dri-drivers",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "zlib-ng-compat",
-      "from": "2.3.3-6.fc45",
-      "to": "2.3.3-7.fc45",
+      "name": "mesa-filesystem",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "zlib-ng-compat-devel",
-      "from": "2.3.3-6.fc45",
-      "to": "2.3.3-7.fc45",
+      "name": "mesa-libEGL",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-libGL",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-libgbm",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mesa-vulkan-drivers",
+      "from": "26.3.2-2.fc45",
+      "to": "26.3.3-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "mise",
+      "from": "2026.12.21-1",
+      "to": "2026.12.22-1",
       "direction": "upgraded"
     }
   ]
