@@ -1,98 +1,51 @@
 {
-  "generated": "2026-12-31T03:59:46Z",
+  "generated": "2027-01-01T03:55:22Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:bcbee125cdad89ad06e5a77cc49e929350ae92988f400cd8b12969900327419c",
-    "digest": "sha256:bcbee125cdad89ad06e5a77cc49e929350ae92988f400cd8b12969900327419c"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e",
     "digest": "sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e"
   },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:c99663ff4c924c524d6c56d60b23cd8d5e79c44009cccc1dd1096d587e103b44",
+    "digest": "sha256:c99663ff4c924c524d6c56d60b23cd8d5e79c44009cccc1dd1096d587e103b44"
+  },
   "summary": {
-    "added": 1,
+    "added": 0,
     "removed": 0,
-    "upgraded": 12,
+    "upgraded": 5,
     "downgraded": 0,
     "changed": 0
   },
-  "added": [
-    {
-      "name": "mesa-va-drivers-freeworld",
-      "version": "26.3.3-1.fc45"
-    }
-  ],
+  "added": [],
   "removed": [],
   "changed": [
     {
-      "name": "ImageMagick",
-      "from": "1:7.1.2.38-2.fc45",
-      "to": "1:7.1.2.39-1.fc45",
+      "name": "7zip",
+      "from": "26.06-1.fc45",
+      "to": "26.07-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "ImageMagick-libs",
-      "from": "1:7.1.2.38-2.fc45",
-      "to": "1:7.1.2.39-1.fc45",
+      "name": "ibus-m17n",
+      "from": "1.4.42-1.fc45",
+      "to": "1.4.43-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "fips-provider",
-      "from": "1.5.3-2.fc45",
-      "to": "1.5.5-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "ibus-typing-booster",
-      "from": "2.31.7-1.fc45",
-      "to": "2.31.8-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "libvpl",
-      "from": "1:2.17.0-2.fc45",
-      "to": "1:2.18.0-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-dri-drivers",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-filesystem",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libEGL",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libGL",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-libgbm",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
-      "direction": "upgraded"
-    },
-    {
-      "name": "mesa-vulkan-drivers",
-      "from": "26.3.2-2.fc45",
-      "to": "26.3.3-1.fc45",
+      "name": "libnvme",
+      "from": "1.16.2-1.fc45",
+      "to": "1.17.1-1.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.21-1",
-      "to": "2026.12.22-1",
+      "from": "2026.12.22-1",
+      "to": "2026.12.23-1",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nvme-cli",
+      "from": "2.16-6.fc45",
+      "to": "2.17-1.fc45",
       "direction": "upgraded"
     }
   ]
