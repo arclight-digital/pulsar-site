@@ -1,17 +1,17 @@
 {
-  "generated": "2027-01-01T03:55:22Z",
+  "generated": "2027-01-02T04:24:09Z",
   "from": {
-    "ref": "ghcr.io/arclight-digital/pulsar@sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e",
-    "digest": "sha256:18e733e65aa2210f166ae21d2d81521bc02bd4340abe5772174d8a353acad02e"
-  },
-  "to": {
     "ref": "ghcr.io/arclight-digital/pulsar@sha256:c99663ff4c924c524d6c56d60b23cd8d5e79c44009cccc1dd1096d587e103b44",
     "digest": "sha256:c99663ff4c924c524d6c56d60b23cd8d5e79c44009cccc1dd1096d587e103b44"
+  },
+  "to": {
+    "ref": "ghcr.io/arclight-digital/pulsar@sha256:be78e91680eec2ab0b326ee9e3d4ea7d66665c1569a511e78f051e74e4e333a3",
+    "digest": "sha256:be78e91680eec2ab0b326ee9e3d4ea7d66665c1569a511e78f051e74e4e333a3"
   },
   "summary": {
     "added": 0,
     "removed": 0,
-    "upgraded": 5,
+    "upgraded": 34,
     "downgraded": 0,
     "changed": 0
   },
@@ -19,33 +19,207 @@
   "removed": [],
   "changed": [
     {
-      "name": "7zip",
-      "from": "26.06-1.fc45",
-      "to": "26.07-1.fc45",
+      "name": "amd-gpu-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "ibus-m17n",
-      "from": "1.4.42-1.fc45",
-      "to": "1.4.43-1.fc45",
+      "name": "amd-ucode-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
       "direction": "upgraded"
     },
     {
-      "name": "libnvme",
-      "from": "1.16.2-1.fc45",
-      "to": "1.17.1-1.fc45",
+      "name": "atheros-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "brcmfmac-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "checkpolicy",
+      "from": "3.11-2.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "cirrus-audio-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "intel-audio-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "intel-gpu-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "intel-npu-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "intel-vsc-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "iwlbluetooth-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "iwlegacy-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "iwlwifi-dvm-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "iwlwifi-mld-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "iwlwifi-mvm-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libertas-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libselinux",
+      "from": "3.11-5.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libselinux-utils",
+      "from": "3.11-5.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libsemanage",
+      "from": "3.11-4.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "libsepol",
+      "from": "3.11-2.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "linux-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "linux-firmware-whence",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
       "direction": "upgraded"
     },
     {
       "name": "mise",
-      "from": "2026.12.22-1",
-      "to": "2026.12.23-1",
+      "from": "2026.12.23-1",
+      "to": "2027.1.0-1",
       "direction": "upgraded"
     },
     {
-      "name": "nvme-cli",
-      "from": "2.16-6.fc45",
-      "to": "2.17-1.fc45",
+      "name": "mt7xxx-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nvidia-gpu-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "nxpwireless-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "policycoreutils",
+      "from": "3.11-2.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "policycoreutils-python-utils",
+      "from": "3.11-2.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-libselinux",
+      "from": "3.11-5.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-libsemanage",
+      "from": "3.11-4.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "python3-policycoreutils",
+      "from": "3.11-2.fc45",
+      "to": "3.12.1-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "qcom-wwan-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "realtek-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
+      "direction": "upgraded"
+    },
+    {
+      "name": "tiwilink-firmware",
+      "from": "20261124-1.fc45",
+      "to": "20261224-1.fc45",
       "direction": "upgraded"
     }
   ]
